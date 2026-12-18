@@ -46,16 +46,14 @@ def pack_bits_swar(x_bin: np.ndarray) -> Tuple[np.ndarray, int]:
 
 
 def unpack_pred_bits(pred_bits: np.ndarray, n_samples: int) -> np.ndarray:
-    """Unpack 4-bit bit-sliced predictions of shape (4, W) to uint8 (n_samples,)."""
-    w = pred_bits.shape[1]
-    out = np.zeros(w * 32, dtype=np.uint8)
+    """Unpack bit-sliced class predictions of shape (idx_bits, W) to integer array (n_samples,)."""
+    idx_bits, w = pred_bits.shape
+    dtype = np.uint8 if idx_bits <= 8 else (np.uint16 if idx_bits <= 16 else np.uint32)
+    out = np.zeros(w * 32, dtype=dtype)
     for lane in range(32):
-        cls = (
-            (((pred_bits[0] >> lane) & 1) << 0)
-            | (((pred_bits[1] >> lane) & 1) << 1)
-            | (((pred_bits[2] >> lane) & 1) << 2)
-            | (((pred_bits[3] >> lane) & 1) << 3)
-        ).astype(np.uint8)
+        cls = np.zeros(w, dtype=dtype)
+        for k in range(idx_bits):
+            cls |= (((pred_bits[k] >> np.uint32(lane)) & np.uint32(1)) << np.uint32(k)).astype(dtype)
         out[lane::32] = cls
     return out[:n_samples]
 
@@ -166,16 +164,17 @@ class BranchSubNet(nn.Module):
             self.register_buffer("input_indices", torch.empty(0, dtype=torch.long))
             self.k_in = 0
             # Layer 0: 3 distinct active input bits per gate (full-image receptive field!)
-            wa = np.empty(width, dtype=np.int64)
-            wb = np.empty(width, dtype=np.int64)
-            wc = np.empty(width, dtype=np.int64)
-            for g in range(width):
+            l0_dim = width if depth > 1 else self.out_dim
+            wa = np.empty(l0_dim, dtype=np.int64)
+            wb = np.empty(l0_dim, dtype=np.int64)
+            wc = np.empty(l0_dim, dtype=np.int64)
+            for g in range(l0_dim):
                 triple = rng.choice(pool, size=3, replace=False)
                 wa[g], wb[g], wc[g] = int(triple[0]), int(triple[1]), int(triple[2])
             layers.append(
                 LUT3Layer(
                     in_dim,
-                    width if depth > 1 else self.out_dim,
+                    l0_dim,
                     torch.from_numpy(wa),
                     torch.from_numpy(wb),
                     torch.from_numpy(wc),
@@ -183,7 +182,7 @@ class BranchSubNet(nn.Module):
                     residual_bias=0.0,
                 )
             )
-            cur_dim = width
+            cur_dim = l0_dim
             start_l = 1
         else:
             sel = np.sort(rng.choice(pool, size=min(k_in, len(pool)), replace=False)).astype(np.int64)
@@ -269,6 +268,8 @@ class MultiBranchLOP3Net(nn.Module):
             for _ in range(num_branches)
         ]
         self.branches = nn.ModuleList(branches)
+        if not direct_input and self.branches:
+            self.k_in = self.branches[0].k_in
 
         # Precompute flattened cross-branch wiring buffers for ultra-fast vectorized GPU training
         if not direct_input:
@@ -285,7 +286,7 @@ class MultiBranchLOP3Net(nn.Module):
                 wb = torch.cat([br.layers[0].wire_b for br in self.branches], dim=0)
                 wc = torch.cat([br.layers[0].wire_c for br in self.branches], dim=0)
             else:
-                d_in = k_in if l_idx == 0 else width
+                d_in = self.k_in if l_idx == 0 else width
                 offs = torch.arange(num_branches, dtype=torch.long) * d_in
                 wa = torch.cat([br.layers[l_idx].wire_a + offs[b] for b, br in enumerate(self.branches)], dim=0)
                 wb = torch.cat([br.layers[l_idx].wire_b + offs[b] for b, br in enumerate(self.branches)], dim=0)
