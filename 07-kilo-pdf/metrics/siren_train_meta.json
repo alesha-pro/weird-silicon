@@ -1,0 +1,58 @@
+{
+  "target_image": "skimage.data.astronaut (512x512x3, NASA Public Domain / CC0)",
+  "train_meta": {
+    "grid": "32x32",
+    "num_experts": 1024,
+    "outer_quadrants": "2x2",
+    "tiers": [
+      {
+        "count": 254,
+        "h_y": 1,
+        "h_c": 0,
+        "params_per_expert": 7
+      },
+      {
+        "count": 280,
+        "h_y": 2,
+        "h_c": 1,
+        "params_per_expert": 13
+      },
+      {
+        "count": 280,
+        "h_y": 4,
+        "h_c": 2,
+        "params_per_expert": 23
+      },
+      {
+        "count": 210,
+        "h_y": 7,
+        "h_c": 2,
+        "params_per_expert": 35
+      }
+    ],
+    "train_time_s": 175.63,
+    "steps": 5000,
+    "seam_weight": 0.4
+  },
+  "pdf_stats": {
+    "pdf_bytes": 50101,
+    "num_tiles": 4,
+    "num_objects": 12,
+    "raw_type4_bytes": 338948,
+    "flate_type4_bytes": 48241,
+    "compression_ratio": 7.03
+  },
+  "vm_stats": {
+    "max_stack_depth": 9,
+    "total_tokens": 89049,
+    "invalid_operators": [],
+    "total_params": 19208,
+    "active_nonzero_params": 18291,
+    "vm_256pt_max_err_255": 0.51
+  },
+  "reference_512_vs_target": {
+    "psnr_db": 25.72,
+    "ssim": 0.78787,
+    "mae_255": 7.779
+  }
+}

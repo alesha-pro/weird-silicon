@@ -1,0 +1,216 @@
+{
+  "train_metrics": {
+    "architecture": "Residual SIREN: ||p|| - 0.45 + MLP(3 -> 10 -> 6 -> 1)",
+    "num_params": 113,
+    "active_nonzero_params": 113,
+    "w2_pruned_zeros": 0,
+    "w2_total": 60,
+    "w0": 5.5,
+    "train_time_s": 44.29,
+    "volumetric_iou": 0.9088,
+    "sdf_mae": 0.02662,
+    "near_surface_mae": 0.00847,
+    "surface_normal_mean_cos": 0.9329,
+    "surface_normal_mean_deg": 21.11,
+    "eikonal_abs_err": 0.2328,
+    "empty_space_ghosts_of_100k": 6,
+    "target_sculpture_parts": 18,
+    "analytical_baselines": [
+      {
+        "num_primitives": 1,
+        "params": 6,
+        "volumetric_iou": 0.5103,
+        "sdf_mae": 0.06796,
+        "near_surface_mae": 0.081
+      },
+      {
+        "num_primitives": 2,
+        "params": 13,
+        "volumetric_iou": 0.7235,
+        "sdf_mae": 0.03364,
+        "near_surface_mae": 0.03798
+      },
+      {
+        "num_primitives": 4,
+        "params": 25,
+        "volumetric_iou": 0.7652,
+        "sdf_mae": 0.0273,
+        "near_surface_mae": 0.03132
+      }
+    ]
+  },
+  "depth_oracle": {
+    "architecture": "Depth Oracle SIREN(2 -> 8 -> 5 -> 1)",
+    "num_params": 75,
+    "train_time_s": 6.84,
+    "pct_overshoot": 0.01,
+    "gap_median": 0.0303,
+    "gap_p95": 0.104,
+    "t_floor": 1.5
+  },
+  "pdf_stats": {
+    "pdf_bytes": 7144,
+    "num_shadings": 23,
+    "num_unique_type4_functions": 2,
+    "num_objects": 29,
+    "raw_type4_bytes": 21462,
+    "flate_type4_bytes": 2299,
+    "compression_ratio": 9.34
+  },
+  "vm_stats": {
+    "max_stack_depth": 38,
+    "total_tokens": 5035,
+    "invalid_operators": [],
+    "vm_vs_pytorch_16x16_mae": 0.0117
+  },
+  "active_domain_fraction": 0.3195,
+  "num_tight_strips": 22,
+  "strips": [
+    [
+      0.0625,
+      0.3125,
+      -0.8359,
+      -0.75
+    ],
+    [
+      -0.4531,
+      0.3828,
+      -0.75,
+      -0.6641
+    ],
+    [
+      -0.5625,
+      0.4609,
+      -0.6641,
+      -0.5859
+    ],
+    [
+      -0.5938,
+      0.4688,
+      -0.5859,
+      -0.5
+    ],
+    [
+      -0.6016,
+      0.4688,
+      -0.5,
+      -0.4141
+    ],
+    [
+      -0.6016,
+      0.4375,
+      -0.4141,
+      -0.3359
+    ],
+    [
+      -0.5938,
+      0.3906,
+      -0.3359,
+      -0.25
+    ],
+    [
+      -0.5547,
+      0.3438,
+      -0.25,
+      -0.1641
+    ],
+    [
+      -0.4766,
+      0.4844,
+      -0.1641,
+      -0.0859
+    ],
+    [
+      -0.4531,
+      0.5547,
+      -0.0859,
+      0.0
+    ],
+    [
+      -0.4141,
+      0.5547,
+      0.0,
+      0.0859
+    ],
+    [
+      -0.3281,
+      0.5469,
+      0.0859,
+      0.1641
+    ],
+    [
+      -0.1953,
+      0.5156,
+      0.1641,
+      0.25
+    ],
+    [
+      -0.2578,
+      0.4531,
+      0.25,
+      0.3359
+    ],
+    [
+      -0.3203,
+      0.3672,
+      0.3359,
+      0.4141
+    ],
+    [
+      -0.3594,
+      0.3203,
+      0.4141,
+      0.5
+    ],
+    [
+      -0.375,
+      -0.1016,
+      0.5,
+      0.5859
+    ],
+    [
+      0.0312,
+      0.3125,
+      0.5,
+      0.5859
+    ],
+    [
+      -0.375,
+      -0.125,
+      0.5859,
+      0.6641
+    ],
+    [
+      0.0312,
+      0.3125,
+      0.5859,
+      0.6641
+    ],
+    [
+      -0.3594,
+      -0.1406,
+      0.6641,
+      0.75
+    ],
+    [
+      0.0312,
+      0.2969,
+      0.6641,
+      0.75
+    ]
+  ],
+  "use_neural_ao": false,
+  "raymarch_config": {
+    "cam_y": 0.04,
+    "cam_z": 2.05,
+    "focal": 2.55,
+    "bound_radius": 0.785,
+    "r0": 0.45,
+    "max_steps": 5,
+    "step_scale": 1.05,
+    "converge_eps": 0.0025,
+    "hit_eps": 0.009,
+    "ao_step": 0.1,
+    "t_min_clamp": 1.663
+  }
+}
