@@ -179,7 +179,7 @@ Reconstruction quality vs original `skimage.data.astronaut` (`512x512`):
 - [`dist/kilo_3d_sdf.pdf`](dist/kilo_3d_sdf.pdf) - `6.98 KB` neural 3D SDF raymarcher PDF
 - [`dist/kilo_siren_image.pdf`](dist/kilo_siren_image.pdf) - `48.93 KB` 1,024-expert SIREN NASA astronaut portrait PDF
 - [`artifacts/comparison_3d_sdf_zoom.png`](artifacts/comparison_3d_sdf_zoom.png) & [`artifacts/comparison_siren_zoom.png`](artifacts/comparison_siren_zoom.png) - `1x`..`32x` zoom comparison plates vs same-byte-budget JPEG and PNG
-- [`metrics/`](metrics/) - verified benchmark metrics (`results.json`), training metadata (`sdf_train_meta.json`, `siren_train_meta.json`), and quantized SDF weights (`sdf_weights.npz`)
+- [`metrics/`](metrics/) - verified benchmark metrics (`results.json`) and training metadata (`sdf_train_meta.json`, `siren_train_meta.json`)
 - [`src/`](src/) - ISO 32000 Type-4 VM (`ps_vm.py`), minimal PDF 1.4 writer (`pdf_builder.py`), static auditor (`audit_pdf.py`), native CoreGraphics Swift renderer (`render_coregraphics.swift`), 3D SDF & SIREN trainers/compilers, and end-to-end verifier (`verify_all.py`)
 
 ## License
