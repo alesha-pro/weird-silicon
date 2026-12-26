@@ -1457,16 +1457,22 @@ counts = {}
 for name in ("v0", "v1"):
     g = kws_graph.GRAPHS[name](seed=0)
     counts[name] = (kc.parameter_count(g), sum(2 * (len(a) + len(b)) for _, a, b in by_dependency(g)))
-g = kws_graph.GRAPHS["v0"](seed=0)                # evidence: an entry the active-MB count left out moves the scores
-active = kc.used_entries(g)
+g = kws_graph.GRAPHS["v0"](seed=0)                # evidence: entries the active-MB count left out reach the scores
+active = []
+for L in g.layers:                                # the old mask, kept here: entries of active MBs only
+    mb = np.nonzero(L.active)[0]
+    active.append(({(int(r), int(e)) for r, e in zip(mb // g.mbw, L.e0[mb])},
+                   {(int(r), int(e)) for r, e in zip(mb // g.mbw, L.e1[mb])}))
+agree = sum(2 * (len(a) + len(b)) for a, b in kc.used_entries(g)) == kc.parameter_count(g)
 missed = [(g.layers.index(L), t) for L, a, _ in by_dependency(g) for t in sorted(a)
           if (t // kc.N_ENTRY, t % kc.N_ENTRY) not in active[g.layers.index(L)][0]]
 m = kc.Carrier(g)
 x = kc.input_canvas(g, torch.from_numpy(np.random.default_rng(0).integers(0, 256, (1, 40, 98)).astype(np.uint8)))
 m(x, mode="float").sum().backward()             # the scores' gradient reaches these offsets: they are parameters
 moved = sum(bool(m.o0.grad[li, t // kc.N_ENTRY, t % kc.N_ENTRY] != 0) for li, t in missed)
-ok = all(a == b for a, b in counts.values()) and moved
-verdict(ok, f"parameter_count against the dependency count {counts}; {len(missed)} list-0 entries outside active MBs, "
+ok = all(a == b for a, b in counts.values()) and moved and agree
+verdict(ok, f"parameter_count against the dependency count {counts}; used_entries agrees {agree}; "
+        f"{len(missed)} list-0 entries outside active MBs, "
         f"the scores' gradient reaches {moved} of them")
 """),
     "noclip_exact_at_any_size": (OLD_REVIEW7, PRELUDE + r"""

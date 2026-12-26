@@ -134,30 +134,25 @@ def last_use(g: Graph) -> Dict[str, int]:
 
 
 def used_entries(g: Graph) -> List[Tuple[set, set]]:
-    """per layer: the (row, entry) pairs active MBs use in list 0 and list 1."""
-    out = []
-    for L in g.layers:
-        mb = np.nonzero(L.active)[0]
-        rows = mb // g.mbw
-        out.append(({(int(r), int(e)) for r, e in zip(rows, L.e0[mb])},
-                    {(int(r), int(e)) for r, e in zip(rows, L.e1[mb])}))
-    return out
-
-
-def parameter_count(g: Graph) -> int:
-    """weights + offsets of every entry that reaches a score: back from the pixels of the score regions through each
-    layer's pixel maps, the entries of the pixels some later layer or the score reads, in each list. Counting only
-    the entries of active MBs missed those of pixels outside them that a motion vector reads (the outside review of
-    0338ca2: 12,120 for v0, 12,208 by dependency); unused entries are coded but carry nothing."""
+    """per layer, in layer order: the (row, entry) pairs of list 0 and list 1 that reach a score. Back from the pixels
+    of the score regions through each layer's pixel maps: the entries of the pixels some later layer or the score
+    reads. The entries of active MBs alone missed those of pixels outside them that a motion vector reads (the outside
+    review of 0338ca2: MB row 15, read by layers shifted downwards)."""
     need = {g.layers[-1].name: region_mask(g).sum(0) > 0}
-    count = 0
+    out = []
     for L in reversed(g.layers):
         nd = need.get(L.name, np.zeros(g.H * g.W, bool))
         idx0, tab0, idx1, tab1 = pixel_maps(g, L)
-        count += 2 * (len(np.unique(tab0[nd])) + len(np.unique(tab1[nd])))
+        out.append(tuple({(int(t) // N_ENTRY, int(t) % N_ENTRY) for t in np.unique(tab[nd])} for tab in (tab0, tab1)))
         for ref, idx in ((L.ref0, idx0), (L.ref1, idx1)):
             need.setdefault(ref, np.zeros(g.H * g.W, bool))[idx[nd]] = True
-    return count
+    return out[::-1]
+
+
+def parameter_count(g: Graph) -> int:
+    """weights + offsets of every entry that reaches a score (used_entries; v0 12,208, v1 13,480: counting the entries
+    of active MBs only gave 12,120 and 13,400); unused entries are coded but carry nothing."""
+    return sum(2 * (len(a) + len(b)) for a, b in used_entries(g))
 
 
 # ---------------------------------------------------------------------------------------------------------- maps
