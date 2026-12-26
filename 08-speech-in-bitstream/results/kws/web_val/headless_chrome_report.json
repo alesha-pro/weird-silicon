@@ -1,0 +1,56 @@
+{
+ "page": "kws-decoder-check v1",
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+ "streams": [
+  {
+   "name": "seed0",
+   "seed": 0,
+   "stream_sha256": "84d97bc3dee3bb496c60298a91d69a3ed0a708292d9d4c276ca5d926eb7edb24",
+   "modes": [
+    {
+     "mode": "prefer-hardware",
+     "supported": true,
+     "format": "NV12",
+     "frames": 3300,
+     "matching": 3300,
+     "of": 3300,
+     "clips_exact": 100,
+     "clips": 100,
+     "first_mismatches": [],
+     "seconds": 11.8,
+     "error": ""
+    },
+    {
+     "mode": "prefer-software",
+     "supported": true,
+     "format": "I420",
+     "frames": 3300,
+     "matching": 3300,
+     "of": 3300,
+     "clips_exact": 100,
+     "clips": 100,
+     "first_mismatches": [],
+     "seconds": 2,
+     "error": ""
+    },
+    {
+     "mode": "no-preference",
+     "supported": true,
+     "format": "I420",
+     "frames": 3300,
+     "matching": 3300,
+     "of": 3300,
+     "clips_exact": 100,
+     "clips": 100,
+     "first_mismatches": [],
+     "seconds": 1.9,
+     "error": ""
+    }
+   ],
+   "stream_ok": true,
+   "codec": "avc1.4D4033",
+   "access_units": 3300
+  }
+ ],
+ "part": "val"
+}

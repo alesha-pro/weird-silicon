@@ -71,6 +71,9 @@
   "nvdec_threads": 4,
   "clips_per_stream": 64
  },
+ "web_check": {
+  "clips": 100
+ },
  "speed_check": {
   "batches": [64, 96, 128],
   "warmup_steps": 5,

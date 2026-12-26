@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoder check: speech network</title>
+<meta name="claude:search" content="A test page that decodes H.264 streams carrying a small speech network, one stream per trained copy, through the browser's own video decoder, and checks every decoded frame against a reference hash from the simulator. A plain pass or fail report with a copy button.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mut:light-dark(#5a6170,#9aa1ad);--ok:light-dark(#0b6b3a,#5fd38d);--bad:light-dark(#c1121f,#ff6b6b);--acc:light-dark(#0b4f8a,#6fb0ff);--line:light-dark(#e3e5ea,#262b35)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.1}.mut{color:var(--mut);font-size:14px}
+button{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+#v{font-size:20px;font-weight:700;margin:16px 0}.ok{color:var(--ok)}.bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}
+pre{background:light-dark(#f4f5f7,#161a21);padding:10px;border-radius:8px;font-size:12px;overflow:auto;max-height:320px}
+</style>
+</head>
+<body>
+<main>
+<h1>Decoder check: speech network</h1>
+<p>Each stream carries one trained copy of a small speech network and a sample of clips; the browser's own video decoder runs it. Every decoded frame is compared with the simulator's frame by its sha256. Nothing leaves this page. Press Start (a few minutes), then Copy result and paste it into the chat.</p>
+<div class="row"><button id="go">Start</button><button id="copy" class="sec" disabled>Copy result</button></div>
+<div id="v"></div>
+<div class="scroll"><table id="t" hidden><thead><tr><th>Stream</th><th>Mode</th><th>Format</th><th>Clips exact</th><th>Frames matching</th><th>s</th></tr></thead><tbody></tbody></table></div>
+<p class="mut">A clip is exact when all its frames match. Clips are fed in groups; each group starts at a clip's key frame, with the stream's SPS and PPS put in front of it.</p>
+<pre id="log"></pre>
+<script>
+{
+const MODES = ["prefer-hardware", "prefer-software", "no-preference"];
+const GROUP = 8;   // clips per decode() batch before a flush: bounds the frames waiting to be hashed
+const $ = id => document.getElementById(id);
+const lines = []; const log = s => { lines.push(s); $("log").textContent = lines.join("\n"); };
+let report = null;
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+const sha = async u8 => hex(await crypto.subtle.digest("SHA-256", u8));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+// first_mb_in_slice (ue(v)) of a slice NAL, emulation prevention bytes skipped
+function firstMb(d, hdr, end) {
+  const r = [];
+  for (let i = hdr + 1; i < end && r.length < 8; i++) { if (d[i] === 3 && i >= 2 && d[i-1] === 0 && d[i-2] === 0) continue; r.push(d[i]); }
+  let bit = 0; const get = () => { const b = ((r[bit >> 3] | 0) >> (7 - (bit & 7))) & 1; bit++; return b; };
+  let z = 0; while (get() === 0 && z < 32) z++;
+  let v = 0; for (let i = 0; i < z; i++) v = (v << 1) | get();
+  return (1 << z) - 1 + v;
+}
+// Annex B -> access units: a new picture starts at a slice with first_mb_in_slice 0; SPS/PPS go with the next picture
+function units(d) {
+  const nals = [];
+  for (let i = 0; i + 3 < d.length; i++) {
+    if (d[i] === 0 && d[i+1] === 0 && (d[i+2] === 1 || (d[i+2] === 0 && d[i+3] === 1))) {
+      const hdr = d[i+2] === 1 ? i + 3 : i + 4; nals.push({start: i, hdr, type: d[hdr] & 31}); i = hdr;
+    }
+  }
+  nals.forEach((n, k) => { n.end = k + 1 < nals.length ? nals[k+1].start : d.length; });
+  const sps = nals.find(n => n.type === 7), pps = nals.find(n => n.type === 8);
+  if (!sps || !pps) throw new Error("no SPS or PPS in the stream");
+  const aus = []; let cur = null, prefix = null;
+  for (const n of nals) {
+    const slice = n.type === 1 || n.type === 5;
+    if (!slice) { if (prefix === null) prefix = n.start; continue; }
+    if (firstMb(d, n.hdr, n.end) === 0) { cur = {start: prefix === null ? n.start : prefix, end: n.end, key: n.type === 5}; aus.push(cur); prefix = null; }
+    else if (!cur) throw new Error("a slice before the first picture");
+    cur.end = n.end;
+  }
+  const codec = "avc1." + [1, 2, 3].map(k => d[sps.hdr + k].toString(16).padStart(2, "0")).join("").toUpperCase();
+  const header = d.slice(sps.start, pps.end);   // SPS then PPS, as the exporter writes them
+  return {codec, header, aus: aus.map(a => ({key: a.key, data: d.subarray(a.start, a.end)}))};
+}
+function luma(buf, layout, W, H) {
+  const y = new Uint8Array(W * H), {offset, stride} = layout[0];
+  for (let r = 0; r < H; r++) y.set(buf.subarray(offset + r * stride, offset + r * stride + W), r * W);
+  return y;
+}
+async function runMode(mode, st, ref) {
+  const W = ref.W, H = ref.H, F = ref.frames_per_clip, nClips = ref.clips.length;
+  const cfg = {codec: st.codec, codedWidth: W, codedHeight: H, hardwareAcceleration: mode, optimizeForLatency: true};
+  const r = {mode, supported: false, format: "", frames: 0, matching: 0, of: ref.frame_sha256.length, clips_exact: 0,
+             clips: nClips, first_mismatches: [], seconds: 0, error: ""};
+  try { r.supported = !!(await VideoDecoder.isConfigSupported(cfg)).supported; } catch (e) { r.error = "config: " + e.message; return r; }
+  if (!r.supported) return r;
+  const got = new Array(r.of).fill(null); let k = 0, err = null; const pend = [];
+  const dec = new VideoDecoder({
+    output: f => { if (!r.format) r.format = f.format; const i = k++; const buf = new Uint8Array(f.allocationSize());
+      pend.push(f.copyTo(buf).then(l => sha(luma(buf, l, W, H))).then(h => { if (i < got.length) got[i] = h; }).finally(() => f.close())); },
+    error: e => { err = e; }
+  });
+  const t0 = performance.now();
+  try {
+    dec.configure(cfg);
+    for (let c = 0; c < nClips && !err; c += GROUP) {
+      for (let a = c * F; a < Math.min(c + GROUP, nClips) * F; a++) {
+        const au = st.aus[a]; let data = au.data;
+        if (a === c * F && c > 0) { data = new Uint8Array(st.header.length + au.data.length); data.set(st.header); data.set(au.data, st.header.length); }
+        dec.decode(new EncodedVideoChunk({type: au.key ? "key" : "delta", timestamp: a * 1000, data}));
+      }
+      await dec.flush(); await Promise.all(pend.splice(0));
+    }
+  } catch (e) { err = err || e; }
+  await Promise.all(pend);
+  try { if (dec.state !== "closed") dec.close(); } catch (e) {}
+  r.seconds = Math.round((performance.now() - t0) / 100) / 10;
+  r.frames = k;
+  if (err) r.error = String(err.message || err);
+  for (let c = 0; c < nClips; c++) {
+    let ok = 0, first = -1;
+    for (let f = 0; f < F; f++) { if (got[c * F + f] === ref.frame_sha256[c * F + f]) ok++; else if (first < 0) first = f; }
+    r.matching += ok; if (ok === F) r.clips_exact++; else if (r.first_mismatches.length < 10) r.first_mismatches.push({clip: ref.clips[c], frame: first, frames_differing: F - ok});
+  }
+  return r;
+}
+async function start() {
+  $("go").disabled = true; $("copy").disabled = true; lines.length = 0; $("t").hidden = true; $("t").tBodies[0].innerHTML = "";
+  $("v").textContent = "Running…"; $("v").className = "";
+  report = {page: "kws-decoder-check v1", ua: navigator.userAgent, streams: []};
+  try {
+    if (!("VideoDecoder" in self)) throw new Error("This browser has no WebCodecs VideoDecoder.");
+    const list = await (await fetch("streams.json")).json(); report.part = list.part;
+    for (const name of list.streams) {
+      const [sr, rr] = await Promise.all([fetch(name + ".h264"), fetch(name + ".json")]);
+      if (!sr.ok || !rr.ok) throw new Error(name + ": HTTP " + sr.status + "/" + rr.status);
+      const d = new Uint8Array(await sr.arrayBuffer()), ref = await rr.json();
+      const s = {name, seed: ref.seed, stream_sha256: await sha(d), modes: []};
+      s.stream_ok = s.stream_sha256 === ref.stream_sha256;
+      const st = units(d); s.codec = st.codec; s.access_units = st.aus.length;
+      log(name + ": " + d.length + " bytes, sha256 " + (s.stream_ok ? "ok" : "DIFFERS") + ", " + st.aus.length + " access units (" + ref.clips.length + " clips x " + ref.frames_per_clip + "), " + st.codec);
+      if (!s.stream_ok) throw new Error(name + ": the stream is not the one the reference hashes belong to");
+      if (st.aus.length !== ref.frame_sha256.length) throw new Error(name + ": " + st.aus.length + " access units, " + ref.frame_sha256.length + " frames expected");
+      for (const m of MODES) {
+        const r = await runMode(m, st, ref); s.modes.push(r); log("  " + m + ": " + JSON.stringify(r));
+        $("t").hidden = false;
+        $("t").tBodies[0].insertAdjacentHTML("beforeend", `<tr><td>${esc(name)}</td><td>${esc(m)}</td><td>${esc(r.format || "–")}</td><td class="n">${r.supported ? `<span class="${r.clips_exact === r.clips ? "ok" : "bad"}">${r.clips_exact}/${r.clips}</span>` : "not supported"}</td><td class="n">${r.supported ? r.matching + "/" + r.of : "–"}</td><td class="n">${r.seconds}</td></tr>`);
+      }
+      report.streams.push(s);
+    }
+    const perStream = report.streams.map(s => s.modes.filter(r => r.supported && !r.error && r.frames === r.of && r.matching === r.of).map(r => r.mode));
+    const all = perStream.every(m => m.length > 0);
+    $("v").textContent = all ? "Every frame of every stream matches, in: " + report.streams.map((s, i) => s.name + " (" + perStream[i].join(", ") + ")").join("; ") + "." : "Some frames did not match or a mode failed; see the table.";
+    $("v").className = all ? "ok" : "bad";
+  } catch (e) {
+    report.fatal = String(e.message || e); $("v").textContent = "Stopped: " + report.fatal; $("v").className = "bad"; log("fatal: " + report.fatal);
+  }
+  window.__report = report; $("go").disabled = false; $("copy").disabled = false;
+}
+$("go").addEventListener("click", start);
+$("copy").addEventListener("click", async () => {
+  const t = JSON.stringify(report, null, 1);
+  try { await navigator.clipboard.writeText(t); $("copy").textContent = "Copied"; } catch { log("Copy was refused; the result is below."); log(t); }
+});
+if (location.hash === "#auto") start();
+}
+</script>
+</main>
+</body>
+</html>

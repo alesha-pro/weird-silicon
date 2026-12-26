@@ -4,3 +4,6 @@ results/raw/phase1/*.py
 phone30/step30.h264
 phone30/step30b.h264
 local.json
+phone_kws/*.h264
+phone_kws/seed*.json
+phone_kws/streams.json
