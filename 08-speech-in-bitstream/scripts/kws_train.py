@@ -49,6 +49,11 @@ def accuracy_exact(model, g, x_u8, y, batch, mode="exact"):
     """balanced-subset accuracy with ties wrong; also the tie share and per-class accuracy."""
     preds, ties = [], []
     for i in range(0, len(y), batch):
+        if mode == "noclip":     # exact Python integers: int64 could overflow without the limits (review of 0338ca2)
+            s = model.scores_noclip(kc.input_canvas(g, x_u8[i:i + batch]))
+            preds.append(torch.tensor([int(np.argmax(r)) for r in s], device=y.device))
+            ties.append(torch.tensor([sum(v == max(r) for v in r) > 1 for r in s], device=y.device))
+            continue
         s = model(kc.input_canvas(g, x_u8[i:i + batch]), mode=mode)
         top = s.max(1, keepdim=True).values
         n_top = (s == top).sum(1)

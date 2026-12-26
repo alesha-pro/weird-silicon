@@ -6,8 +6,9 @@ size limit), one stream built as kws_exact.py builds its streams (SPS/PPS, then 
 followed by the saved B-frames), and the sha256 of every frame the simulator gives (luma, H x W, uint8), clip-major,
 input frame first. Before anything is written the stream is decoded with FFmpeg's software decoder and every frame
 hash is compared: a reference the page uses has already matched a real decoder. No label is read; the test parts
-need --open-test. Written to --out: <name>.h264 and <name>.json for each checkpoint (name = seed<N>) and streams.json,
-the list the page reads. The streams are large and not committed; this script rebuilds them.
+need --open-test. Written to --out: <name>.h264 and <name>.json for each checkpoint (name = <graph>_seed<N>; two
+checkpoints with one name are refused before anything is built, the outside review of 0338ca2: v0 and v1 of one seed
+had overwritten each other) and streams.json, the list the page reads. The streams are large and not committed; this script rebuilds them.
 
 Usage: python scripts/kws_web_export.py --ckpt RUN/best.pt [RUN/best.pt ...] --feats DIR --part test --open-test
          --for desktop --out phone_kws
@@ -86,12 +87,18 @@ def main():
     idx = np.arange(n) * (len(x) // n)
     print(f"{a.part}: {len(x)} clips, x array sha256 {sha(np.ascontiguousarray(x).tobytes())} (as its meta file); sample: {n} clips, every "
           f"{len(x) // n}th from 0, sha256 of the indices {sha(idx.astype(np.int64).tobytes())}", flush=True)
-    made = []
+    names = []
     for ckpt in a.ckpt:
+        ck = torch.load(ckpt, map_location="cpu")
+        names.append(f"{ck['graph']}_seed{ck['seed']}")
+    if len(set(names)) != len(names):
+        raise SystemExit(f"refused: two checkpoints share a stream name ({', '.join(names)}); nothing was written")
+    made = []
+    for ckpt, name in zip(a.ckpt, names):
         seed, stream, rec = export(ckpt, x, idx)
         rec.update(part=a.part, ckpt_sha256=sha(pathlib.Path(ckpt).read_bytes()))
-        made.append((f"seed{seed}", stream, rec))
-        print(f"seed {seed}: ckpt sha256 {rec['ckpt_sha256']}, stream {len(stream)} bytes sha256 "
+        made.append((name, stream, rec))
+        print(f"{name}: ckpt sha256 {rec['ckpt_sha256']}, stream {len(stream)} bytes sha256 "
               f"{rec['stream_sha256']}, {len(rec['frame_sha256'])} frames, FFmpeg software equal on all", flush=True)
     out.mkdir(parents=True, exist_ok=True)
     for name, stream, rec in made:

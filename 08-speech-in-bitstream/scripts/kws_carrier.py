@@ -9,7 +9,8 @@ layer's L0 picture and one of its L1 picture, each at a whole-pixel motion vecto
 with (w0, o0) the entry its ref_idx_l0 picks from its slice's L0 table and (w1, o1) likewise from L1. One slice per
 MB row, 16 entries per list in every slice (PREREG-kws section 3, step 3.0b). What is learned: the entries'
 weights and offsets. What is fixed by the graph, not learned: which picture each list aliases, which entry each MB
-uses, and every motion vector (so the parameter count is the number of entries in use, section 5).
+uses, and every motion vector (so the parameter count is the number of entries in use, section 5: the entries
+that reach a score through the pixel maps, parameter_count).
 
 Kept on ground the decoders were checked on: one picture per list per frame (all 16 entries of a list alias it, as
 stage 1); LWD 4 and |weight| <= 48 (stage 1's range, negatives included, bit-exact everywhere); whole-pixel motion
@@ -19,7 +20,8 @@ Modes of Carrier.forward:
   float  -- relaxed arithmetic (no rounding), a leaky clip for gradients; for warm-up training.
   qat    -- the exact integer result in the forward pass, gradients through the relaxed one (straight-through).
   exact  -- integers only, no gradient: what the decoder computes (checked against sim_b_frame).
-  noclip -- integers, the decoder's rounding kept but the 0..255 limits removed (section 5's reported check).
+  noclip -- integers, the decoder's rounding kept but the 0..255 limits removed (section 5's reported check);
+            exact at any size through Carrier.scores_noclip (the outside review of 0338ca2: int64 could overflow).
 """
 from __future__ import annotations
 
@@ -143,8 +145,19 @@ def used_entries(g: Graph) -> List[Tuple[set, set]]:
 
 
 def parameter_count(g: Graph) -> int:
-    """weights + offsets of every entry some active MB uses (unused entries are coded but carry nothing)."""
-    return sum(2 * (len(a) + len(b)) for a, b in used_entries(g))
+    """weights + offsets of every entry that reaches a score: back from the pixels of the score regions through each
+    layer's pixel maps, the entries of the pixels some later layer or the score reads, in each list. Counting only
+    the entries of active MBs missed those of pixels outside them that a motion vector reads (the outside review of
+    0338ca2: 12,120 for v0, 12,208 by dependency); unused entries are coded but carry nothing."""
+    need = {g.layers[-1].name: region_mask(g).sum(0) > 0}
+    count = 0
+    for L in reversed(g.layers):
+        nd = need.get(L.name, np.zeros(g.H * g.W, bool))
+        idx0, tab0, idx1, tab1 = pixel_maps(g, L)
+        count += 2 * (len(np.unique(tab0[nd])) + len(np.unique(tab1[nd])))
+        for ref, idx in ((L.ref0, idx0), (L.ref1, idx1)):
+            need.setdefault(ref, np.zeros(g.H * g.W, bool))[idx[nd]] = True
+    return count
 
 
 # ---------------------------------------------------------------------------------------------------------- maps
@@ -236,8 +249,13 @@ class Carrier(nn.Module):
         """x: (B, H*W) canvas of uint8 values. Returns the 12 class scores: the sum of each region's pixels
         (exact integers in modes qat/exact/noclip; in qat they carry the relaxed gradient)."""
         assert mode in ("float", "qat", "exact", "noclip")
-        if mode in ("exact", "noclip"):
-            return self._forward_int(x, clip=(mode == "exact"))
+        if mode == "exact":
+            return self._forward_int(x, clip=True)
+        if mode == "noclip":
+            s = self.scores_noclip(x)
+            if any(not -2 ** 63 <= int(v) < 2 ** 63 for v in s.flat):
+                raise OverflowError("noclip scores exceed int64: use Carrier.scores_noclip, which keeps them exact")
+            return torch.from_numpy(s.astype(np.int64)).to(x.device)
         pics = {INPUT: x}
         out = x
         for li, L in enumerate(self.g.layers):
@@ -267,6 +285,41 @@ class Carrier(nn.Module):
                 if u == li and n != INPUT:
                     pics.pop(n, None)
         return out @ self.mask.t()
+
+    @torch.no_grad()
+    def scores_noclip(self, x: torch.Tensor) -> np.ndarray:
+        """the 12 class scores without the 0..255 limits, exact at any size: (B, classes) numpy array of Python ints.
+        int64 while no product, sum or region total can leave it; from the first layer where one could, the rest
+        runs on Python integers (object arrays). The shift floors, as >> does on the decoder's integers."""
+        t = {k: v.astype(np.int64) for k, v in self.int_tables().items()}
+        safe = 2 ** 62
+        pics = {INPUT: x.round().to(torch.int64).cpu()}
+        big = False
+        for li, L in enumerate(self.g.layers):
+            idx0, tab0, idx1, tab1 = (m.cpu() for m in self._maps(li))
+            w0, w1 = t["w0"][li].reshape(-1)[tab0.numpy()], t["w1"][li].reshape(-1)[tab1.numpy()]
+            off = (t["o0"][li].reshape(-1)[tab0.numpy()] + t["o1"][li].reshape(-1)[tab1.numpy()] + 1) >> 1
+            if not big:
+                a0, a1 = int(pics[L.ref0].abs().max()), int(pics[L.ref1].abs().max())
+                if a0 * int(np.abs(w0).max()) + a1 * int(np.abs(w1).max()) + ROUND + int(np.abs(off).max()) >= safe:
+                    big = True
+                    pics = {k: v.numpy().astype(object) for k, v in pics.items()}
+            if big:
+                p0, p1 = pics[L.ref0][:, idx0.numpy()], pics[L.ref1][:, idx1.numpy()]
+                out = ((p0 * w0.astype(object) + p1 * w1.astype(object) + ROUND) >> SHIFT) + off.astype(object)
+            else:
+                p0, p1 = pics[L.ref0][:, idx0], pics[L.ref1][:, idx1]
+                acc = p0 * torch.from_numpy(w0) + p1 * torch.from_numpy(w1) + ROUND
+                out = (acc >> SHIFT) + torch.from_numpy(off)
+            pics[L.name] = out
+            for n, u in self.last.items():
+                if u == li and n != INPUT:
+                    pics.pop(n, None)
+        ridx, rvalid = self.region_idx.cpu().numpy(), self.region_valid.cpu().numpy()
+        if not big and int(out.abs().max()) * ridx.shape[1] < safe:
+            return (out.numpy()[:, ridx] * rvalid).sum(-1).astype(object)
+        o = out if big else out.numpy().astype(object)
+        return (o[:, ridx] * rvalid.astype(object)).sum(-1)
 
     @torch.no_grad()
     def _forward_int(self, x: torch.Tensor, clip: bool) -> torch.Tensor:

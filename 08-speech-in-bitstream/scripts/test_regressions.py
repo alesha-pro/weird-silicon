@@ -87,6 +87,13 @@ Expected: old -> 10 (caught), new -> 0 (holds).
                      manifest's classes after a cast to their type, Zcode team chat 389); integer ones are evaluated
   label_audit_refuses_bool  the label audit refuses training labels stored as bool, which equal classes 0 and 1
                      after a cast; as integers they are audited
+  The outside review of the pull request, at 0338ca2:
+  params_count_dependencies  parameter_count equals the count by dependency, back from the score pixels through the
+                     pixel maps (v0 12,208, v1 13,480); the scores' gradient reaches entries outside the active MBs
+  noclip_exact_at_any_size  without the 0..255 limits, scores at the tables' limits equal a Python-integer reference
+                     (int64 wrapped); forward(mode="noclip") beyond int64 raises instead of returning a wrapped number
+  web_export_distinct_names  v0 and v1 of one seed are exported as two streams; two checkpoints with one name are
+                     refused before anything is written
   no_hardcoding      the committed code names no machine place, no folder of the experiment and copies no
                      registered parameter outside settings.json (the CURRENT conf.py check, applied to each tree)
 plus checks of the new code only (no old error to catch there, said so in the table):
@@ -94,7 +101,7 @@ plus checks of the new code only (no old error to catch there, said so in the ta
   label_audit_catches_swap  kws_arrays.py, on arrays built by kws_features.py from a small dataset, writes its record;
                      with two training labels swapped it refuses and writes none
 
-Usage: python scripts/test_regressions.py [--new HEAD]
+Usage: python scripts/test_regressions.py [--new HEAD] [--only NAME ...]
 """
 from __future__ import annotations
 
@@ -128,6 +135,7 @@ OLD_RUNEVAL = "3d1a92c"      # run_eval.sh before the fixes of Zcode team chat 2
 OLD_GUARDS = "f06a7a9"       # the state the outside review of team chat 320 read (one-time test guards)
 OLD_REVIEW5 = "3d5a564"      # the state the second outside review of team chat 335 read
 OLD_REVIEW6 = "a276486"      # the state the third outside review read (its two non-blocking findings)
+OLD_REVIEW7 = "0338ca2"      # the state the outside review of the pull request read
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import conf  # noqa: E402
@@ -1433,6 +1441,85 @@ caught = why is not None and "do not match" in why and not KA.LABELS.exists()
 verdict(control and caught, f"integer labels audited, record written {control}; the same labels as bool: refused, "
         f"no record {caught}")
 """),
+    "params_count_dependencies": (OLD_REVIEW7, PRELUDE + r"""
+import kws_graph, kws_carrier as kc
+def by_dependency(g):                     # the check's own count: back from the score pixels through the maps
+    need = {g.layers[-1].name: kc.region_mask(g).sum(0) > 0}
+    used = []
+    for L in reversed(g.layers):
+        nd = need.get(L.name, np.zeros(g.H * g.W, bool))
+        m = kc.pixel_maps(g, L)
+        used.append((L, set(np.unique(m[1][nd]).tolist()), set(np.unique(m[3][nd]).tolist())))
+        for ref, idx in ((L.ref0, m[0]), (L.ref1, m[2])):
+            need.setdefault(ref, np.zeros(g.H * g.W, bool))[idx[nd]] = True
+    return used
+counts = {}
+for name in ("v0", "v1"):
+    g = kws_graph.GRAPHS[name](seed=0)
+    counts[name] = (kc.parameter_count(g), sum(2 * (len(a) + len(b)) for _, a, b in by_dependency(g)))
+g = kws_graph.GRAPHS["v0"](seed=0)                # evidence: an entry the active-MB count left out moves the scores
+active = kc.used_entries(g)
+missed = [(g.layers.index(L), t) for L, a, _ in by_dependency(g) for t in sorted(a)
+          if (t // kc.N_ENTRY, t % kc.N_ENTRY) not in active[g.layers.index(L)][0]]
+m = kc.Carrier(g)
+x = kc.input_canvas(g, torch.from_numpy(np.random.default_rng(0).integers(0, 256, (1, 40, 98)).astype(np.uint8)))
+m(x, mode="float").sum().backward()             # the scores' gradient reaches these offsets: they are parameters
+moved = sum(bool(m.o0.grad[li, t // kc.N_ENTRY, t % kc.N_ENTRY] != 0) for li, t in missed)
+ok = all(a == b for a, b in counts.values()) and moved
+verdict(ok, f"parameter_count against the dependency count {counts}; {len(missed)} list-0 entries outside active MBs, "
+        f"the scores' gradient reaches {moved} of them")
+"""),
+    "noclip_exact_at_any_size": (OLD_REVIEW7, PRELUDE + r"""
+import kws_graph, kws_carrier as kc
+g = kws_graph.GRAPHS["v0"](seed=0)
+m = kc.Carrier(g)
+with torch.no_grad():                    # allowed tables at their limits: without the 0..255 limits values grow fast
+    m.w0.fill_(kc.W_MAX); m.w1.fill_(kc.W_MAX); m.o0.fill_(kc.O_MAX); m.o1.fill_(kc.O_MAX)
+x = torch.full((1, g.H * g.W), 255.0)
+pics = {kc.INPUT: np.full(g.H * g.W, 255, dtype=object)}   # the reference on Python integers
+for L in g.layers:
+    i0, t0, i1, t1 = kc.pixel_maps(g, L)
+    li = g.layers.index(L)
+    w0, w1 = (int(v) for v in (kc.W_MAX, kc.W_MAX))
+    pics[L.name] = ((pics[L.ref0][i0] * w0 + pics[L.ref1][i1] * w1 + kc.ROUND) >> kc.SHIFT) + ((2 * kc.O_MAX + 1) >> 1)
+last = pics[g.layers[-1].name]
+ref = [sum(int(last[p]) for p in np.nonzero(r)[0]) for r in kc.region_mask(g)]
+got = m.scores_noclip(x)[0].tolist() if hasattr(m, "scores_noclip") else m(x, mode="noclip")[0].tolist()
+try:
+    m(x, mode="noclip"); loud = False
+except OverflowError:
+    loud = True
+ok = [int(v) for v in got] == ref and loud
+verdict(ok, f"exact scores equal the Python-integer reference {[int(v) for v in got] == ref} (largest {max(ref):.3e}); "
+        f"forward(noclip) beyond int64 raises: {loud}")
+"""),
+    "web_export_distinct_names": (OLD_REVIEW7, PRELUDE + r"""
+import kws_graph, kws_carrier as kc, kws_web_export as KW
+work = pathlib.Path(tempfile.mkdtemp())
+feats = work / "feats"; feats.mkdir()
+n = kc.conf.S["web_check"]["phone_clips"]
+np.save(feats / "val_x.npy", np.random.default_rng(0).integers(0, 256, (n, 40, 98)).astype(np.uint8))
+ck = {}
+for name in ("v0", "v1"):
+    mdl = kc.Carrier(kws_graph.GRAPHS[name](seed=0))
+    ck[name] = work / f"{name}.pt"
+    torch.save({"state": mdl.state_dict(), "graph": name, "seed": 0, "step": 0,
+                "tables": {k: torch.from_numpy(v).to(torch.int32) for k, v in mdl.int_tables().items()}}, ck[name])
+def export(out, *ckpts):
+    sys.argv = ["kws_web_export.py", "--ckpt", *map(str, ckpts), "--feats", str(feats), "--part", "val",
+                "--for", "phone", "--out", str(out)]
+    try:
+        KW.main()
+    except SystemExit as e:
+        return str(e)
+    return None
+export(work / "a", ck["v0"], ck["v1"])            # two graphs, one seed
+lst = json.loads((work / "a" / "streams.json").read_text())["streams"] if (work / "a" / "streams.json").exists() else []
+both = len(set(lst)) == 2 and all((work / "a" / f"{s}.json").exists() for s in lst)
+why = export(work / "b", ck["v0"], ck["v0"])      # the same checkpoint twice: one name
+refused = why is not None and "share" in why and not (work / "b" / "streams.json").exists()
+verdict(both and refused, f"v0 and v1 of seed 0 exported as {lst}; the same name twice refused, nothing written: {refused}")
+"""),
     "no_hardcoding": (OLD_CONF, PRELUDE + r'''
 sys.path.insert(0, os.environ["HARNESS_SCRIPTS"])      # the current checker, applied to this tree
 for m in [m for m in sys.modules if m == "conf"]:
@@ -1494,7 +1581,27 @@ def run_check(name: str, code: str, tree) -> tuple:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--new", default="HEAD")
+    ap.add_argument("--only", nargs="+", metavar="NAME", help="run these checks only (a reviewer with a short time "
+                    "limit can run the set in parts); the hook runs them all")
     a = ap.parse_args()
+    names = list(CHECKS)
+    if a.only:
+        unknown = [n for n in a.only if n not in CHECKS]
+        if unknown:
+            raise SystemExit(f"refused: no such check: {', '.join(unknown)}")
+        names = a.only
+    if os.name != "nt":             # the hook checks run git hooks from temporary folders (outside review: /tmp noexec)
+        probe = pathlib.Path(tempfile.mkdtemp()) / "probe.sh"
+        probe.write_text("#!/bin/sh\nexit 0\n")
+        probe.chmod(0o755)
+        try:
+            subprocess.run([str(probe)], check=True)
+        except (OSError, subprocess.CalledProcessError):
+            print("warning: files in the temporary folder cannot be run (mounted noexec?); the git hook checks will "
+                  "fail here: set TMPDIR to a folder where they can", file=sys.stderr, flush=True)
+        finally:
+            import shutil
+            shutil.rmtree(probe.parent, ignore_errors=True)
     trees = {}
     with tempfile.TemporaryDirectory() as d:
         def tree(rev):
@@ -1505,7 +1612,8 @@ def main():
             return trees[rev]
         failed = 0
         rows = []
-        for name, (old, code) in CHECKS.items():
+        for name in names:
+            old, code = CHECKS[name]
             if old is not None:
                 rc_old, msg_old = run_check(name, code, tree(old))
                 ok_old = rc_old == 10
