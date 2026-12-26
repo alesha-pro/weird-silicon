@@ -72,7 +72,8 @@
   "clips_per_stream": 64
  },
  "web_check": {
-  "clips": 100
+  "clips": 100,
+  "phone_clips": 20
  },
  "speed_check": {
   "batches": [64, 96, 128],

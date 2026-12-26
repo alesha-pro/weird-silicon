@@ -1,7 +1,8 @@
 """Stage 3, section 6, the Chrome sample: the streams and reference frame hashes for the decoder page phone_kws/.
 
-For each checkpoint: a sample of the part's clips (every k-th clip from the first, k = clips // web_check.clips, so
-web_check.clips of them), one stream built as kws_exact.py builds its streams (SPS/PPS, then per clip an I_PCM IDR
+For each checkpoint: a sample of the part's clips (every k-th clip from the first, k = clips // n, so n of them; n is
+web_check.clips for the desktop and web_check.phone_clips for a phone, whose page is served from a host with a per-file
+size limit), one stream built as kws_exact.py builds its streams (SPS/PPS, then per clip an I_PCM IDR
 followed by the saved B-frames), and the sha256 of every frame the simulator gives (luma, H x W, uint8), clip-major,
 input frame first. Before anything is written the stream is decoded with FFmpeg's software decoder and every frame
 hash is compared: a reference the page uses has already matched a real decoder. No label is read; the test parts
@@ -9,7 +10,7 @@ need --open-test. Written to --out: <name>.h264 and <name>.json for each checkpo
 the list the page reads. The streams are large and not committed; this script rebuilds them.
 
 Usage: python scripts/kws_web_export.py --ckpt RUN/best.pt [RUN/best.pt ...] --feats DIR --part test --open-test
-         --out phone_kws
+         --for desktop --out phone_kws
 """
 from __future__ import annotations
 
@@ -69,6 +70,7 @@ def main():
     ap.add_argument("--feats", required=True)
     ap.add_argument("--part", required=True, choices=["val", "test", "test_full"])
     ap.add_argument("--out", required=True)
+    ap.add_argument("--for", dest="target", required=True, choices=["desktop", "phone"])
     ap.add_argument("--open-test", action="store_true")
     a = ap.parse_args()
     if a.part.startswith("test") and not a.open_test:
@@ -78,7 +80,7 @@ def main():
         raise SystemExit(f"refused: {out.name}/streams.json exists; an export goes into a folder without one")
     xp = pathlib.Path(a.feats) / f"{a.part}_x.npy"
     x = np.load(xp)
-    n = conf.S["web_check"]["clips"]
+    n = conf.S["web_check"]["clips" if a.target == "desktop" else "phone_clips"]
     if len(x) < n:
         raise SystemExit(f"refused: {len(x)} clips in {xp.name}, the sample needs {n}")
     idx = np.arange(n) * (len(x) // n)
@@ -95,7 +97,7 @@ def main():
     for name, stream, rec in made:
         (out / f"{name}.h264").write_bytes(stream)
         (out / f"{name}.json").write_text(json.dumps(rec) + "\n", encoding="utf-8")
-    (out / "streams.json").write_text(json.dumps({"part": a.part, "streams": [m[0] for m in made]}) + "\n",
+    (out / "streams.json").write_text(json.dumps({"part": a.part, "for": a.target, "streams": [m[0] for m in made]}) + "\n",
                                       encoding="utf-8")
     print(f"written: {', '.join(m[0] for m in made)} and streams.json")
 

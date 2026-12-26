@@ -22,21 +22,25 @@ pre{background:light-dark(#f4f5f7,#161a21);padding:10px;border-radius:8px;font-s
 <body>
 <main>
 <h1>Decoder check: speech network</h1>
-<p>Each stream carries one trained copy of a small speech network and a sample of clips; the browser's own video decoder runs it. Every decoded frame is compared with the simulator's frame by its sha256. Nothing leaves this page. Press Start (a few minutes), then Copy result and paste it into the chat.</p>
+<p>Each stream carries one trained copy of a small speech network and a sample of clips; the browser's own video decoder runs it. Every decoded frame is compared with the simulator's frame by its sha256, and the decoder is timed. Nothing leaves this page. Press Start (a few minutes), then Copy result and paste it into the chat.</p>
 <div class="row"><button id="go">Start</button><button id="copy" class="sec" disabled>Copy result</button></div>
 <div id="v"></div>
-<div class="scroll"><table id="t" hidden><thead><tr><th>Stream</th><th>Mode</th><th>Format</th><th>Clips exact</th><th>Frames matching</th><th>s</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table id="t" hidden><thead><tr><th>Stream</th><th>Mode</th><th>Format</th><th>Clips exact</th><th>Frames matching</th><th>ms one clip</th><th>ms a clip, steady</th></tr></thead><tbody></tbody></table></div>
 <p class="mut">A clip is exact when all its frames match. Clips are fed in groups; each group starts at a clip's key frame, with the stream's SPS and PPS put in front of it.</p>
+<p class="mut"><b>ms one clip:</b> one clip (its input frame and the network's frames) through a freshly configured decoder, from the first decode() to flush(); the decoder is created and configured before the timer; the median of the runs after the warm-up ones. <b>ms a clip, steady:</b> every clip of the stream fed into one decoder, one flush at the end, the time divided by the clips. Frames are closed unread in both: no readback and no hashing is timed. Both include decoding the uncompressed input frame of each clip.</p>
 <pre id="log"></pre>
 <script>
 {
 const MODES = ["prefer-hardware", "prefer-software", "no-preference"];
 const GROUP = 8;   // clips per decode() batch before a flush: bounds the frames waiting to be hashed
+const RUNS = 7, WARM = 2;   // timed runs of one clip; the first WARM are not counted
+const median = a => { const v = [...a].sort((x, y) => x - y); return v.length ? v[(v.length - 1) >> 1] : NaN; };
 const $ = id => document.getElementById(id);
 const lines = []; const log = s => { lines.push(s); $("log").textContent = lines.join("\n"); };
 let report = null;
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 const sha = async u8 => hex(await crypto.subtle.digest("SHA-256", u8));
+const fmt = x => (x === undefined || isNaN(x)) ? "–" : x.toFixed(1);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 
 // first_mb_in_slice (ue(v)) of a slice NAL, emulation prevention bytes skipped
@@ -111,12 +115,37 @@ async function runMode(mode, st, ref) {
     for (let f = 0; f < F; f++) { if (got[c * F + f] === ref.frame_sha256[c * F + f]) ok++; else if (first < 0) first = f; }
     r.matching += ok; if (ok === F) r.clips_exact++; else if (r.first_mismatches.length < 10) r.first_mismatches.push({clip: ref.clips[c], frame: first, frames_differing: F - ok});
   }
+  if (!err) Object.assign(r, await timeMode(cfg, st, F, nClips));
   return r;
+}
+// decode timing alone: output frames are closed unread
+async function timed(cfg, aus) {
+  let n = 0, err = null;
+  const dec = new VideoDecoder({output: f => { n++; f.close(); }, error: e => { err = e; }});
+  dec.configure(cfg);
+  const t0 = performance.now();
+  aus.forEach((au, i) => dec.decode(new EncodedVideoChunk({type: au.key ? "key" : "delta", timestamp: i * 1000, data: au.data})));
+  await dec.flush();
+  const ms = performance.now() - t0;
+  dec.close();
+  if (err) throw err;
+  if (n !== aus.length) throw new Error(n + " frames out of " + aus.length + " in a timed run");
+  return ms;
+}
+async function timeMode(cfg, st, F, nClips) {
+  const t = {one_clip_ms: NaN, one_clip_runs_ms: [], steady_ms_per_clip: NaN, timing_error: ""};
+  try {
+    const one = st.aus.slice(0, F);        // clip 0: it carries the SPS and PPS
+    for (let k = 0; k < RUNS; k++) { const ms = await timed(cfg, one); if (k >= WARM) t.one_clip_runs_ms.push(Math.round(ms * 100) / 100); }
+    t.one_clip_ms = median(t.one_clip_runs_ms);
+    t.steady_ms_per_clip = Math.round(await timed(cfg, st.aus) / nClips * 100) / 100;
+  } catch (e) { t.timing_error = String(e.message || e); }
+  return t;
 }
 async function start() {
   $("go").disabled = true; $("copy").disabled = true; lines.length = 0; $("t").hidden = true; $("t").tBodies[0].innerHTML = "";
   $("v").textContent = "Running…"; $("v").className = "";
-  report = {page: "kws-decoder-check v1", ua: navigator.userAgent, streams: []};
+  report = {page: "kws-decoder-check v2", ua: navigator.userAgent, streams: []};
   try {
     if (!("VideoDecoder" in self)) throw new Error("This browser has no WebCodecs VideoDecoder.");
     const list = await (await fetch("streams.json")).json(); report.part = list.part;
@@ -133,7 +162,7 @@ async function start() {
       for (const m of MODES) {
         const r = await runMode(m, st, ref); s.modes.push(r); log("  " + m + ": " + JSON.stringify(r));
         $("t").hidden = false;
-        $("t").tBodies[0].insertAdjacentHTML("beforeend", `<tr><td>${esc(name)}</td><td>${esc(m)}</td><td>${esc(r.format || "–")}</td><td class="n">${r.supported ? `<span class="${r.clips_exact === r.clips ? "ok" : "bad"}">${r.clips_exact}/${r.clips}</span>` : "not supported"}</td><td class="n">${r.supported ? r.matching + "/" + r.of : "–"}</td><td class="n">${r.seconds}</td></tr>`);
+        $("t").tBodies[0].insertAdjacentHTML("beforeend", `<tr><td>${esc(name)}</td><td>${esc(m)}</td><td>${esc(r.format || "–")}</td><td class="n">${r.supported ? `<span class="${r.clips_exact === r.clips ? "ok" : "bad"}">${r.clips_exact}/${r.clips}</span>` : "not supported"}</td><td class="n">${r.supported ? r.matching + "/" + r.of : "–"}</td><td class="n">${r.supported ? fmt(r.one_clip_ms) : "–"}</td><td class="n">${r.supported ? fmt(r.steady_ms_per_clip) : "–"}</td></tr>`);
       }
       report.streams.push(s);
     }
