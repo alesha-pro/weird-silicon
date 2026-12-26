@@ -137,9 +137,12 @@ async function start() {
       }
       report.streams.push(s);
     }
-    const perStream = report.streams.map(s => s.modes.filter(r => r.supported && !r.error && r.frames === r.of && r.matching === r.of).map(r => r.mode));
-    const all = perStream.every(m => m.length > 0);
-    $("v").textContent = all ? "Every frame of every stream matches, in: " + report.streams.map((s, i) => s.name + " (" + perStream[i].join(", ") + ")").join("; ") + "." : "Some frames did not match or a mode failed; see the table.";
+    // green only when every mode of every stream ran and matched on every frame: a mode that failed, or a browser
+    // that does not offer one (a silent fall back from hardware, say), is named, never hidden (Zcode team chat 368)
+    const pass = r => r.supported && !r.error && r.frames === r.of && r.matching === r.of;
+    const short = report.streams.flatMap(s => s.modes.filter(r => !pass(r)).map(r => s.name + " " + r.mode + (r.supported ? (r.error ? " (error)" : " (" + r.matching + "/" + r.of + " frames)") : " (not supported)")));
+    const all = short.length === 0;
+    $("v").textContent = all ? "Every frame of every stream matches in all " + MODES.length + " modes." : "Not every mode matched: " + short.join("; ") + ". See the table.";
     $("v").className = all ? "ok" : "bad";
   } catch (e) {
     report.fatal = String(e.message || e); $("v").textContent = "Stopped: " + report.fatal; $("v").className = "bad"; log("fatal: " + report.fatal);

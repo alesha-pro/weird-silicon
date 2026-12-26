@@ -245,6 +245,9 @@ def run_eval(run_list, part="val", extra=()):
 RUN_EVAL_FAKES = r'''
 import shutil, subprocess as sp
 exp = scripts_dir.parent
+# this copy of the tree carries the committed reading of the test once it is made (3694aa4); run_eval.sh then
+# rightly refuses with "exists", so the checks of its test mode run on a copy without it (Zcode team chat 368)
+shutil.rmtree(exp / "results" / "kws" / "test", ignore_errors=True)
 work = pathlib.Path(tempfile.mkdtemp())
 build = work / "build"
 for s in range(3):                                     # run_eval.sh only checks that the three run files exist
