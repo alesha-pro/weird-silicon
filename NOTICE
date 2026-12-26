@@ -27,6 +27,18 @@ THIRD-PARTY DATA ATTRIBUTION
    speaker s1 (CC-BY-4.0, Zenodo DOI 10.5281/zenodo.3625687). No
    third-party dataset video or audio is redistributed in this repository.
 
+   08-speech-in-bitstream: training, validation and test used Google
+   Speech Commands v2 (Warden 2018, arXiv:1804.03209; CC-BY-4.0). No
+   audio, feature array or stream built from it is redistributed in this
+   repository.
+
+CONTRIBUTED EXPERIMENTS
+
+   08-speech-in-bitstream was contributed by Mike Shevchenko (GitHub:
+   mikhashev). It was made with Claude Code (Anthropic), which wrote most
+   of its code, records and texts under his direction; its commits carry
+   a Co-Authored-By line for Claude.
+
 ORIGINAL MIT LICENSE TEXT (applies to the initial release commit 063d4e4)
 
 MIT License

@@ -180,15 +180,15 @@ What the mean is made of, from the same record (accuracy; the network against (B
 
 | | seed 0 | seed 1 | seed 2 | mean of the three | (B) |
 |---|---|---|---|---|---|
-| 11 speech classes (the primary set) | 0.634 | 0.624 | 0.539 | 0.598 | 0.540 |
+| 11 speech classes (the primary set) | 0.634 | 0.624 | 0.539 | 0.599 | 0.540 |
 | 12 classes, balanced | 0.650 | 0.641 | 0.563 | 0.618 | 0.564 |
 | full testing list, 11 classes | 0.480 | 0.451 | 0.357 | 0.429 | 0.393 |
 | "go" | 0.298 | 0.336 | 0.179 | 0.271 | 0.485 |
 
-- Two seeds carry the gain: on the speech set +9.4 and +8.4 points against (B), the third −0.1. Validation showed the same before the test (+11.4, +10.1, +1.7, Zcode 361).
+- Two seeds carry the gain: on the speech set, by clip, +9.4 and +8.4 points of accuracy against (B), the third −0.1. Validation showed the same before the test: by clip +11.2, +11.0 and +2.7; per speaker, the primary statistic, +11.4, +10.0 and +1.7 (Zcode 389, recomputed with the evaluator's functions).
 - On the full testing list (most clips "unknown") two networks are above (B) (+8.7, +5.8 points) and one below (−3.6); the mean is +3.6. This set was reported, not tested.
 - The best single network is about 65 % on 12 classes; the mean of the three is 61.8 % against 56.4 %. These are different figures and are named as such.
-- The weakest word for every network is "go" (18–34 % against 48.5 % for (B)).
+- "go" is the weakest word for seeds 0 and 2 and the second weakest for seed 1, after "unknown" (18–34 % against 48.5 % for (B); Zcode 389).
 - Ties at the top: 0, 0.04 % and 0 of the clips; the strict rule (a tie is wrong for the network) changed nothing.
 - Parameters in use: 12,120 for each network against 47,052 for (B): the gain is not bought with capacity.
 - The record keeps the mean and p, not the d of each speaker, so they cannot be recomputed from the record alone; the next stage keeps the per-speaker d (Zcode 361).
@@ -208,6 +208,6 @@ What the mean is made of, from the same record (accuracy; the network against (B
 | Chrome desktop, software modes (I420) | 5.1–6.6 | 5.7–9.9 |
 | iPhone Safari, any mode (NV12) | 17.8–19.1 | 24–27 |
 
-On the desktop the hardware path is slower than the software one at 768×256; the steady figure is the one to quote, one clip is a latency and is noisy (Zcode 376). Bytes on the wire for one clip: the I_PCM input frame 394,762 bytes and the network's B-frames 125,373–125,673 bytes (by seed), about 518 KB; a stream sends the SPS and PPS once (27 bytes). Section 8 says "the network once": in these streams the B-frames are sent with every clip, so the network crosses the wire once per clip.
+On the desktop the hardware path is slower than the software one at 768×256; the steady figure is the one to quote, one clip is a latency and is noisy (Zcode 376). Bytes on the wire for one clip: the I_PCM input frame, 393,018 bytes on average over the test sample and 392,851 over the validation sample (294,912 bytes of picture plus macroblock headers and the emulation-prevention bytes its runs of zeros need; 394,762 for an all-zero picture; Anti 387), and the network's B-frames, 125,373–125,673 bytes by seed: about 518 KB; a stream sends the SPS and PPS once (27 bytes). Section 8 says "the network once": in these streams the B-frames are sent with every clip, so the network crosses the wire once per clip.
 
-**Changes after the test, none to what was read.** The regression fixtures of the five `run_eval.sh` test-mode checks remove the committed reading from their temporary copy (`6f23c3b`, 50/50 in `results/regressions/run_2026-12-26e.txt`). `settings.json` gained `web_check` for the browser samples, so its sha256 differs from the `6f26edc0…` the test recorded; the test is pinned by `a276486`. The outside review's two non-blocking findings on `a276486` are fixed with regression pairs (`a474ff6`): labels must be integer class indices (bool, float or out-of-range labels are refused, compared without narrowing), and x must also match the committed copy of its meta file (`results/kws/<part>_meta.json`), so x rewritten together with the meta file beside it is refused. The frozen train and val arrays load as before.
+**Changes after the test, none to what was read.** The regression fixtures of the five `run_eval.sh` test-mode checks remove the committed reading from their temporary copy (`6f23c3b`, 50/50 in `results/regressions/run_2026-12-26e.txt`). `settings.json` gained `web_check` for the browser samples, so its sha256 differs from the `6f26edc0…` the test recorded; the test is pinned by `a276486`. The outside review's two non-blocking findings on `a276486` are fixed with regression pairs (`a474ff6`): labels must be integer class indices (bool, float or out-of-range labels are refused, compared without narrowing), and x must also match the committed copy of its meta file (`results/kws/<part>_meta.json`), so x rewritten together with the meta file beside it is refused; `kws_eval.py`'s own check of the val and test labels refuses non-integer labels the same way (Zcode 389). The frozen train and val arrays load as before.

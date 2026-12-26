@@ -10,7 +10,7 @@ The question was set before any test clip was read (`PREREG-kws.md`): does this 
 
 | accuracy | seed 0 | seed 1 | seed 2 | mean | (B) |
 |---|---|---|---|---|---|
-| 11 speech classes (the tested set) | 0.634 | 0.624 | 0.539 | 0.598 | 0.540 |
+| 11 speech classes (the tested set) | 0.634 | 0.624 | 0.539 | 0.599 | 0.540 |
 | 12 classes, balanced | 0.650 | 0.641 | 0.563 | 0.618 | 0.564 |
 | full testing list (mostly "unknown") | 0.480 | 0.451 | 0.357 | 0.429 | 0.393 |
 
@@ -18,7 +18,7 @@ What the mean hides:
 - **Two of the three networks carry the gain** (+9.4 and +8.4 points on the speech set); the third is level with (B) (−0.1). Validation showed the same before the test.
 - On the full testing list two networks are above (B) and one below; the mean is above. That set was reported, not tested.
 - About 65 % is the best single network; the mean of the three is 61.8 % against 56.4 %.
-- "go" is the weakest word for every network (18–34 %, (B) 48.5 %).
+- "go" is the weakest word for two networks and the second weakest for the third, after "unknown" (18–34 %, (B) 48.5 %).
 - This is a small network. The point is not a record accuracy: it is that a decoder computes it exactly and that it beats the linear baseline on unseen speakers.
 
 ## The decoders compute it exactly
@@ -44,7 +44,7 @@ Only the decoder step was timed (the page `phone_kws/index.html`: the time per c
 | Chrome desktop, software modes | 5.1–6.6 |
 | Chrome desktop, `prefer-hardware` | 26.0–26.5 |
 
-On the desktop the hardware path is slower than the software one at 768×256. One clip carries about 518 KB: the I_PCM input frame (394,762 bytes) and the network's B-frames (about 125 KB), which go with every clip.
+On the desktop the hardware path is slower than the software one at 768×256. One clip carries about 518 KB: the I_PCM input frame (about 393 KB: 294,912 bytes of picture plus headers and emulation-prevention bytes) and the network's B-frames (about 125 KB), which go with every clip.
 
 ## Check it yourself
 
