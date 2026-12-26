@@ -57,6 +57,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import kws_arrays  # noqa: E402
 import kws_carrier as kc  # noqa: E402
 import kws_graph  # noqa: E402
 
@@ -193,7 +194,9 @@ def load_part(fd, name, man, man_sha):
     if len(x) != len(entries) or len(y) != len(entries) or len(spk) != len(entries):
         bad.append(f"{len(x)} clips, the manifest lists {len(entries)}")
     else:
-        if not np.array_equal(y, np.array([e["class"] for e in entries], dtype=y.dtype)):
+        if kws_arrays.int_labels(y):          # bool or float labels equal the manifest's after a cast to their type
+            bad.append(kws_arrays.int_labels(y))
+        elif not np.array_equal(y.astype(np.int64), np.array([e["class"] for e in entries], dtype=np.int64)):
             bad.append("the classes differ from the manifest's")
         if [str(s) for s in spk] != [e["speaker"] for e in entries]:
             bad.append("the speakers differ from the manifest's")

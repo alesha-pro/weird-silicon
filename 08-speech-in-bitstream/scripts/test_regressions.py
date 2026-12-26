@@ -83,6 +83,8 @@ Expected: old -> 10 (caught), new -> 0 (holds).
                      indices load
   loader_checks_committed_x  load_checked refuses x whose rows were swapped together with a rewritten meta file
                      beside it: x is checked against the committed copy of the meta file too
+  eval_checks_label_dtype  kws_eval.py refuses val or test labels stored as bool or float (equal to the
+                     manifest's classes after a cast to their type, Zcode team chat 389); integer ones are evaluated
   label_audit_refuses_bool  the label audit refuses training labels stored as bool, which equal classes 0 and 1
                      after a cast; as integers they are audited
   no_hardcoding      the committed code names no machine place, no folder of the experiment and copies no
@@ -908,6 +910,18 @@ code = run_eval(runs)
 why = "classes differ" in str(code)
 verdict(why and not out.exists(), "arrays that differ from the manifest refused" if why and not out.exists()
         else f"arrays that differ from the manifest: written {out.exists()}, exit {code!r}")
+'''),
+    "eval_checks_label_dtype": (OLD_REVIEW6, PRELUDE + EVAL_FAKES + r'''
+control = run_eval(runs) in (None, 0) and out.exists()
+refused = {}
+for name, dt in (("bool", bool), ("float64", np.float64)):     # equal to the manifest's classes after a cast
+    clear(); save_arrays(y.astype(dt))
+    try:
+        code = run_eval(runs)
+    except Exception as e:                   # accepted, then broke further on: not a refusal
+        code = f"accepted, then {type(e).__name__}"
+    refused[name] = "y is " in str(code) and not out.exists()
+verdict(control and all(refused.values()), f"integer labels evaluated {control}; refused: {refused}")
 '''),
     "eval_records_inputs": (OLD_EVAL, PRELUDE + EVAL_FAKES + r'''
 code = run_eval(runs)
