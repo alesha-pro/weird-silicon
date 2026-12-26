@@ -122,12 +122,16 @@ async function runMode(mode, st, ref) {
 async function timed(cfg, aus) {
   let n = 0, err = null;
   const dec = new VideoDecoder({output: f => { n++; f.close(); }, error: e => { err = e; }});
-  dec.configure(cfg);
-  const t0 = performance.now();
-  aus.forEach((au, i) => dec.decode(new EncodedVideoChunk({type: au.key ? "key" : "delta", timestamp: i * 1000, data: au.data})));
-  await dec.flush();
-  const ms = performance.now() - t0;
-  dec.close();
+  let ms;
+  try {             // closed also when a decode or the flush throws: a hardware decoder left open holds its slot (Anti 375)
+    dec.configure(cfg);
+    const t0 = performance.now();
+    aus.forEach((au, i) => dec.decode(new EncodedVideoChunk({type: au.key ? "key" : "delta", timestamp: i * 1000, data: au.data})));
+    await dec.flush();
+    ms = performance.now() - t0;
+  } finally {
+    try { if (dec.state !== "closed") dec.close(); } catch (e) {}
+  }
   if (err) throw err;
   if (n !== aus.length) throw new Error(n + " frames out of " + aus.length + " in a timed run");
   return ms;
