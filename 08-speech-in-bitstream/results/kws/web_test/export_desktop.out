@@ -1,0 +1,5 @@
+test: 4752 clips, x array sha256 b4753b3dbbf89ba04fe528e1128d774dc709f5aab227877ec5ef50e08db7fee8 (as its meta file); sample: 100 clips, every 47th from 0, sha256 of the indices ef920ed668475247e96adc6618cc56d688cad109b7568fee0e42bb64efae370a
+seed 0: ckpt sha256 8ed951a82fc4b4014d05bc083941cef82224027ea377f64cebaf7e5e90465ac2, stream 51840795 bytes sha256 503f3772436328eb4b55f224040a6173f9b85599553327eff27d3204d8bdb1bb, 3300 frames, FFmpeg software equal on all
+seed 1: ckpt sha256 a5fa7b19b439726202ba95de11c5906165255f5f63ab7fcb8f5523450cca688e, stream 51869095 bytes sha256 e03b06a8d0c5c6f20584a62cbab791d240538d09c1f22787f5be0e7681ecfbbb, 3300 frames, FFmpeg software equal on all
+seed 2: ckpt sha256 007f20eb5496681b3fece2f46a86df3d78bafe546de542f81bf6376504c8236d, stream 51839095 bytes sha256 f0039517f618315a874f4552160fba525f9f7aa6a05bdaf3eb27b8e5fce29338, 3300 frames, FFmpeg software equal on all
+written: seed0, seed1, seed2 and streams.json
