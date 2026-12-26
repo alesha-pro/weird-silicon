@@ -2,7 +2,7 @@
 
 A keyword-spotting network that runs inside a stock H.264 decoder. One second of speech becomes a log-mel picture, the picture is stored as an uncompressed I_PCM frame, and the network's 32 layers follow it as B-frames with weighted bi-prediction (the mechanism of experiment 01). An unmodified decoder decodes the stream; in its last frame each class owns a region, and the sum of that region's pixels is the class's score. There are 12 classes: *yes, no, up, down, left, right, on, off, stop, go*, "unknown" and "silence" (Speech Commands v2, the 12-class task of Warden 2018).
 
-The question was set before any test clip was read (`PREREG-kws.md`): does this 12,120-weight network, computed by the decoder, beat a linear classifier on the same pictures, judge (B), with 47,052 weights? The criterion: the mean per-speaker gain over the 11 speech classes, averaged over three trained copies (seeds 0, 1, 2), at least +5 points, with p ≤ 0.05 in a sign-flip test.
+The question was set before any test clip was read (`PREREG-kws.md`): does this 12,208-weight network, computed by the decoder, beat a linear classifier on the same pictures, judge (B), with 47,052 weights? The criterion: the mean per-speaker gain over the 11 speech classes, averaged over three trained copies (seeds 0, 1, 2), at least +5 points, with p ≤ 0.05 in a sign-flip test.
 
 ## Result (read once, on the held-out test part)
 
