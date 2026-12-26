@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoder check</title>
+<meta name="claude:search" content="A test page that runs a small neural network stored in an H.264 video through the browser's own video decoder, and the same network in plain JavaScript. It checks every output frame against a reference hash and times both ways, at two frame sizes. A plain report with a copy button.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mut:light-dark(#5a6170,#9aa1ad);--ok:light-dark(#0b6b3a,#5fd38d);--bad:light-dark(#c1121f,#ff6b6b);--acc:light-dark(#0b4f8a,#6fb0ff);--line:light-dark(#e3e5ea,#262b35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:34px;line-height:1.05;margin:8px 0 6px}
+h2{font-size:20px;margin:22px 0 6px}
+p{margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+button{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+#verdict{font-size:20px;font-weight:700;margin:18px 0 8px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+pre{overflow-x:auto;background:light-dark(#f4f5f7,#161a21);padding:10px;border-radius:8px;font-size:12px;max-height:320px}
+</style>
+</head>
+<body>
+<main>
+<h1>Decoder check</h1>
+<p>A 32-layer image network is stored inside an H.264 video (weird-silicon, experiment 01, commit 063d4e4). This page computes it two ways on this device: with the browser's own video decoder, and with plain single-threaded JavaScript doing the same integer arithmetic. Every one of the 33 frames is checked against a reference hash, at two frame sizes.</p>
+<p class="mut">Nothing leaves this page. Press Start (about a minute), then Copy result and paste it into the chat.</p>
+<div class="row"><button id="go">Start</button><button id="copy" class="sec" disabled>Copy result</button></div>
+<div id="verdict"></div>
+<div id="tables"></div>
+<h2>What the timers include</h2>
+<p class="mut"><b>Decoder, one run:</b> from the first decode() of a freshly configured decoder to flush(); the decoder is created and configured before the timer. <b>Decoder, steady:</b> the stream fed 8 times into one decoder, one flush at the end, time divided by 8. <b>Readback:</b> copyTo of one decoded frame into memory. <b>JavaScript:</b> the 32 layers from frame 0 to frame 32 in typed arrays, nothing allocated inside the loop, one thread, no WASM or SIMD. Neither side includes packing the input or unpacking the output, and no timer includes hashing.</p>
+<pre id="log"></pre>
+</main>
+<script>
+{
+const CASES = [
+  { id: 'big', label: '1536×512 (12 tiles of 256)', stream: 'stream.h264', plan: 'plan.json' },
+  { id: 'small', label: '768×256 (12 tiles of 128)', stream: 'stream128.h264', plan: 'plan128.json' }
+];
+const MODES = ['prefer-hardware', 'prefer-software', 'no-preference'];
+const RUNS = 7, WARM = 2, STEADY = 8, JS_INNER = 3;
+const $ = id => document.getElementById(id);
+const lines = [];
+const log = s => { lines.push(s); $('log').textContent = lines.join('\n'); };
+let report = null;
+
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const sha = async u8 => hex(await crypto.subtle.digest('SHA-256', u8));
+const median = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[(s.length - 1) >> 1] : NaN; };
+const round = a => a.map(x => Math.round(x * 100) / 100);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function units(d) {
+  const nals = [];
+  for (let i = 0; i + 3 < d.length; i++) {
+    if (d[i] === 0 && d[i + 1] === 0 && (d[i + 2] === 1 || (d[i + 2] === 0 && d[i + 3] === 1))) {
+      const hdr = d[i + 2] === 1 ? i + 3 : i + 4;
+      nals.push({ start: i, hdr, type: d[hdr] & 31 });
+      i = hdr;
+    }
+  }
+  nals.forEach((n, k) => { n.end = k + 1 < nals.length ? nals[k + 1].start : d.length; });
+  const sps = nals.find(n => n.type === 7);
+  const aus = [];
+  let cur = null;
+  for (const n of nals) {
+    const slice = n.type === 1 || n.type === 5;
+    if (!cur || n.type === 7 || (slice && cur.hasSlice)) { cur = { start: n.start, end: n.end, key: false, hasSlice: false }; aus.push(cur); }
+    cur.end = n.end;
+    if (slice) cur.hasSlice = true;
+    if (n.type === 5) cur.key = true;
+  }
+  const codec = 'avc1.' + [1, 2, 3].map(k => d[sps.hdr + k].toString(16).padStart(2, '0')).join('').toUpperCase();
+  return { codec, aus: aus.map(a => ({ key: a.key, data: d.subarray(a.start, a.end) })) };
+}
+
+function luma(buf, layout, W, H) {
+  const y = new Uint8Array(W * H), { offset, stride } = layout[0];
+  for (let r = 0; r < H; r++) y.set(buf.subarray(offset + r * stride, offset + r * stride + W), r * W);
+  return y;
+}
+
+function feed(dec, aus, rep) {
+  for (let k = 0; k < rep; k++)
+    aus.forEach((a, i) => dec.decode(new EncodedVideoChunk({ type: a.key ? 'key' : 'delta', timestamp: (k * aus.length + i) * 1000, data: a.data })));
+}
+
+// All 33 frames read back and hashed, plus one copyTo timing per frame.
+async function decoderFrames(config, aus, W, H) {
+  const frames = [], copyMs = [];
+  let err = null, format = '';
+  const pending = [];
+  const dec = new VideoDecoder({
+    output: f => {
+      if (!format) format = f.format;
+      const buf = new Uint8Array(f.allocationSize());
+      const t = performance.now();
+      const k = pending.length;
+      pending.push(f.copyTo(buf).then(layout => { copyMs.push(performance.now() - t); frames[k] = luma(buf, layout, W, H); }).finally(() => f.close()));
+    },
+    error: e => { err = e; }
+  });
+  dec.configure(config);
+  feed(dec, aus, 1);
+  await dec.flush();
+  await Promise.all(pending);
+  dec.close();
+  if (err) throw err;
+  return { frames, copyMs, format };
+}
+
+async function decoderTimed(config, aus, rep) {
+  let n = 0, err = null;
+  const dec = new VideoDecoder({ output: f => { n++; f.close(); }, error: e => { err = e; } });
+  dec.configure(config);
+  const t0 = performance.now();
+  feed(dec, aus, rep);
+  await dec.flush();
+  const ms = performance.now() - t0;
+  dec.close();
+  if (err) throw err;
+  return { ms: ms / rep, frames: n };
+}
+
+function makeSim(plan) {
+  const { W, H, TW, TH, GX, ops } = plan;
+  const frames = Array.from({ length: ops.length + 1 }, () => new Uint8Array(W * H));
+  const xi0 = new Int32Array(TW), xi1 = new Int32Array(TW);
+  const cl = (v, hi) => v < 0 ? 0 : v > hi ? hi : v;
+  function run(f0) {
+    frames[0].set(f0);
+    for (let k = 0; k < ops.length; k++) {
+      const op = ops[k], A = frames[op.r0], B = frames[op.r1], O = frames[k + 1];
+      for (let c = 0; c < op.ch.length; c++) {
+        const ch = op.ch[c];
+        const sx0 = ch[0], sy0 = ch[1], w0 = ch[2], sx1 = ch[4], sy1 = ch[5], w1 = ch[6];
+        const oo = (ch[3] + ch[7] + 1) >> 1;
+        const ty = Math.floor(c / GX) * TH, tx = (c % GX) * TW;
+        for (let x = 0; x < TW; x++) { xi0[x] = cl(tx + x + sx0, W - 1); xi1[x] = cl(tx + x + sx1, W - 1); }
+        for (let y = 0; y < TH; y++) {
+          const ra = cl(ty + y + sy0, H - 1) * W, rb = cl(ty + y + sy1, H - 1) * W, ro = (ty + y) * W + tx;
+          for (let x = 0; x < TW; x++) {
+            const v = ((A[ra + xi0[x]] * w0 + B[rb + xi1[x]] * w1 + 16) >> 5) + oo;
+            O[ro + x] = v < 0 ? 0 : v > 255 ? 255 : v;
+          }
+        }
+      }
+    }
+    return frames;
+  }
+  return run;
+}
+
+async function runCase(cs) {
+  const out = { id: cs.id, label: cs.label, modes: [], js: null };
+  const [sr, pr] = await Promise.all([fetch(cs.stream), fetch(cs.plan)]);
+  if (!sr.ok || !pr.ok) throw new Error(cs.id + ': HTTP ' + sr.status + '/' + pr.status);
+  const d = new Uint8Array(await sr.arrayBuffer()), plan = await pr.json();
+  out.stream_sha256 = await sha(d);
+  out.stream_ok = out.stream_sha256 === plan.stream_sha256;
+  const { codec, aus } = units(d);
+  out.codec = codec;
+  const W = plan.W, H = plan.H, REF = plan.frame_sha256;
+  log(`${cs.id}: ${d.length} bytes, sha256 ${out.stream_ok ? 'ok' : 'DIFFERS'}, ${aus.length} access units, ${codec}`);
+  let f0 = null;
+  for (const mode of MODES) {
+    const r = { mode, supported: false, match: 0, of: REF.length, frames: 0, format: '', run_ms: [], steady_ms: NaN, copy_ms: NaN, error: '' };
+    const config = { codec, codedWidth: W, codedHeight: H, hardwareAcceleration: mode, optimizeForLatency: true };
+    try {
+      r.supported = !!(await VideoDecoder.isConfigSupported(config)).supported;
+      if (r.supported) {
+        const fr = await decoderFrames(config, aus, W, H);
+        r.frames = fr.frames.length; r.format = fr.format; r.copy_ms = median(fr.copyMs);
+        for (let k = 0; k < Math.min(fr.frames.length, REF.length); k++) if (await sha(fr.frames[k]) === REF[k]) r.match++;
+        if (!f0 && fr.frames.length && await sha(fr.frames[0]) === REF[0]) f0 = fr.frames[0];
+        for (let k = 0; k < RUNS; k++) { const t = await decoderTimed(config, aus, 1); if (k >= WARM) r.run_ms.push(t.ms); }
+        r.steady_ms = (await decoderTimed(config, aus, STEADY)).ms;
+      }
+    } catch (e) { r.error = String(e.message || e); }
+    r.run_ms_median = median(r.run_ms);
+    out.modes.push(r);
+    log(`  ${mode}: ${JSON.stringify({ ...r, run_ms: round(r.run_ms) })}`);
+  }
+  const js = { match: 0, of: REF.length, ms: [], error: '' };
+  try {
+    if (!f0) throw new Error('no decoder produced a correct frame 0 to start from');
+    const run = makeSim(plan);
+    const frames = run(f0);
+    for (let k = 0; k < REF.length; k++) if (await sha(frames[k]) === REF[k]) js.match++;
+    for (let k = 0; k < RUNS; k++) {
+      const t0 = performance.now();
+      for (let i = 0; i < JS_INNER; i++) run(f0);
+      const ms = (performance.now() - t0) / JS_INNER;
+      if (k >= WARM) js.ms.push(ms);
+    }
+  } catch (e) { js.error = String(e.message || e); }
+  js.ms_median = median(js.ms);
+  out.js = js;
+  log(`  javascript: ${JSON.stringify({ ...js, ms: round(js.ms) })}`);
+  return out;
+}
+
+function render(c) {
+  const f = x => isNaN(x) ? '–' : x.toFixed(1);
+  const m = (n, of) => `<span class="${n === of ? 'ok' : 'bad'}">${n}/${of}</span>`;
+  const rows = c.modes.map(r => `<tr><td>${esc(r.mode)}${r.format ? ' · ' + esc(r.format) : ''}</td><td>${r.supported ? m(r.match, r.of) : 'not supported'}</td><td class="n">${f(r.run_ms_median)}</td><td class="n">${f(r.steady_ms)}</td><td class="n">${f(r.copy_ms)}</td></tr>`).join('');
+  const js = `<tr><td>JavaScript, 1 thread</td><td>${m(c.js.match, c.js.of)}</td><td class="n">${f(c.js.ms_median)}</td><td class="n">–</td><td class="n">–</td></tr>`;
+  $('tables').insertAdjacentHTML('beforeend', `<h2>${esc(c.label)}</h2><div class="scroll"><table><thead><tr><th>Path</th><th>Frames matching</th><th>ms one run</th><th>ms steady</th><th>ms readback</th></tr></thead><tbody>${rows}${js}</tbody></table></div>`);
+}
+
+async function start() {
+  $('go').disabled = true; $('copy').disabled = true; lines.length = 0; $('tables').innerHTML = '';
+  $('verdict').textContent = 'Running…'; $('verdict').className = '';
+  report = { page: 'decoder-check v2', ua: navigator.userAgent, cores: navigator.hardwareConcurrency, cases: [] };
+  try {
+    if (!('VideoDecoder' in self)) throw new Error('This browser has no WebCodecs VideoDecoder.');
+    for (const cs of CASES) { const c = await runCase(cs); report.cases.push(c); render(c); }
+    const big = report.cases[0], ok = big.modes.filter(r => r.match === r.of);
+    const best = ok.length ? Math.min(...ok.map(r => r.run_ms_median)) : NaN;
+    const allOk = report.cases.every(c => c.js.match === c.js.of && c.modes.some(r => r.match === r.of));
+    $('verdict').textContent = allOk ? `All 33 frames match on the decoder and in JavaScript. Large frame: decoder ${best.toFixed(1)} ms a run, JavaScript ${big.js.ms_median.toFixed(1)} ms.` : 'Some frames did not match the reference; see the tables.';
+    $('verdict').className = allOk ? 'ok' : 'bad';
+  } catch (e) {
+    report.fatal = String(e.message || e);
+    $('verdict').textContent = 'Stopped: ' + report.fatal; $('verdict').className = 'bad';
+    log('fatal: ' + report.fatal);
+  }
+  window.__report = report;
+  $('go').disabled = false; $('copy').disabled = false;
+}
+
+$('go').addEventListener('click', start);
+$('copy').addEventListener('click', async () => {
+  const t = JSON.stringify(report, null, 1);
+  try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Copied'; }
+  catch { log('Copy was refused; the result is below.'); log(t); }
+});
+if (location.hash === '#auto') start();
+}
+</script>
+</body>
+</html>

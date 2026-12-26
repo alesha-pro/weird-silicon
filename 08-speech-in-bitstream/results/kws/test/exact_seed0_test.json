@@ -1,0 +1,13 @@
+{
+ "ckpt": "<build_dir>/kws/train/v0_seed0/best.pt",
+ "part": "test",
+ "decoder": "sw",
+ "clips": 4752,
+ "frames_per_clip": 33,
+ "decoder_runs": 75,
+ "frames_compared": 156816,
+ "mismatching_clips": 0,
+ "mismatching_frames": 0,
+ "first_mismatches": [],
+ "bframes_bytes": 125390
+}

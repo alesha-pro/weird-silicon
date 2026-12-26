@@ -1,0 +1,8 @@
+{
+ "_doc": "Copy to local.json (not committed) and fill in this machine's places. No key has a default: a missing one stops the script that needs it.",
+ "data_root": "<the extracted speech_commands folder>",
+ "build_dir": "<a folder outside the repository for features, weights and runs>",
+ "card_lease": "<the card lease JSON file of the shared GPU>",
+ "python": "<the project's Python with numpy and torch, for the pre-push tests>",
+ "cpu_threads": "<CPU threads for kws_eval.py on the CPU: a property of this machine; leave some to a run on the card>"
+}

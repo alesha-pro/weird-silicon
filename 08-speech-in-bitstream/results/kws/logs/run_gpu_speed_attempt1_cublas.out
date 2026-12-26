@@ -1,0 +1,17 @@
+card before the check: {'processes_on_card': ['55340, <home>\\AppData\\Roaming\\uv\\python\\cpython-3.10.20-windows-x86_64-none\\python.exe, [N/A]'], 'gpu_load_pct': '0', 'memory_used_mb': '222'}
+Traceback (most recent call last):
+  File "<repo>\06-speech-in-bitstream\scripts\kws_speed.py", line 163, in <module>
+    main()
+  File "<repo>\06-speech-in-bitstream\scripts\kws_speed.py", line 153, in main
+    r = measure(g, tx, ty, batch, mode, dev, cap_gb if cap_gb is not None else float("inf"))
+  File "<repo>\06-speech-in-bitstream\scripts\kws_speed.py", line 75, in measure
+    step()
+  File "<repo>\06-speech-in-bitstream\scripts\kws_speed.py", line 64, in step
+    scores = model(kc.input_canvas(g, tx[pick]), mode=mode)
+  File "<home>\Documents\dpc-research\autoresearch-win-rtx\.venv\lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "<home>\Documents\dpc-research\autoresearch-win-rtx\.venv\lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "<repo>\06-speech-in-bitstream\scripts\kws_carrier.py", line 269, in forward
+    return out @ self.mask.t()
+RuntimeError: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility

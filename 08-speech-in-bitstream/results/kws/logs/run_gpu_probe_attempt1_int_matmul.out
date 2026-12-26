@@ -1,0 +1,21 @@
+graph v0: 32 frames, 12120 parameters in use; train 87843 clips [3228, 3130, 2948, 3134, 3037, 3019, 3086, 2970, 3111, 3106, 54074, 3000]; val 4200; device cuda
+Traceback (most recent call last):
+  File "<repo>\06-speech-in-bitstream\scripts\kws_train.py", line 247, in <module>
+    main()
+  File "<repo>\06-speech-in-bitstream\scripts\kws_train.py", line 191, in main
+    evaluate(0, "init", None)
+  File "<repo>\06-speech-in-bitstream\scripts\kws_train.py", line 149, in evaluate
+    ev = accuracy_exact(model, g, vx, vy, a.eval_batch)
+  File "<repo>\06-speech-in-bitstream\scripts\kws_train.py", line 41, in accuracy_exact
+    s = model(kc.input_canvas(g, x_u8[i:i + batch]), mode=mode)
+  File "<home>\Documents\dpc-research\autoresearch-win-rtx\.venv\lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "<home>\Documents\dpc-research\autoresearch-win-rtx\.venv\lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "<repo>\06-speech-in-bitstream\scripts\kws_carrier.py", line 230, in forward
+    return self._forward_int(x, clip=(mode == "exact"))
+  File "<home>\Documents\dpc-research\autoresearch-win-rtx\.venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "<repo>\06-speech-in-bitstream\scripts\kws_carrier.py", line 280, in _forward_int
+    return out.to(torch.int64) @ self.mask.t().to(torch.int64)
+NotImplementedError: "addmm_cuda" not implemented for 'Long'

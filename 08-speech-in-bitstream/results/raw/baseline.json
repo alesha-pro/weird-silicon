@@ -1,0 +1,852 @@
+{
+  "inputs": {
+    "sample_noisy.png": "486b06474150fda430a9ae1bcb9751ba32080c42389050905ee6f9ee1950e8b0",
+    "static_nn.h264": "3b551386722cd131e1d4e5f8fcff3bb406035a5f3097f38652dca265b495ff77"
+  },
+  "run_demo_cpu_verify_flag": {
+    "exit_code": 0,
+    "stdout": "[audit] static_nn.h264: 1536x512 (256x256 tiles) | 32 B-frames | 98,304 MBs | 0 residual coeffs | weights [-48, 48]\r\n[decode] backend=none | decoded 33 frames (25,952,256 px) in 86.5 ms\r\n[done] saved denoised 224x224 RGB output -> speech-in-bitstream\\results\\raw\\denoised_cpu.png\r\n",
+    "stderr": "",
+    "verify_lines": [],
+    "stream": "speech-in-bitstream/results/raw/nn_demo_cpu.h264",
+    "stream_sha256": "16345922ff4966e28f562c18842ccd316e0b47d8df0daaf880d371c7ae04e1e3",
+    "stream_bytes": 1749301,
+    "output_png": "speech-in-bitstream/results/raw/denoised_cpu.png",
+    "output_png_sha256": "0f4f54d73fa1dfd4069ecd60ddddb2db1f8eba644456e0e1193c71ef265ad395"
+  },
+  "stream_info": {
+    "width": 1536,
+    "height": 512,
+    "pix_fmt": "yuvj420p"
+  },
+  "decode_software": {
+    "exit_code": 0,
+    "stderr": "",
+    "bytes": 25952256,
+    "frame_count": 33,
+    "trailing_bytes": 0,
+    "frames": [
+      {
+        "frame": 0,
+        "md5": "74f8d89ef17ddf04594314d793e1847e",
+        "sha256": "1e6fd1a27be110d1ae6e42996c1b6258325172e90c50ef4edc86400eeb184959"
+      },
+      {
+        "frame": 1,
+        "md5": "1240f2953e4e64b1f4bd0bb83290b1f5",
+        "sha256": "26ae3dc2370883ae879205a2aa7a780e5b79e287b8fcbfee7c0bcf52ce564b88"
+      },
+      {
+        "frame": 2,
+        "md5": "eea7a291d703c38dab83a61e77796887",
+        "sha256": "f0d9c4c1ce28d1e6c00244c8907f519486dd8e58aca3a8c71c491606241c252f"
+      },
+      {
+        "frame": 3,
+        "md5": "9e502d81d4375db8a2513b40b708d170",
+        "sha256": "c351b3a01fa8584522906314c6e21c9a3a37889374783142d6bc458cad933ccd"
+      },
+      {
+        "frame": 4,
+        "md5": "079a202ee3d7e8d92a72f3eb7e94fda2",
+        "sha256": "9a588ab6f9a2e336fab9f2e432fd5b2b5c110f31d36eca3b9e2578481c042eb2"
+      },
+      {
+        "frame": 5,
+        "md5": "514b31c5719a3d7fbfa63ee202e0a1e2",
+        "sha256": "d99cb3023fba027de950649594e45b19baadd887a39b59087074eaf86a78ecf1"
+      },
+      {
+        "frame": 6,
+        "md5": "e0d2a61ccc54f6732d905d30ebb10df8",
+        "sha256": "00334b01f9100411cc49d28416e3a62d06742b879d95b5389f57b07aec8d7655"
+      },
+      {
+        "frame": 7,
+        "md5": "b54f0fd112a69dd060e1c4832b6b869f",
+        "sha256": "9ea09925d68594eaa5a9998130b0e20dce488a061fb692ad95a0ed7e1db8d3ec"
+      },
+      {
+        "frame": 8,
+        "md5": "bdb2d4c330720e8dc79e05564265323f",
+        "sha256": "756352fd8f3b4b3af686c6ec0d0d0a3ca665c95e190be6735e4282bf97281a25"
+      },
+      {
+        "frame": 9,
+        "md5": "74a0a704b7198dff7439e238056d43de",
+        "sha256": "bcf3e3928a05e74a8e537cd539834fde9bd19d0e6819571a80de9c598ad8ccd5"
+      },
+      {
+        "frame": 10,
+        "md5": "ccfce4c8c1b1f211cb31c8427fbd8297",
+        "sha256": "d2e9507c3e9bdd5110e335d1a61ab0bf0b21bd1e2e3147179aada8f3c15a6718"
+      },
+      {
+        "frame": 11,
+        "md5": "52ae886193ea00a64af89d364f809d2e",
+        "sha256": "de585fc2826fe68c2789ed5abde0a9ed7b546435d55643e0ef433d221e02e9f4"
+      },
+      {
+        "frame": 12,
+        "md5": "4f39407cc15c3ab4c876a6a5db7138d5",
+        "sha256": "82fcde3c5ddc68e3000d1933d3b7673e716b7dc333528bc2d77a65c699327638"
+      },
+      {
+        "frame": 13,
+        "md5": "4103781afc86807888d5f04b5280551a",
+        "sha256": "b6e4290b189b800ff2eb2548098b83a23aea176d6a2a2e14a6ebe64943ad2edf"
+      },
+      {
+        "frame": 14,
+        "md5": "1fb6c705d2ea08761e8581817967dba3",
+        "sha256": "61cd87d116bc858c1ecd2f66c8a100918d1080b7ce8323a9961678f6a2310ea7"
+      },
+      {
+        "frame": 15,
+        "md5": "0ea8ff333cd10739d7594039d3842d8b",
+        "sha256": "0a0607f1bfd4a6f41ad40ed43b3f7a31b6bb4a468b6718467329d2997e1754d5"
+      },
+      {
+        "frame": 16,
+        "md5": "c7ccca6ebb640343fbe2c803509abb4b",
+        "sha256": "e452928a66a91815233afa17ea0262e154689fcf919e2ae7251b24bf1797776c"
+      },
+      {
+        "frame": 17,
+        "md5": "da21b93c47155626a7008536c5c53d68",
+        "sha256": "5588eb01e6c07c863066d6366ac74fbe70b964e5b31b817b7657fa5de2e527ad"
+      },
+      {
+        "frame": 18,
+        "md5": "f77ae5d214c37d13c7b6abc2d6519814",
+        "sha256": "c426962aa898bb8a4e13c43c829d9134a3d527f8ad734f7e241df31415fc4116"
+      },
+      {
+        "frame": 19,
+        "md5": "daabbc6246e9059e3271d3dca80bbd6c",
+        "sha256": "d26385c019b4bb463726da31cb3e93103629940179358209b294c6ca76d4548f"
+      },
+      {
+        "frame": 20,
+        "md5": "4a5943542e1320b40a99f0792d234cbb",
+        "sha256": "d968d6c5a991a2ebe263ea5504b3cf93ad52412f601537c7fe768021ffc505ec"
+      },
+      {
+        "frame": 21,
+        "md5": "cd5d2ffcc43bcab0d4769ebb3c216594",
+        "sha256": "9c6a124ca4dacf894d37db0766535df40006f1dcbef6a71c842e571008072952"
+      },
+      {
+        "frame": 22,
+        "md5": "1166426bee500170d8613ba40dc19b80",
+        "sha256": "6c3497f3387cdbe3ffbbb7b700b1e547a1c9215814d57958aa123324e571736e"
+      },
+      {
+        "frame": 23,
+        "md5": "40deeda3edb7b307459ea3a934622754",
+        "sha256": "9f0b1138fb8e4182373bbc3da9262b97ac2443963ded282d3e2c6b748512b30c"
+      },
+      {
+        "frame": 24,
+        "md5": "59d37da5daf67832e60b2709bd0c2ed0",
+        "sha256": "9324b48b6599ecfb179029f7929555f2c8f29f090d2bf7994dcb7c7d6ec90844"
+      },
+      {
+        "frame": 25,
+        "md5": "36994125afab79a03799ef33abca32b7",
+        "sha256": "b43461f10e223aca3e9307da9a1a878b8009f08421ddc9c0d5aacf1df39bb1bf"
+      },
+      {
+        "frame": 26,
+        "md5": "90ea4538e6a344e012765c0e2c533ed6",
+        "sha256": "3e1d5b7a049f64da0b408fcd4ae4c1e0a4aa8758a3b797d58961795b3e215f3c"
+      },
+      {
+        "frame": 27,
+        "md5": "eb92b9c768250882f30ef6c7d95a3a8d",
+        "sha256": "648483b99d5a4393082d1aaafa622db35644d69d02c9f2880055efc56e16c85c"
+      },
+      {
+        "frame": 28,
+        "md5": "c568d299c7ba8f9b4e898a92c856457e",
+        "sha256": "9514a0f25920ab6f17d4c9494ba91411ac8bbab84ff1b92f12cc8494b8d7d390"
+      },
+      {
+        "frame": 29,
+        "md5": "c04187e7dbc5da9a523f9a583501c3ac",
+        "sha256": "204b57a8bb437d47018e35504b539fa5ae4c6850fc554b09a0c19448e041ffce"
+      },
+      {
+        "frame": 30,
+        "md5": "92fdb3c2516881c8e59513ab0684cf33",
+        "sha256": "4c46fed0d93a31ea3b4b35fac05394f36240386156eb190f838aec62a59a2565"
+      },
+      {
+        "frame": 31,
+        "md5": "964fcefda8f61d8ab3619d5d2dd2031a",
+        "sha256": "d422e42207051475af0777de0200041780e26d97285f3fe63f43b67b8ef23f94"
+      },
+      {
+        "frame": 32,
+        "md5": "69250d1537f430a6b477a84008484332",
+        "sha256": "fada899e136810089bda674376e2bef0cda126aa891e73b62bfaae75581a533e"
+      }
+    ]
+  },
+  "reference_check": {
+    "0": {
+      "expected_md5": "74f8d89ef17ddf04594314d793e1847e",
+      "got_md5": "74f8d89ef17ddf04594314d793e1847e",
+      "result": "MATCH"
+    },
+    "32": {
+      "expected_md5": "69250d1537f430a6b477a84008484332",
+      "got_md5": "69250d1537f430a6b477a84008484332",
+      "result": "MATCH"
+    }
+  },
+  "audit_zero_residual": {
+    "exit_code": 0,
+    "stdout": "{\r\n  \"file\": \"01-silicon-bframe/static_nn.h264\",\r\n  \"total_bytes\": 266953,\r\n  \"static_nn_b_bytes\": 266926,\r\n  \"sps\": {\r\n    \"profile_idc\": 77,\r\n    \"level_idc\": 51,\r\n    \"width\": 1536,\r\n    \"height\": 512,\r\n    \"num_mbs\": 3072,\r\n    \"frame_num_bits\": 8,\r\n    \"poc_lsb_bits\": 8,\r\n    \"max_num_ref_frames\": 8\r\n  },\r\n  \"pps\": {\r\n    \"entropy_coding_mode_flag\": 0,\r\n    \"l0_default\": 1,\r\n    \"l1_default\": 1,\r\n    \"weighted_pred_flag\": 1,\r\n    \"weighted_bipred_idc\": 1,\r\n    \"deblocking_filter_control_present_flag\": 1\r\n  },\r\n  \"idr_frames\": 0,\r\n  \"b_slices\": 32,\r\n  \"total_b_macroblocks_parsed\": 98304,\r\n  \"nonzero_cbp_macroblocks\": 0,\r\n  \"total_residual_coefficients\": 0,\r\n  \"deblocking_disabled_all_slices\": true,\r\n  \"weight_entries_total\": 768,\r\n  \"nonzero_weights\": 765,\r\n  \"negative_weights\": 167,\r\n  \"weight_range\": [\r\n    -48,\r\n    48\r\n  ],\r\n  \"offset_range\": [\r\n    -82,\r\n    40\r\n  ]\r\n}\r\n",
+    "stderr": ""
+  },
+  "decode_gpu": {
+    "cuda": {
+      "exit_code": 0,
+      "stderr": "",
+      "bytes": 25952256,
+      "frame_count": 33,
+      "trailing_bytes": 0,
+      "frames": [
+        {
+          "frame": 0,
+          "md5": "74f8d89ef17ddf04594314d793e1847e",
+          "sha256": "1e6fd1a27be110d1ae6e42996c1b6258325172e90c50ef4edc86400eeb184959"
+        },
+        {
+          "frame": 1,
+          "md5": "1240f2953e4e64b1f4bd0bb83290b1f5",
+          "sha256": "26ae3dc2370883ae879205a2aa7a780e5b79e287b8fcbfee7c0bcf52ce564b88"
+        },
+        {
+          "frame": 2,
+          "md5": "eea7a291d703c38dab83a61e77796887",
+          "sha256": "f0d9c4c1ce28d1e6c00244c8907f519486dd8e58aca3a8c71c491606241c252f"
+        },
+        {
+          "frame": 3,
+          "md5": "9e502d81d4375db8a2513b40b708d170",
+          "sha256": "c351b3a01fa8584522906314c6e21c9a3a37889374783142d6bc458cad933ccd"
+        },
+        {
+          "frame": 4,
+          "md5": "079a202ee3d7e8d92a72f3eb7e94fda2",
+          "sha256": "9a588ab6f9a2e336fab9f2e432fd5b2b5c110f31d36eca3b9e2578481c042eb2"
+        },
+        {
+          "frame": 5,
+          "md5": "514b31c5719a3d7fbfa63ee202e0a1e2",
+          "sha256": "d99cb3023fba027de950649594e45b19baadd887a39b59087074eaf86a78ecf1"
+        },
+        {
+          "frame": 6,
+          "md5": "e0d2a61ccc54f6732d905d30ebb10df8",
+          "sha256": "00334b01f9100411cc49d28416e3a62d06742b879d95b5389f57b07aec8d7655"
+        },
+        {
+          "frame": 7,
+          "md5": "b54f0fd112a69dd060e1c4832b6b869f",
+          "sha256": "9ea09925d68594eaa5a9998130b0e20dce488a061fb692ad95a0ed7e1db8d3ec"
+        },
+        {
+          "frame": 8,
+          "md5": "bdb2d4c330720e8dc79e05564265323f",
+          "sha256": "756352fd8f3b4b3af686c6ec0d0d0a3ca665c95e190be6735e4282bf97281a25"
+        },
+        {
+          "frame": 9,
+          "md5": "74a0a704b7198dff7439e238056d43de",
+          "sha256": "bcf3e3928a05e74a8e537cd539834fde9bd19d0e6819571a80de9c598ad8ccd5"
+        },
+        {
+          "frame": 10,
+          "md5": "ccfce4c8c1b1f211cb31c8427fbd8297",
+          "sha256": "d2e9507c3e9bdd5110e335d1a61ab0bf0b21bd1e2e3147179aada8f3c15a6718"
+        },
+        {
+          "frame": 11,
+          "md5": "52ae886193ea00a64af89d364f809d2e",
+          "sha256": "de585fc2826fe68c2789ed5abde0a9ed7b546435d55643e0ef433d221e02e9f4"
+        },
+        {
+          "frame": 12,
+          "md5": "4f39407cc15c3ab4c876a6a5db7138d5",
+          "sha256": "82fcde3c5ddc68e3000d1933d3b7673e716b7dc333528bc2d77a65c699327638"
+        },
+        {
+          "frame": 13,
+          "md5": "4103781afc86807888d5f04b5280551a",
+          "sha256": "b6e4290b189b800ff2eb2548098b83a23aea176d6a2a2e14a6ebe64943ad2edf"
+        },
+        {
+          "frame": 14,
+          "md5": "1fb6c705d2ea08761e8581817967dba3",
+          "sha256": "61cd87d116bc858c1ecd2f66c8a100918d1080b7ce8323a9961678f6a2310ea7"
+        },
+        {
+          "frame": 15,
+          "md5": "0ea8ff333cd10739d7594039d3842d8b",
+          "sha256": "0a0607f1bfd4a6f41ad40ed43b3f7a31b6bb4a468b6718467329d2997e1754d5"
+        },
+        {
+          "frame": 16,
+          "md5": "c7ccca6ebb640343fbe2c803509abb4b",
+          "sha256": "e452928a66a91815233afa17ea0262e154689fcf919e2ae7251b24bf1797776c"
+        },
+        {
+          "frame": 17,
+          "md5": "da21b93c47155626a7008536c5c53d68",
+          "sha256": "5588eb01e6c07c863066d6366ac74fbe70b964e5b31b817b7657fa5de2e527ad"
+        },
+        {
+          "frame": 18,
+          "md5": "f77ae5d214c37d13c7b6abc2d6519814",
+          "sha256": "c426962aa898bb8a4e13c43c829d9134a3d527f8ad734f7e241df31415fc4116"
+        },
+        {
+          "frame": 19,
+          "md5": "daabbc6246e9059e3271d3dca80bbd6c",
+          "sha256": "d26385c019b4bb463726da31cb3e93103629940179358209b294c6ca76d4548f"
+        },
+        {
+          "frame": 20,
+          "md5": "4a5943542e1320b40a99f0792d234cbb",
+          "sha256": "d968d6c5a991a2ebe263ea5504b3cf93ad52412f601537c7fe768021ffc505ec"
+        },
+        {
+          "frame": 21,
+          "md5": "cd5d2ffcc43bcab0d4769ebb3c216594",
+          "sha256": "9c6a124ca4dacf894d37db0766535df40006f1dcbef6a71c842e571008072952"
+        },
+        {
+          "frame": 22,
+          "md5": "1166426bee500170d8613ba40dc19b80",
+          "sha256": "6c3497f3387cdbe3ffbbb7b700b1e547a1c9215814d57958aa123324e571736e"
+        },
+        {
+          "frame": 23,
+          "md5": "40deeda3edb7b307459ea3a934622754",
+          "sha256": "9f0b1138fb8e4182373bbc3da9262b97ac2443963ded282d3e2c6b748512b30c"
+        },
+        {
+          "frame": 24,
+          "md5": "59d37da5daf67832e60b2709bd0c2ed0",
+          "sha256": "9324b48b6599ecfb179029f7929555f2c8f29f090d2bf7994dcb7c7d6ec90844"
+        },
+        {
+          "frame": 25,
+          "md5": "36994125afab79a03799ef33abca32b7",
+          "sha256": "b43461f10e223aca3e9307da9a1a878b8009f08421ddc9c0d5aacf1df39bb1bf"
+        },
+        {
+          "frame": 26,
+          "md5": "90ea4538e6a344e012765c0e2c533ed6",
+          "sha256": "3e1d5b7a049f64da0b408fcd4ae4c1e0a4aa8758a3b797d58961795b3e215f3c"
+        },
+        {
+          "frame": 27,
+          "md5": "eb92b9c768250882f30ef6c7d95a3a8d",
+          "sha256": "648483b99d5a4393082d1aaafa622db35644d69d02c9f2880055efc56e16c85c"
+        },
+        {
+          "frame": 28,
+          "md5": "c568d299c7ba8f9b4e898a92c856457e",
+          "sha256": "9514a0f25920ab6f17d4c9494ba91411ac8bbab84ff1b92f12cc8494b8d7d390"
+        },
+        {
+          "frame": 29,
+          "md5": "c04187e7dbc5da9a523f9a583501c3ac",
+          "sha256": "204b57a8bb437d47018e35504b539fa5ae4c6850fc554b09a0c19448e041ffce"
+        },
+        {
+          "frame": 30,
+          "md5": "92fdb3c2516881c8e59513ab0684cf33",
+          "sha256": "4c46fed0d93a31ea3b4b35fac05394f36240386156eb190f838aec62a59a2565"
+        },
+        {
+          "frame": 31,
+          "md5": "964fcefda8f61d8ab3619d5d2dd2031a",
+          "sha256": "d422e42207051475af0777de0200041780e26d97285f3fe63f43b67b8ef23f94"
+        },
+        {
+          "frame": 32,
+          "md5": "69250d1537f430a6b477a84008484332",
+          "sha256": "fada899e136810089bda674376e2bef0cda126aa891e73b62bfaae75581a533e"
+        }
+      ],
+      "differing_frames_vs_software": [],
+      "all_frames_equal_software": true,
+      "software_index_of_each_frame": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    "h264_cuvid": {
+      "exit_code": 0,
+      "stderr": "",
+      "bytes": 22806528,
+      "frame_count": 29,
+      "trailing_bytes": 0,
+      "frames": [
+        {
+          "frame": 0,
+          "md5": "74f8d89ef17ddf04594314d793e1847e",
+          "sha256": "1e6fd1a27be110d1ae6e42996c1b6258325172e90c50ef4edc86400eeb184959"
+        },
+        {
+          "frame": 1,
+          "md5": "1240f2953e4e64b1f4bd0bb83290b1f5",
+          "sha256": "26ae3dc2370883ae879205a2aa7a780e5b79e287b8fcbfee7c0bcf52ce564b88"
+        },
+        {
+          "frame": 2,
+          "md5": "eea7a291d703c38dab83a61e77796887",
+          "sha256": "f0d9c4c1ce28d1e6c00244c8907f519486dd8e58aca3a8c71c491606241c252f"
+        },
+        {
+          "frame": 3,
+          "md5": "9e502d81d4375db8a2513b40b708d170",
+          "sha256": "c351b3a01fa8584522906314c6e21c9a3a37889374783142d6bc458cad933ccd"
+        },
+        {
+          "frame": 4,
+          "md5": "079a202ee3d7e8d92a72f3eb7e94fda2",
+          "sha256": "9a588ab6f9a2e336fab9f2e432fd5b2b5c110f31d36eca3b9e2578481c042eb2"
+        },
+        {
+          "frame": 5,
+          "md5": "514b31c5719a3d7fbfa63ee202e0a1e2",
+          "sha256": "d99cb3023fba027de950649594e45b19baadd887a39b59087074eaf86a78ecf1"
+        },
+        {
+          "frame": 6,
+          "md5": "e0d2a61ccc54f6732d905d30ebb10df8",
+          "sha256": "00334b01f9100411cc49d28416e3a62d06742b879d95b5389f57b07aec8d7655"
+        },
+        {
+          "frame": 7,
+          "md5": "b54f0fd112a69dd060e1c4832b6b869f",
+          "sha256": "9ea09925d68594eaa5a9998130b0e20dce488a061fb692ad95a0ed7e1db8d3ec"
+        },
+        {
+          "frame": 8,
+          "md5": "bdb2d4c330720e8dc79e05564265323f",
+          "sha256": "756352fd8f3b4b3af686c6ec0d0d0a3ca665c95e190be6735e4282bf97281a25"
+        },
+        {
+          "frame": 9,
+          "md5": "74a0a704b7198dff7439e238056d43de",
+          "sha256": "bcf3e3928a05e74a8e537cd539834fde9bd19d0e6819571a80de9c598ad8ccd5"
+        },
+        {
+          "frame": 10,
+          "md5": "ccfce4c8c1b1f211cb31c8427fbd8297",
+          "sha256": "d2e9507c3e9bdd5110e335d1a61ab0bf0b21bd1e2e3147179aada8f3c15a6718"
+        },
+        {
+          "frame": 11,
+          "md5": "52ae886193ea00a64af89d364f809d2e",
+          "sha256": "de585fc2826fe68c2789ed5abde0a9ed7b546435d55643e0ef433d221e02e9f4"
+        },
+        {
+          "frame": 12,
+          "md5": "4f39407cc15c3ab4c876a6a5db7138d5",
+          "sha256": "82fcde3c5ddc68e3000d1933d3b7673e716b7dc333528bc2d77a65c699327638"
+        },
+        {
+          "frame": 13,
+          "md5": "1fb6c705d2ea08761e8581817967dba3",
+          "sha256": "61cd87d116bc858c1ecd2f66c8a100918d1080b7ce8323a9961678f6a2310ea7"
+        },
+        {
+          "frame": 14,
+          "md5": "0ea8ff333cd10739d7594039d3842d8b",
+          "sha256": "0a0607f1bfd4a6f41ad40ed43b3f7a31b6bb4a468b6718467329d2997e1754d5"
+        },
+        {
+          "frame": 15,
+          "md5": "c7ccca6ebb640343fbe2c803509abb4b",
+          "sha256": "e452928a66a91815233afa17ea0262e154689fcf919e2ae7251b24bf1797776c"
+        },
+        {
+          "frame": 16,
+          "md5": "da21b93c47155626a7008536c5c53d68",
+          "sha256": "5588eb01e6c07c863066d6366ac74fbe70b964e5b31b817b7657fa5de2e527ad"
+        },
+        {
+          "frame": 17,
+          "md5": "f77ae5d214c37d13c7b6abc2d6519814",
+          "sha256": "c426962aa898bb8a4e13c43c829d9134a3d527f8ad734f7e241df31415fc4116"
+        },
+        {
+          "frame": 18,
+          "md5": "4a5943542e1320b40a99f0792d234cbb",
+          "sha256": "d968d6c5a991a2ebe263ea5504b3cf93ad52412f601537c7fe768021ffc505ec"
+        },
+        {
+          "frame": 19,
+          "md5": "cd5d2ffcc43bcab0d4769ebb3c216594",
+          "sha256": "9c6a124ca4dacf894d37db0766535df40006f1dcbef6a71c842e571008072952"
+        },
+        {
+          "frame": 20,
+          "md5": "1166426bee500170d8613ba40dc19b80",
+          "sha256": "6c3497f3387cdbe3ffbbb7b700b1e547a1c9215814d57958aa123324e571736e"
+        },
+        {
+          "frame": 21,
+          "md5": "40deeda3edb7b307459ea3a934622754",
+          "sha256": "9f0b1138fb8e4182373bbc3da9262b97ac2443963ded282d3e2c6b748512b30c"
+        },
+        {
+          "frame": 22,
+          "md5": "59d37da5daf67832e60b2709bd0c2ed0",
+          "sha256": "9324b48b6599ecfb179029f7929555f2c8f29f090d2bf7994dcb7c7d6ec90844"
+        },
+        {
+          "frame": 23,
+          "md5": "90ea4538e6a344e012765c0e2c533ed6",
+          "sha256": "3e1d5b7a049f64da0b408fcd4ae4c1e0a4aa8758a3b797d58961795b3e215f3c"
+        },
+        {
+          "frame": 24,
+          "md5": "eb92b9c768250882f30ef6c7d95a3a8d",
+          "sha256": "648483b99d5a4393082d1aaafa622db35644d69d02c9f2880055efc56e16c85c"
+        },
+        {
+          "frame": 25,
+          "md5": "c568d299c7ba8f9b4e898a92c856457e",
+          "sha256": "9514a0f25920ab6f17d4c9494ba91411ac8bbab84ff1b92f12cc8494b8d7d390"
+        },
+        {
+          "frame": 26,
+          "md5": "c04187e7dbc5da9a523f9a583501c3ac",
+          "sha256": "204b57a8bb437d47018e35504b539fa5ae4c6850fc554b09a0c19448e041ffce"
+        },
+        {
+          "frame": 27,
+          "md5": "92fdb3c2516881c8e59513ab0684cf33",
+          "sha256": "4c46fed0d93a31ea3b4b35fac05394f36240386156eb190f838aec62a59a2565"
+        },
+        {
+          "frame": 28,
+          "md5": "69250d1537f430a6b477a84008484332",
+          "sha256": "fada899e136810089bda674376e2bef0cda126aa891e73b62bfaae75581a533e"
+        }
+      ],
+      "differing_frames_vs_software": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "all_frames_equal_software": false,
+      "software_index_of_each_frame": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32
+      ],
+      "passthrough_diagnostic": {
+        "exit_code": 0,
+        "stderr": "[rawvideo @ 0000018e21d08a00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 3 >= 3\r\n[rawvideo @ 0000018e21d08a00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 8 >= 8\r\n[rawvideo @ 0000018e21d08a00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 12 >= 12\r\n[rawvideo @ 0000018e21d08a00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 17 >= 17\r\n[rawvideo @ 0000018e21d08a00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 22 >= 22",
+        "bytes": 25952256,
+        "frame_count": 33,
+        "trailing_bytes": 0,
+        "frames": [
+          {
+            "frame": 0,
+            "md5": "74f8d89ef17ddf04594314d793e1847e",
+            "sha256": "1e6fd1a27be110d1ae6e42996c1b6258325172e90c50ef4edc86400eeb184959"
+          },
+          {
+            "frame": 1,
+            "md5": "1240f2953e4e64b1f4bd0bb83290b1f5",
+            "sha256": "26ae3dc2370883ae879205a2aa7a780e5b79e287b8fcbfee7c0bcf52ce564b88"
+          },
+          {
+            "frame": 2,
+            "md5": "eea7a291d703c38dab83a61e77796887",
+            "sha256": "f0d9c4c1ce28d1e6c00244c8907f519486dd8e58aca3a8c71c491606241c252f"
+          },
+          {
+            "frame": 3,
+            "md5": "9e502d81d4375db8a2513b40b708d170",
+            "sha256": "c351b3a01fa8584522906314c6e21c9a3a37889374783142d6bc458cad933ccd"
+          },
+          {
+            "frame": 4,
+            "md5": "079a202ee3d7e8d92a72f3eb7e94fda2",
+            "sha256": "9a588ab6f9a2e336fab9f2e432fd5b2b5c110f31d36eca3b9e2578481c042eb2"
+          },
+          {
+            "frame": 5,
+            "md5": "514b31c5719a3d7fbfa63ee202e0a1e2",
+            "sha256": "d99cb3023fba027de950649594e45b19baadd887a39b59087074eaf86a78ecf1"
+          },
+          {
+            "frame": 6,
+            "md5": "e0d2a61ccc54f6732d905d30ebb10df8",
+            "sha256": "00334b01f9100411cc49d28416e3a62d06742b879d95b5389f57b07aec8d7655"
+          },
+          {
+            "frame": 7,
+            "md5": "b54f0fd112a69dd060e1c4832b6b869f",
+            "sha256": "9ea09925d68594eaa5a9998130b0e20dce488a061fb692ad95a0ed7e1db8d3ec"
+          },
+          {
+            "frame": 8,
+            "md5": "bdb2d4c330720e8dc79e05564265323f",
+            "sha256": "756352fd8f3b4b3af686c6ec0d0d0a3ca665c95e190be6735e4282bf97281a25"
+          },
+          {
+            "frame": 9,
+            "md5": "74a0a704b7198dff7439e238056d43de",
+            "sha256": "bcf3e3928a05e74a8e537cd539834fde9bd19d0e6819571a80de9c598ad8ccd5"
+          },
+          {
+            "frame": 10,
+            "md5": "ccfce4c8c1b1f211cb31c8427fbd8297",
+            "sha256": "d2e9507c3e9bdd5110e335d1a61ab0bf0b21bd1e2e3147179aada8f3c15a6718"
+          },
+          {
+            "frame": 11,
+            "md5": "52ae886193ea00a64af89d364f809d2e",
+            "sha256": "de585fc2826fe68c2789ed5abde0a9ed7b546435d55643e0ef433d221e02e9f4"
+          },
+          {
+            "frame": 12,
+            "md5": "4f39407cc15c3ab4c876a6a5db7138d5",
+            "sha256": "82fcde3c5ddc68e3000d1933d3b7673e716b7dc333528bc2d77a65c699327638"
+          },
+          {
+            "frame": 13,
+            "md5": "4103781afc86807888d5f04b5280551a",
+            "sha256": "b6e4290b189b800ff2eb2548098b83a23aea176d6a2a2e14a6ebe64943ad2edf"
+          },
+          {
+            "frame": 14,
+            "md5": "1fb6c705d2ea08761e8581817967dba3",
+            "sha256": "61cd87d116bc858c1ecd2f66c8a100918d1080b7ce8323a9961678f6a2310ea7"
+          },
+          {
+            "frame": 15,
+            "md5": "0ea8ff333cd10739d7594039d3842d8b",
+            "sha256": "0a0607f1bfd4a6f41ad40ed43b3f7a31b6bb4a468b6718467329d2997e1754d5"
+          },
+          {
+            "frame": 16,
+            "md5": "c7ccca6ebb640343fbe2c803509abb4b",
+            "sha256": "e452928a66a91815233afa17ea0262e154689fcf919e2ae7251b24bf1797776c"
+          },
+          {
+            "frame": 17,
+            "md5": "da21b93c47155626a7008536c5c53d68",
+            "sha256": "5588eb01e6c07c863066d6366ac74fbe70b964e5b31b817b7657fa5de2e527ad"
+          },
+          {
+            "frame": 18,
+            "md5": "f77ae5d214c37d13c7b6abc2d6519814",
+            "sha256": "c426962aa898bb8a4e13c43c829d9134a3d527f8ad734f7e241df31415fc4116"
+          },
+          {
+            "frame": 19,
+            "md5": "daabbc6246e9059e3271d3dca80bbd6c",
+            "sha256": "d26385c019b4bb463726da31cb3e93103629940179358209b294c6ca76d4548f"
+          },
+          {
+            "frame": 20,
+            "md5": "4a5943542e1320b40a99f0792d234cbb",
+            "sha256": "d968d6c5a991a2ebe263ea5504b3cf93ad52412f601537c7fe768021ffc505ec"
+          },
+          {
+            "frame": 21,
+            "md5": "cd5d2ffcc43bcab0d4769ebb3c216594",
+            "sha256": "9c6a124ca4dacf894d37db0766535df40006f1dcbef6a71c842e571008072952"
+          },
+          {
+            "frame": 22,
+            "md5": "1166426bee500170d8613ba40dc19b80",
+            "sha256": "6c3497f3387cdbe3ffbbb7b700b1e547a1c9215814d57958aa123324e571736e"
+          },
+          {
+            "frame": 23,
+            "md5": "40deeda3edb7b307459ea3a934622754",
+            "sha256": "9f0b1138fb8e4182373bbc3da9262b97ac2443963ded282d3e2c6b748512b30c"
+          },
+          {
+            "frame": 24,
+            "md5": "59d37da5daf67832e60b2709bd0c2ed0",
+            "sha256": "9324b48b6599ecfb179029f7929555f2c8f29f090d2bf7994dcb7c7d6ec90844"
+          },
+          {
+            "frame": 25,
+            "md5": "36994125afab79a03799ef33abca32b7",
+            "sha256": "b43461f10e223aca3e9307da9a1a878b8009f08421ddc9c0d5aacf1df39bb1bf"
+          },
+          {
+            "frame": 26,
+            "md5": "90ea4538e6a344e012765c0e2c533ed6",
+            "sha256": "3e1d5b7a049f64da0b408fcd4ae4c1e0a4aa8758a3b797d58961795b3e215f3c"
+          },
+          {
+            "frame": 27,
+            "md5": "eb92b9c768250882f30ef6c7d95a3a8d",
+            "sha256": "648483b99d5a4393082d1aaafa622db35644d69d02c9f2880055efc56e16c85c"
+          },
+          {
+            "frame": 28,
+            "md5": "c568d299c7ba8f9b4e898a92c856457e",
+            "sha256": "9514a0f25920ab6f17d4c9494ba91411ac8bbab84ff1b92f12cc8494b8d7d390"
+          },
+          {
+            "frame": 29,
+            "md5": "c04187e7dbc5da9a523f9a583501c3ac",
+            "sha256": "204b57a8bb437d47018e35504b539fa5ae4c6850fc554b09a0c19448e041ffce"
+          },
+          {
+            "frame": 30,
+            "md5": "92fdb3c2516881c8e59513ab0684cf33",
+            "sha256": "4c46fed0d93a31ea3b4b35fac05394f36240386156eb190f838aec62a59a2565"
+          },
+          {
+            "frame": 31,
+            "md5": "964fcefda8f61d8ab3619d5d2dd2031a",
+            "sha256": "d422e42207051475af0777de0200041780e26d97285f3fe63f43b67b8ef23f94"
+          },
+          {
+            "frame": 32,
+            "md5": "69250d1537f430a6b477a84008484332",
+            "sha256": "fada899e136810089bda674376e2bef0cda126aa891e73b62bfaae75581a533e"
+          }
+        ],
+        "all_frames_equal_software": true
+      }
+    }
+  },
+  "run_demo_cuda": {
+    "exit_code": 0,
+    "stdout": "[audit] static_nn.h264: 1536x512 (256x256 tiles) | 32 B-frames | 98,304 MBs | 0 residual coeffs | weights [-48, 48]\r\n[decode] backend=cuda | decoded 33 frames (25,952,256 px) in 178.3 ms\r\n[verify] cuda vs CPU h264: diff_pixels=0 / 25,952,256 (CPU 86.7 ms)\r\n[done] saved denoised 224x224 RGB output -> speech-in-bitstream\\results\\raw\\denoised_cuda.png\r\n",
+    "stderr": "",
+    "verify_lines": [
+      "[verify] cuda vs CPU h264: diff_pixels=0 / 25,952,256 (CPU 86.7 ms)"
+    ],
+    "stream": "speech-in-bitstream/results/raw/nn_demo_cuda.h264",
+    "stream_sha256": "16345922ff4966e28f562c18842ccd316e0b47d8df0daaf880d371c7ae04e1e3",
+    "stream_bytes": 1749301,
+    "output_png": "speech-in-bitstream/results/raw/denoised_cuda.png",
+    "output_png_sha256": "0f4f54d73fa1dfd4069ecd60ddddb2db1f8eba644456e0e1193c71ef265ad395"
+  },
+  "commands": [
+    {
+      "cmd": "python -B 01-silicon-bframe\\run_demo.py --hwaccel none --keep-stream speech-in-bitstream\\results\\raw\\nn_demo_cpu.h264 --output speech-in-bitstream\\results\\raw\\denoised_cpu.png --verify-bit-exact",
+      "exit_code": 0
+    },
+    {
+      "cmd": "ffprobe -v error -select_streams v:0 -show_entries stream=width,height,pix_fmt -of json speech-in-bitstream\\results\\raw\\nn_demo_cpu.h264",
+      "exit_code": 0
+    },
+    {
+      "cmd": "ffmpeg -v error -threads 1 -i speech-in-bitstream\\results\\raw\\nn_demo_cpu.h264 -f rawvideo -pix_fmt gray -",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python -B 01-silicon-bframe\\audit_zero_residual.py 01-silicon-bframe/static_nn.h264",
+      "exit_code": 0
+    },
+    {
+      "cmd": "ffmpeg -v error -threads 1 -hwaccel cuda -i speech-in-bitstream\\results\\raw\\nn_demo_cpu.h264 -f rawvideo -pix_fmt gray -",
+      "exit_code": 0
+    },
+    {
+      "cmd": "ffmpeg -v error -threads 1 -c:v h264_cuvid -i speech-in-bitstream\\results\\raw\\nn_demo_cpu.h264 -f rawvideo -pix_fmt gray -",
+      "exit_code": 0
+    },
+    {
+      "cmd": "ffmpeg -v error -threads 1 -c:v h264_cuvid -i speech-in-bitstream\\results\\raw\\nn_demo_cpu.h264 -fps_mode passthrough -f rawvideo -pix_fmt gray -",
+      "exit_code": 0
+    },
+    {
+      "cmd": "python -B 01-silicon-bframe\\run_demo.py --hwaccel cuda --keep-stream speech-in-bitstream\\results\\raw\\nn_demo_cuda.h264 --output speech-in-bitstream\\results\\raw\\denoised_cuda.png --verify-bit-exact",
+      "exit_code": 0
+    }
+  ]
+}

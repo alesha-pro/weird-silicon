@@ -1,0 +1,681 @@
+{
+ "clips": [
+  {
+   "file": "librispeech_test_clean_6930-75918-0000.wav",
+   "seconds": 3.505
+  },
+  {
+   "file": "librispeech_test_clean_6930-75918-0001.wav",
+   "seconds": 14.225
+  },
+  {
+   "file": "librispeech_test_other_7902-96591-0000.wav",
+   "seconds": 2.095
+  },
+  {
+   "file": "librispeech_test_other_7902-96591-0001.wav",
+   "seconds": 2.51
+  }
+ ],
+ "conditions": [
+  {
+   "file": "librispeech_test_clean_6930-75918-0000.wav",
+   "noise": "white",
+   "snr_db": 0,
+   "noisy": {
+    "si_sdr": 0.004224855628406159,
+    "stoi": 0.7782506016361436
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.23004951408071
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.260794820218585
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.16725769150032,
+    "stoi": 0.9999387904384375
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 9.208614521167634,
+    "stoi": 0.9625522188936655
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 8.89765630305889,
+    "stoi": 0.9482125470077282
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 8.897891082487009,
+    "stoi": 0.9481367356554528
+   }
+  },
+  {
+   "file": "librispeech_test_clean_6930-75918-0000.wav",
+   "noise": "white",
+   "snr_db": 5,
+   "noisy": {
+    "si_sdr": 5.002376513356812,
+    "stoi": 0.8564321358016223
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.24196579893007
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.24150358132695
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.41079894078631,
+    "stoi": 0.9999475557350307
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 13.090397370495563,
+    "stoi": 0.9725823632864062
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 12.388277782326554,
+    "stoi": 0.9635571972752205
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 12.388901300907486,
+    "stoi": 0.9635380239117625
+   }
+  },
+  {
+   "file": "librispeech_test_clean_6930-75918-0000.wav",
+   "noise": "pink",
+   "snr_db": 0,
+   "noisy": {
+    "si_sdr": -0.012982250172056174,
+    "stoi": 0.7631562399318749
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.23132120471833
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.31378795525322
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.12663872701843,
+    "stoi": 0.9999385289329564
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 9.064816971109007,
+    "stoi": 0.9510449338346119
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 9.287267888300482,
+    "stoi": 0.9354724930247804
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 9.288234635081615,
+    "stoi": 0.9353754723377956
+   }
+  },
+  {
+   "file": "librispeech_test_clean_6930-75918-0000.wav",
+   "noise": "pink",
+   "snr_db": 5,
+   "noisy": {
+    "si_sdr": 4.9927061818236185,
+    "stoi": 0.8475526623110703
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.30527213571297
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.33571132835496
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 39.51837948470321,
+    "stoi": 0.9999176395666515
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 12.8654023312629,
+    "stoi": 0.967823757279825
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 12.572981337336897,
+    "stoi": 0.955365664667953
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 12.573980946040306,
+    "stoi": 0.9553850468303031
+   }
+  },
+  {
+   "file": "librispeech_test_clean_6930-75918-0001.wav",
+   "noise": "white",
+   "snr_db": 0,
+   "noisy": {
+    "si_sdr": 0.032442573576378475,
+    "stoi": 0.7489090556502491
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.18840641711425
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.307161600130875
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.40637037642662,
+    "stoi": 0.9999355109083407
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 8.858395109860252,
+    "stoi": 0.9596774753565886
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 8.584657275352075,
+    "stoi": 0.941596920056825
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 8.58519547318325,
+    "stoi": 0.9415851243493939
+   }
+  },
+  {
+   "file": "librispeech_test_clean_6930-75918-0001.wav",
+   "noise": "white",
+   "snr_db": 5,
+   "noisy": {
+    "si_sdr": 5.018285170163449,
+    "stoi": 0.8478172893494175
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.24442627433271
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.25139576793187
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.41087911461166,
+    "stoi": 0.9999364727686277
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 12.718691179595469,
+    "stoi": 0.9767493127273315
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 12.047333741461824,
+    "stoi": 0.9631409669566114
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 12.047914476260262,
+    "stoi": 0.9631325185247328
+   }
+  },
+  {
+   "file": "librispeech_test_clean_6930-75918-0001.wav",
+   "noise": "pink",
+   "snr_db": 0,
+   "noisy": {
+    "si_sdr": 0.026469756343364098,
+    "stoi": 0.7104848889012751
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.26322499841339
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.26986735614096
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.23145641275757,
+    "stoi": 0.9998961951292576
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 9.343870962565134,
+    "stoi": 0.9362638372389848
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 9.512735220728295,
+    "stoi": 0.9199433353062095
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 9.513435702595435,
+    "stoi": 0.9199113031297451
+   }
+  },
+  {
+   "file": "librispeech_test_clean_6930-75918-0001.wav",
+   "noise": "pink",
+   "snr_db": 5,
+   "noisy": {
+    "si_sdr": 5.014912584621846,
+    "stoi": 0.8188648758966288
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.21735482490387
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.28856638825852
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.42259766144959,
+    "stoi": 0.9999360351415513
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 12.47111157915594,
+    "stoi": 0.9594250791197855
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 12.551690960176705,
+    "stoi": 0.944661149838403
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 12.552288234690568,
+    "stoi": 0.9446292743592057
+   }
+  },
+  {
+   "file": "librispeech_test_other_7902-96591-0000.wav",
+   "noise": "white",
+   "snr_db": 0,
+   "noisy": {
+    "si_sdr": 0.007554989450255425,
+    "stoi": 0.7991768803191314
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.22460847757358
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.377144231063895
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 41.2885845180476,
+    "stoi": 0.9999434297414451
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 12.028003290470188,
+    "stoi": 0.9800112973584343
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 11.25774723235068,
+    "stoi": 0.9666119239477232
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 11.258039075815471,
+    "stoi": 0.9666057266678897
+   }
+  },
+  {
+   "file": "librispeech_test_other_7902-96591-0000.wav",
+   "noise": "white",
+   "snr_db": 5,
+   "noisy": {
+    "si_sdr": 5.004250728693876,
+    "stoi": 0.885755239810085
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.27026976178044
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.45657680359165
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 41.20430903963928,
+    "stoi": 0.9999445561604718
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 15.784205614136887,
+    "stoi": 0.9896119106245301
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 14.83463515403816,
+    "stoi": 0.9810237155555397
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 14.83528283131138,
+    "stoi": 0.9810131868670058
+   }
+  },
+  {
+   "file": "librispeech_test_other_7902-96591-0000.wav",
+   "noise": "pink",
+   "snr_db": 0,
+   "noisy": {
+    "si_sdr": -0.05193013899853716,
+    "stoi": 0.8478103312449814
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.383094484616116
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.358258001619035
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.766383657180086,
+    "stoi": 0.9999395842008758
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 10.260026009407497,
+    "stoi": 0.9716831331953552
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 9.473731933099389,
+    "stoi": 0.9530749439681006
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 9.472447874140435,
+    "stoi": 0.9530960486037244
+   }
+  },
+  {
+   "file": "librispeech_test_other_7902-96591-0000.wav",
+   "noise": "pink",
+   "snr_db": 5,
+   "noisy": {
+    "si_sdr": 4.970903921308068,
+    "stoi": 0.9332270112339076
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.275026654174
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.43317480363726
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.994267785725704,
+    "stoi": 0.99993495430014
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 14.083486012755165,
+    "stoi": 0.9864111758177433
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 13.206076731788535,
+    "stoi": 0.9761552409459663
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 13.204903028861521,
+    "stoi": 0.9761433541102537
+   }
+  },
+  {
+   "file": "librispeech_test_other_7902-96591-0001.wav",
+   "noise": "white",
+   "snr_db": 0,
+   "noisy": {
+    "si_sdr": -0.04191508776737594,
+    "stoi": 0.8102510592731492
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.28283096797313
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.33707871202378
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 39.81460620825019,
+    "stoi": 0.9999317035801806
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 11.678227870547811,
+    "stoi": 0.9778567251290804
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 11.12524477114215,
+    "stoi": 0.966600863900622
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 11.125182629921593,
+    "stoi": 0.966591062152952
+   }
+  },
+  {
+   "file": "librispeech_test_other_7902-96591-0001.wav",
+   "noise": "white",
+   "snr_db": 5,
+   "noisy": {
+    "si_sdr": 4.976498691594765,
+    "stoi": 0.8892823905654612
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.268962335824824
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.30316750487138
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.00246149077387,
+    "stoi": 0.9999450435239728
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 15.476816227406857,
+    "stoi": 0.989128563893123
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 14.676012678041346,
+    "stoi": 0.9824082787223959
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 14.67702630149537,
+    "stoi": 0.982406157961792
+   }
+  },
+  {
+   "file": "librispeech_test_other_7902-96591-0001.wav",
+   "noise": "pink",
+   "snr_db": 0,
+   "noisy": {
+    "si_sdr": 0.03400767000353927,
+    "stoi": 0.8277055204255311
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.38470204260164
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.338144668242286
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 39.74805285233548,
+    "stoi": 0.9999370429364105
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 10.229695004209596,
+    "stoi": 0.9740921580545601
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 9.681172272438781,
+    "stoi": 0.9560567788774973
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 9.68120052619819,
+    "stoi": 0.9560576593174523
+   }
+  },
+  {
+   "file": "librispeech_test_other_7902-96591-0001.wav",
+   "noise": "pink",
+   "snr_db": 5,
+   "noisy": {
+    "si_sdr": 5.019169373348823,
+    "stoi": 0.9168447122313979
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.288984389891866
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.483813879282025
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 39.351669498020776,
+    "stoi": 0.9999331286612511
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 14.501714689229352,
+    "stoi": 0.9880944626659087
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 13.357165690076995,
+    "stoi": 0.9764973961405768
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 13.35806159710451,
+    "stoi": 0.97650026434851
+   }
+  }
+ ],
+ "depth": {
+  "8": {
+   "identity_max_abs_err": 0,
+   "residual_rms_err_lsb": 2.0490615624060577,
+   "residual_mean_err_lsb": 1.999731203649366,
+   "residual_o_minus1_every_4th_rms_err_lsb": 0.4469099147842788,
+   "residual_o_minus1_every_4th_mean_err_lsb": -0.0002687963506341078
+  },
+  "16": {
+   "identity_max_abs_err": 0,
+   "residual_rms_err_lsb": 4.044070199770259,
+   "residual_mean_err_lsb": 3.9887194050626236,
+   "residual_o_minus1_every_4th_rms_err_lsb": 0.6668946994607692,
+   "residual_o_minus1_every_4th_mean_err_lsb": -0.011280594937376603
+  },
+  "32": {
+   "identity_max_abs_err": 0,
+   "residual_rms_err_lsb": 8.094884927307456,
+   "residual_mean_err_lsb": 7.924811149775581,
+   "residual_o_minus1_every_4th_rms_err_lsb": 1.652326720095063,
+   "residual_o_minus1_every_4th_mean_err_lsb": -0.07518885022441824
+  }
+ },
+ "neighbour_out_of_range": {
+  "b_time": {
+   "count": 12123,
+   "of": 357356,
+   "share": 0.03392415406485409
+  },
+  "a_time": {
+   "count": 64,
+   "of": 288315,
+   "share": 0.00022197943221823353
+  },
+  "a_freq": {
+   "count": 19,
+   "of": 286592,
+   "share": 6.629633765073694e-05
+  }
+ },
+ "timing_ms": {
+  "stft_2.24s": 0.12829992920160294,
+  "istft_2.24s": 0.5743999499827623
+ },
+ "ulaw_vs_audioop": {
+  "encode_mismatch": 0,
+  "decode_mismatch": 0
+ },
+ "mirror_monotonic": true,
+ "summary_mean_over_clips": {
+  "white_0dB": {
+   "noisy": {
+    "si_sdr": 0.001,
+    "stoi": 0.784
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.231
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.321
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.419,
+    "stoi": 1.0
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 10.443,
+    "stoi": 0.97
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 9.966,
+    "stoi": 0.956
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 9.967,
+    "stoi": 0.956
+   }
+  },
+  "white_5dB": {
+   "noisy": {
+    "si_sdr": 5.0,
+    "stoi": 0.87
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.256
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.313
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.507,
+    "stoi": 1.0
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 14.268,
+    "stoi": 0.982
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 13.487,
+    "stoi": 0.973
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 13.487,
+    "stoi": 0.973
+   }
+  },
+  "pink_0dB": {
+   "noisy": {
+    "si_sdr": -0.001,
+    "stoi": 0.787
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.316
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.32
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.218,
+    "stoi": 1.0
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 9.725,
+    "stoi": 0.958
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 9.489,
+    "stoi": 0.941
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 9.489,
+    "stoi": 0.941
+   }
+  },
+  "pink_5dB": {
+   "noisy": {
+    "si_sdr": 4.999,
+    "stoi": 0.879
+   },
+   "b_ulaw_rt_clean": {
+    "si_sdr": 37.272
+   },
+   "b_ulaw_rt_noisy": {
+    "si_sdr": 37.385
+   },
+   "a_logmag8_clean_phase": {
+    "si_sdr": 40.072,
+    "stoi": 1.0
+   },
+   "a_logmag8_noisy_phase": {
+    "si_sdr": 13.48,
+    "stoi": 0.975
+   },
+   "a_oracle_irm_float": {
+    "si_sdr": 12.922,
+    "stoi": 0.963
+   },
+   "a_oracle_irm_uint8": {
+    "si_sdr": 12.922,
+    "stoi": 0.963
+   }
+  }
+ }
+}

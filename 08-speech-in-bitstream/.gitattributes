@@ -1,0 +1,3 @@
+# text files of this folder are LF on every checkout, so the sha256 recorded for a committed file (settings.json in
+# the dated notes) is the same on a Windows clone with core.autocrlf=true (Zcode team chat 286)
+* text=auto eol=lf

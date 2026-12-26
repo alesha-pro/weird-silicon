@@ -1,0 +1,4 @@
+ffmpeg -v error -c:v h264_cuvid -i speech-in-bitstream/results/raw/phase1/phase1_out/gate_1c_deep_mmco.h264 -f rawvideo -pix_fmt gray -
+  exit 0 shape (21, 1024, 256) sim (23, 1024, 256) diff_px n/a (shape differs)
+ffmpeg -v error -c:v h264_cuvid -i speech-in-bitstream/results/raw/phase1/phase1_out/gate_1c_deep_mmco.h264 -fps_mode passthrough -f rawvideo -pix_fmt gray -
+  exit 0 shape (23, 1024, 256) sim (23, 1024, 256) diff_px 0

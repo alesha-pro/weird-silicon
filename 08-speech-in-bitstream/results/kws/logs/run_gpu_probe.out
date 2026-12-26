@@ -1,0 +1,15 @@
+graph v0: 32 frames, 12120 parameters in use; train 87843 clips [3228, 3130, 2948, 3134, 3037, 3019, 3086, 2970, 3111, 3106, 54074, 3000]; val 4200; device cuda
+<repo>\06-speech-in-bitstream\scripts\kws_train.py:155: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at <path>)
+  "logit_scale": float(torch.exp(model.log_scale)),
+step 0 init loss None val int 0.0838 float 0.0826 ties 0.0000 scale 10.00 7.431 s/step
+step 50 float loss 2.2557642459869385 val int 0.1671 float 0.1671 ties 0.0000 scale 9.68 0.834 s/step
+best val acc 0.1671 at step 50; without the 0..255 limits 0.1440
+graph v1: 32 frames, 13400 parameters in use; train 87843 clips [3228, 3130, 2948, 3134, 3037, 3019, 3086, 2970, 3111, 3106, 54074, 3000]; val 4200; device cuda
+<repo>\06-speech-in-bitstream\scripts\kws_train.py:155: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at <path>)
+  "logit_scale": float(torch.exp(model.log_scale)),
+step 0 init loss None val int 0.0833 float 0.0833 ties 0.0000 scale 10.00 7.354 s/step
+step 50 float loss 2.2340011596679688 val int 0.2014 float 0.2069 ties 0.0000 scale 9.35 0.824 s/step
+best val acc 0.2014 at step 50; without the 0..255 limits 0.1395
+PROBE_STEPS_DONE

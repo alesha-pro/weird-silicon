@@ -1,0 +1,7 @@
+upstream_commit: 063d4e43b0018a066648b13bc0c42a55a02f220c
+ffmpeg: ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+python: Python 3.10.20
+numpy: 2.2.6
+torch (needed by phase1_gate.py): 2.9.1+cu128
+gpu (name, driver): NVIDIA RTX PRO 4500 Blackwell, 596.86
+os: Microsoft Windows [Version 10.0.26300.10251]

@@ -1,0 +1,4 @@
+[rawvideo @ 000002594af9b040] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 22 >= 22
+
+
+seed 2 exit 1 in 2 s

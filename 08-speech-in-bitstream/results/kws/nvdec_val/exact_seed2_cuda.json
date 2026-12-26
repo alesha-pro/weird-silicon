@@ -1,0 +1,10 @@
+{
+ "ckpt": "<build_dir>/kws/train/v0_seed2/best.pt",
+ "part": "val",
+ "decoder": "cuda",
+ "clips": 100,
+ "frames_per_clip": 33,
+ "mismatching_clips": 0,
+ "first_mismatches": [],
+ "bframes_bytes": 125373
+}

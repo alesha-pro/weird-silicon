@@ -1,0 +1,95 @@
+PASS  qat_train22b
+      old 123a95a: exit 10  VIOLATED: 1 training forwards, 0 with quantize=True
+      new 69d9f0e: exit 0  HOLDS: 2 training forwards, 1 with quantize=True
+PASS  init_train22b
+      old 123a95a: exit 10  VIOLATED: best_seed0.pt is not the untrained network
+      new 69d9f0e: exit 0  HOLDS: best_seed0.pt is the untrained network
+PASS  init_kws_train
+      old 5d52f9d: exit 10  VIOLATED: best.pt is from step 4
+      new 69d9f0e: exit 0  HOLDS: best.pt is from step 0
+PASS  qat_kws_train
+      old None: exit None  no old error to catch (not a regression pair)
+      new 69d9f0e: exit 0  HOLDS: training forwards by mode: ['float', 'qat'], qat 2
+PASS  exit_step30b
+      old 123a95a: exit 10  VIOLATED: exit code 0 with every decoder giving wrong frames
+      new 69d9f0e: exit 0  HOLDS: exit code 1 with every decoder giving wrong frames
+PASS  exit_baseline
+      old 123a95a: exit 10  VIOLATED: exit code 0 with both reference hashes wrong and the audit failing
+      new 69d9f0e: exit 0  HOLDS: exit code 1 with both reference hashes wrong and the audit failing
+PASS  exit_kws_exact
+      old 5d52f9d: exit 10  VIOLATED: exit code 0 with no clip bit-exact
+      new 69d9f0e: exit 0  HOLDS: exit code 1 with no clip bit-exact
+PASS  exit_judge_b
+      old 7b1601a: exit 10  VIOLATED: exit code 0 with the chosen lambda stopped at max_iter
+      new 69d9f0e: exit 0  HOLDS: exit code 1 with the chosen lambda stopped at max_iter
+PASS  check_catches_planted
+      old 80cbb9f: exit 10  VIOLATED: caught 3 of 16; missed: env, expand_vars, getcwd, home, unc, marker, nfft, n_mel, count, noise_dir, class list over several lines, a file that does not parse, class list in .json
+      new 69d9f0e: exit 0  HOLDS: caught 16 of 16
+PASS  resume_keeps_best_float
+      old 80cbb9f: exit 10  VIOLATED: best_float.pt is from step 4 (the best float evaluation was step 2)
+      new 69d9f0e: exit 0  HOLDS: best_float.pt is from step 2 (the best float evaluation was step 2)
+PASS  hook_refuses_bad_commit
+      old 80cbb9f: exit 10  VIOLATED: the commit with a machine place went through
+      new 69d9f0e: exit 0  HOLDS: refused: 1 finding(s)
+PASS  check_catches_planted_2
+      old 8ec7823: exit 10  VIOLATED: caught 0 of 13; missed: path_cwd, sys_prefix, conda, programs, etc, usr, tmp, dev, batch, lr_float, add_arg, a run script in results/, a page in phone/
+      new 69d9f0e: exit 0  HOLDS: caught 13 of 13
+PASS  check_requires_hooks
+      old 8ec7823: exit 10  VIOLATED: exit 0, nothing said about the hooks
+      new 69d9f0e: exit 0  HOLDS: hooks: not enabled here (core.hooksPath is unset); enable them with git config --worktree 
+PASS  hook_refuses_nonascii_path
+      old 8ec7823: exit 10  VIOLATED: the commit with a machine place in a non-ASCII file went through
+      new 69d9f0e: exit 0  HOLDS: refused
+PASS  prepush_scans_outgoing
+      old 8ec7823: exit 10  VIOLATED: the side branch with a machine place was pushed
+      new 69d9f0e: exit 0  HOLDS: the side branch was refused
+PASS  resume_continues_exactly
+      old 80cbb9f: exit 10  VIOLATED: 12137 weights differ after the resume
+      new 69d9f0e: exit 0  HOLDS: weights equal bit for bit
+PASS  commitmsg_accepts_merge
+      old 8ec7823: exit 10  VIOLATED: refused: commit-msg: first line must be 'type(scope): subject' with type in ['feat', 'fix
+      new 69d9f0e: exit 0  HOLDS: accepted
+PASS  check_scans_recorded_text
+      old 3a68d4f: exit 10  VIOLATED: missed: results/planted.log, results/planted_result.json, scrub of this machine's places
+      new 69d9f0e: exit 0  HOLDS: flagged and scrubbed
+PASS  prepush_history_range
+      old cb9037a: exit 10  VIOLATED: history with an old literal and a recorded path: refused; a path in code in the history: refused
+      new 69d9f0e: exit 0  HOLDS: history with an old literal and a recorded path: pushed; a path in code in the history: refused
+PASS  check_catches_escaped_unc
+      old cb9037a: exit 10  VIOLATED: missed: scripts/kws_unc.py, results/unc.json
+      new 69d9f0e: exit 0  HOLDS: both caught
+PASS  cublas_set_before_torch
+      old 7d7e18c: exit 10  VIOLATED: kws_train.py: set at None, torch imported at 23; kws_speed.py: set at None, torch imported at 20
+      new 69d9f0e: exit 0  HOLDS: set before torch in both
+PASS  harness_ignores_git_dir
+      old edd118e: exit 10  VIOLATED: the repository named by GIT_DIR was rewritten: bare = false; bare = true; fetch = +refs/heads/*:refs/remotes/origin/*; hooksPath = 06-speech-in-bitstream/hooks; url = <home>\\AppData\\Local\\Temp\\tmp81rjo9uf; [remote "origin"]
+      new 69d9f0e: exit 0  HOLDS: the repository named by GIT_DIR is untouched
+PASS  prepush_skips_upstream_commits
+      old c8f3a6a: exit 10  VIOLATED: refused for upstream's commit: ll && x
+      new 69d9f0e: exit 0  HOLDS: the merge of a published upstream commit was pushed
+PASS  check_allows_std_devices
+      old 4b04756: exit 10  VIOLATED: standard devices flagged; a machine's own device caught
+      new 69d9f0e: exit 0  HOLDS: standard devices pass; a machine's own device caught
+PASS  hash_same_on_crlf_clone
+      old 23c0a08: exit 10  VIOLATED: settings.json on the clone hashes acc9279d, committed 6f26edc0
+      new 69d9f0e: exit 0  HOLDS: settings.json on the clone has the committed hash
+PASS  eval_refuses_repeated_seed
+      old 983fa5e: exit 10  VIOLATED: seed 0 three times: written True, exit None
+      new 69d9f0e: exit 0  HOLDS: seed 0 three times refused, nothing written
+PASS  eval_keeps_existing_out
+      old 983fa5e: exit 10  VIOLATED: the existing result was overwritten
+      new 69d9f0e: exit 0  HOLDS: the existing result was kept
+PASS  eval_checks_arrays
+      old 983fa5e: exit 10  VIOLATED: arrays that differ from the manifest: written True, exit None
+      new 69d9f0e: exit 0  HOLDS: arrays that differ from the manifest refused
+PASS  eval_records_inputs
+      old 983fa5e: exit 10  VIOLATED: inputs recorded: none
+      new 69d9f0e: exit 0  HOLDS: every input's sha256, the seeds, the device and the code state recorded
+PASS  eval_code_state_own_output
+      old a891771: exit 10  VIOLATED: own output True, untracked script True, edited script True
+      new 69d9f0e: exit 0  HOLDS: own output False, untracked script True, edited script True
+PASS  no_hardcoding
+      old dac5ce7: exit 10  VIOLATED: 118 finding(s)
+      new 69d9f0e: exit 0  HOLDS: 0 finding(s)
+
+31/31 regression checks behave as required (caught on the old code, hold on the new)

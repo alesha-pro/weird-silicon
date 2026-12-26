@@ -1,0 +1,13 @@
+#!/bin/sh
+# commit-msg of this experiment (AGENTS.md). Enabled for this worktree only:
+#   git config --worktree core.hooksPath <the experiment folder>/hooks
+# Runs scripts/hook_commitmsg.py under the first Python 3.8+ that starts (stdlib only for pre-commit and commit-msg).
+here="$(dirname "$0")"
+for py in python3 python; do
+    if "$py" -c "import sys; assert sys.version_info >= (3, 8)" >/dev/null 2>&1; then
+        exec "$py" "$here/../scripts/hook_commitmsg.py" "$1"
+    fi
+done
+if py -3 -c "import sys" >/dev/null 2>&1; then exec py -3 "$here/../scripts/hook_commitmsg.py" "$1"; fi
+echo "commit-msg: no Python 3.8+ found; refused" >&2
+exit 1

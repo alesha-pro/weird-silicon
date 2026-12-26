@@ -1,0 +1,166 @@
+{
+ "page": "decoder-check v2",
+ "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+ "cores": 4,
+ "cases": [
+  {
+   "id": "big",
+   "label": "1536×512 (12 tiles of 256)",
+   "modes": [
+    {
+     "mode": "prefer-hardware",
+     "supported": true,
+     "match": 33,
+     "of": 33,
+     "frames": 33,
+     "format": "NV12",
+     "run_ms": [
+      35,
+      39,
+      38,
+      44,
+      36
+     ],
+     "steady_ms": 32.25,
+     "copy_ms": 0,
+     "error": "",
+     "run_ms_median": 38
+    },
+    {
+     "mode": "prefer-software",
+     "supported": true,
+     "match": 33,
+     "of": 33,
+     "frames": 33,
+     "format": "NV12",
+     "run_ms": [
+      38,
+      38,
+      32,
+      33,
+      30
+     ],
+     "steady_ms": 35.375,
+     "copy_ms": 0,
+     "error": "",
+     "run_ms_median": 33
+    },
+    {
+     "mode": "no-preference",
+     "supported": true,
+     "match": 33,
+     "of": 33,
+     "frames": 33,
+     "format": "NV12",
+     "run_ms": [
+      38,
+      37,
+      39,
+      38,
+      37
+     ],
+     "steady_ms": 32.125,
+     "copy_ms": 0,
+     "error": "",
+     "run_ms_median": 38
+    }
+   ],
+   "js": {
+    "match": 33,
+    "of": 33,
+    "ms": [
+     1424.3333333333333,
+     1446.3333333333333,
+     1444.3333333333333,
+     1455.6666666666667,
+     1456
+    ],
+    "error": "",
+    "ms_median": 1446.3333333333333
+   },
+   "stream_sha256": "16345922ff4966e28f562c18842ccd316e0b47d8df0daaf880d371c7ae04e1e3",
+   "stream_ok": true,
+   "codec": "avc1.4D4033"
+  },
+  {
+   "id": "small",
+   "label": "768×256 (12 tiles of 128)",
+   "modes": [
+    {
+     "mode": "prefer-hardware",
+     "supported": true,
+     "match": 33,
+     "of": 33,
+     "frames": 33,
+     "format": "NV12",
+     "run_ms": [
+      15,
+      15,
+      16,
+      14,
+      13
+     ],
+     "steady_ms": 10.5,
+     "copy_ms": 0,
+     "error": "",
+     "run_ms_median": 15
+    },
+    {
+     "mode": "prefer-software",
+     "supported": true,
+     "match": 33,
+     "of": 33,
+     "frames": 33,
+     "format": "NV12",
+     "run_ms": [
+      15,
+      16,
+      14,
+      16,
+      16
+     ],
+     "steady_ms": 10.5,
+     "copy_ms": 0,
+     "error": "",
+     "run_ms_median": 16
+    },
+    {
+     "mode": "no-preference",
+     "supported": true,
+     "match": 33,
+     "of": 33,
+     "frames": 33,
+     "format": "NV12",
+     "run_ms": [
+      13,
+      13,
+      17,
+      16,
+      14
+     ],
+     "steady_ms": 10.375,
+     "copy_ms": 0,
+     "error": "",
+     "run_ms_median": 14
+    }
+   ],
+   "js": {
+    "match": 33,
+    "of": 33,
+    "ms": [
+     373,
+     375,
+     371.6666666666667,
+     371.6666666666667,
+     372
+    ],
+    "error": "",
+    "ms_median": 372
+   },
+   "stream_sha256": "1aa9e088f7801838866ffdc59a30174e071c3e4a657f4c485df538a25c56d6de",
+   "stream_ok": true,
+   "codec": "avc1.4D4033"
+  }
+ ],
+ "note": "pasted into DPC Research chat #55 by Mike; the sender's name and the chat timestamp are left out; otherwise the page's report as is"
+}

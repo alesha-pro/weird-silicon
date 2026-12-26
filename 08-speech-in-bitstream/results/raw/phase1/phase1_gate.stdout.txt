@@ -1,0 +1,17 @@
+
+=== TEST 1A (3x3 Conv Tree + ZP127 + ReLU) (512x512, 8 frames, 405430 bytes) ===
+  [cpu         ] PASS (0 DIFF PIXELS) | per-frame diffs: [0, 0, 0, 0, 0, 0, 0, 0]
+  [nvdec_cuvid ] PASS (0 DIFF PIXELS) | per-frame diffs: [0, 0, 0, 0, 0, 0, 0, 0]
+  [nvdec_cuda  ] PASS (0 DIFF PIXELS) | per-frame diffs: [0, 0, 0, 0, 0, 0, 0, 0]
+
+=== TEST 1B (1-Slice 16x RPLM Aliasing + 4x4 Tiles) (512x512, 3 frames, 401618 bytes) ===
+  [cpu         ] PASS (0 DIFF PIXELS) | per-frame diffs: [0, 0, 0]
+  [nvdec_cuvid ] PASS (0 DIFF PIXELS) | per-frame diffs: [0, 0, 0]
+  [nvdec_cuda  ] PASS (0 DIFF PIXELS) | per-frame diffs: [0, 0, 0]
+
+=== TEST 1C (8-Slice Vertical + 22-Frame Deep MMCO) (256x1024, 23 frames, 431480 bytes) ===
+  [cpu         ] PASS (0 DIFF PIXELS) | per-frame diffs: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  [nvdec_cuvid] SHAPE MISMATCH: dec=(21, 1024, 256) vs sim=(23, 1024, 256)
+  [nvdec_cuda  ] PASS (0 DIFF PIXELS) | per-frame diffs: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+SUMMARY RIG: {'1A': True, '1B': True, '1C': False}

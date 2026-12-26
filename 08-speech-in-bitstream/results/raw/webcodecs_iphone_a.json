@@ -1,0 +1,58 @@
+{
+ "page": "decoder-check v1",
+ "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+ "codec": "avc1.4D4033",
+ "stream_sha256": "16345922ff4966e28f562c18842ccd316e0b47d8df0daaf880d371c7ae04e1e3",
+ "date": "2026-12-24",
+ "note": "pasted into DPC Research chat #48; local time and owner removed",
+ "results": [
+  {
+   "mode": "prefer-hardware",
+   "supported": true,
+   "f0": "1e6fd1a27be110d1ae6e42996c1b6258325172e90c50ef4edc86400eeb184959",
+   "f32": "fada899e136810089bda674376e2bef0cda126aa891e73b62bfaae75581a533e",
+   "frames": 33,
+   "ms": [
+    30,
+    32,
+    30,
+    33,
+    34
+   ],
+   "format": "NV12 1536x512",
+   "error": ""
+  },
+  {
+   "mode": "prefer-software",
+   "supported": true,
+   "f0": "1e6fd1a27be110d1ae6e42996c1b6258325172e90c50ef4edc86400eeb184959",
+   "f32": "fada899e136810089bda674376e2bef0cda126aa891e73b62bfaae75581a533e",
+   "frames": 33,
+   "ms": [
+    29,
+    29,
+    31,
+    30,
+    32
+   ],
+   "format": "NV12 1536x512",
+   "error": ""
+  },
+  {
+   "mode": "no-preference",
+   "supported": true,
+   "f0": "1e6fd1a27be110d1ae6e42996c1b6258325172e90c50ef4edc86400eeb184959",
+   "f32": "fada899e136810089bda674376e2bef0cda126aa891e73b62bfaae75581a533e",
+   "frames": 33,
+   "ms": [
+    33,
+    34,
+    33,
+    32,
+    33
+   ],
+   "format": "NV12 1536x512",
+   "error": ""
+  }
+ ]
+}

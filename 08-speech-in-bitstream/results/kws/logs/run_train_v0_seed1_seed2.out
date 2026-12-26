@@ -1,0 +1,34 @@
+graph v0: 32 frames, 12120 parameters in use; train 87843 clips [3228, 3130, 2948, 3134, 3037, 3019, 3086, 2970, 3111, 3106, 54074, 3000]; val 4200; device cuda
+step 0 init loss None val int 0.0833 float 0.0833 ties 0.0000 scale 10.00 8.476 s/step
+step 500 float loss 1.7583577632904053 val int 0.4005 float 0.3910 ties 0.0000 scale 25.35 0.575 s/step
+step 1000 float loss 1.1544182300567627 val int 0.5414 float 0.5438 ties 0.0000 scale 44.71 0.566 s/step
+step 1500 float loss 1.4799458980560303 val int 0.5586 float 0.5688 ties 0.0000 scale 57.69 0.563 s/step
+step 2000 float loss 1.1219096183776855 val int 0.5745 float 0.5779 ties 0.0000 scale 62.05 0.561 s/step
+step 2500 float loss 1.129173755645752 val int 0.5993 float 0.6052 ties 0.0000 scale 76.42 0.560 s/step
+step 3000 float loss 1.1615777015686035 val int 0.6010 float 0.6124 ties 0.0000 scale 80.18 0.559 s/step
+qat starts from the best float state (step 3000)
+step 3500 qat loss 1.1858824491500854 val int 0.6157 float 0.6090 ties 0.0000 scale 77.82 0.569 s/step
+step 4000 qat loss 1.0044341087341309 val int 0.6279 float 0.6217 ties 0.0002 scale 82.51 0.577 s/step
+step 4500 qat loss 1.366976022720337 val int 0.6429 float 0.6283 ties 0.0000 scale 94.10 0.583 s/step
+step 5000 qat loss 0.9809684753417969 val int 0.6586 float 0.6521 ties 0.0000 scale 100.00 0.588 s/step
+step 5500 qat loss 1.2376662492752075 val int 0.6648 float 0.6519 ties 0.0000 scale 99.99 0.591 s/step
+step 6000 qat loss 0.9983320832252502 val int 0.6624 float 0.6443 ties 0.0000 scale 99.10 0.595 s/step
+best val acc 0.6648 at step 5500; without the 0..255 limits 0.0971
+graph v0: 32 frames, 12120 parameters in use; train 87843 clips [3228, 3130, 2948, 3134, 3037, 3019, 3086, 2970, 3111, 3106, 54074, 3000]; val 4200; device cuda
+step 0 init loss None val int 0.0943 float 0.0964 ties 0.0000 scale 10.00 8.121 s/step
+step 500 float loss 1.847621202468872 val int 0.3771 float 0.3795 ties 0.0000 scale 29.74 0.574 s/step
+step 1000 float loss 1.4532005786895752 val int 0.4257 float 0.4233 ties 0.0000 scale 42.52 0.565 s/step
+step 1500 float loss 1.7622590065002441 val int 0.4602 float 0.4688 ties 0.0002 scale 52.31 0.562 s/step
+step 2000 float loss 1.355292558670044 val int 0.5024 float 0.5083 ties 0.0000 scale 58.63 0.561 s/step
+step 2500 float loss 1.2499281167984009 val int 0.5148 float 0.5302 ties 0.0000 scale 68.89 0.560 s/step
+step 3000 float loss 1.4035205841064453 val int 0.5190 float 0.5383 ties 0.0002 scale 66.84 0.559 s/step
+qat starts from the best float state (step 3000)
+step 3500 qat loss 1.360413670539856 val int 0.5357 float 0.5274 ties 0.0000 scale 69.29 0.569 s/step
+step 4000 qat loss 1.357388973236084 val int 0.5414 float 0.5498 ties 0.0000 scale 66.55 0.577 s/step
+step 4500 qat loss 1.3297522068023682 val int 0.5619 float 0.5674 ties 0.0000 scale 75.86 0.583 s/step
+step 5000 qat loss 1.3058805465698242 val int 0.5695 float 0.5650 ties 0.0000 scale 82.40 0.587 s/step
+step 5500 qat loss 1.2768769264221191 val int 0.5788 float 0.5674 ties 0.0000 scale 90.87 0.591 s/step
+step 6000 qat loss 1.1363718509674072 val int 0.5869 float 0.5669 ties 0.0000 scale 89.84 0.595 s/step
+best val acc 0.5869 at step 6000; without the 0..255 limits 0.0943
+TRAIN_DONE
+exit=0

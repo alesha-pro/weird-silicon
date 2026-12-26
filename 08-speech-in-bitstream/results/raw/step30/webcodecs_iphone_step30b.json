@@ -1,0 +1,38 @@
+{
+ "page": "step30 v1",
+ "page_note": "the page title string was not updated; the stream is step 3.0b (stream_sha256 equals phone30/step30b.h264)",
+ "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+ "ref": "f4a7abf4f3d53b1462811ed1e0ee2572bd938cf303ca0c13baa5ad701b885fd8",
+ "stream_sha256": "b052dbcb3e903d3e95817c69fde3d4eeac9ab5a4c67ba6e1b99f5373c6f0fc2e",
+ "codec": "avc1.4D4033",
+ "note": "pasted into DPC Research chat #150 by Mike; one iPhone, all modes match",
+ "results": [
+  {
+   "mode": "prefer-hardware",
+   "supported": true,
+   "frames": 2,
+   "format": "NV12",
+   "bframe_sha": "f4a7abf4f3d53b1462811ed1e0ee2572bd938cf303ca0c13baa5ad701b885fd8",
+   "match": true,
+   "error": ""
+  },
+  {
+   "mode": "prefer-software",
+   "supported": true,
+   "frames": 2,
+   "format": "NV12",
+   "bframe_sha": "f4a7abf4f3d53b1462811ed1e0ee2572bd938cf303ca0c13baa5ad701b885fd8",
+   "match": true,
+   "error": ""
+  },
+  {
+   "mode": "no-preference",
+   "supported": true,
+   "frames": 2,
+   "format": "NV12",
+   "bframe_sha": "f4a7abf4f3d53b1462811ed1e0ee2572bd938cf303ca0c13baa5ad701b885fd8",
+   "match": true,
+   "error": ""
+  }
+ ]
+}

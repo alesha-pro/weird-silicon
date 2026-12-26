@@ -1,0 +1,244 @@
+{
+ "page": "kws-decoder-check v2",
+ "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+ "streams": [
+  {
+   "name": "seed0",
+   "seed": 0,
+   "stream_sha256": "4f56d0037f3c22c7a64472b974608956fdb77aabd9d1518bc9289612ad0a81d5",
+   "modes": [
+    {
+     "mode": "prefer-hardware",
+     "supported": true,
+     "format": "NV12",
+     "frames": 660,
+     "matching": 660,
+     "of": 660,
+     "clips_exact": 20,
+     "clips": 20,
+     "first_mismatches": [],
+     "seconds": 0.5,
+     "error": "",
+     "one_clip_ms": 27,
+     "one_clip_runs_ms": [
+      28,
+      29,
+      26,
+      27,
+      25
+     ],
+     "steady_ms_per_clip": 17.95,
+     "timing_error": ""
+    },
+    {
+     "mode": "prefer-software",
+     "supported": true,
+     "format": "NV12",
+     "frames": 660,
+     "matching": 660,
+     "of": 660,
+     "clips_exact": 20,
+     "clips": 20,
+     "first_mismatches": [],
+     "seconds": 0.5,
+     "error": "",
+     "one_clip_ms": 25,
+     "one_clip_runs_ms": [
+      27,
+      25,
+      24,
+      23,
+      25
+     ],
+     "steady_ms_per_clip": 18.2,
+     "timing_error": ""
+    },
+    {
+     "mode": "no-preference",
+     "supported": true,
+     "format": "NV12",
+     "frames": 660,
+     "matching": 660,
+     "of": 660,
+     "clips_exact": 20,
+     "clips": 20,
+     "first_mismatches": [],
+     "seconds": 0.5,
+     "error": "",
+     "one_clip_ms": 27,
+     "one_clip_runs_ms": [
+      27,
+      27,
+      23,
+      28,
+      23
+     ],
+     "steady_ms_per_clip": 17.8,
+     "timing_error": ""
+    }
+   ],
+   "stream_ok": true,
+   "codec": "avc1.4D4033",
+   "access_units": 660
+  },
+  {
+   "name": "seed1",
+   "seed": 1,
+   "stream_sha256": "e96a84d5838dd3c59de477f1c9ad727fb8e2941a4c0a8b87e30ef4e3435df390",
+   "modes": [
+    {
+     "mode": "prefer-hardware",
+     "supported": true,
+     "format": "NV12",
+     "frames": 660,
+     "matching": 660,
+     "of": 660,
+     "clips_exact": 20,
+     "clips": 20,
+     "first_mismatches": [],
+     "seconds": 0.5,
+     "error": "",
+     "one_clip_ms": 26,
+     "one_clip_runs_ms": [
+      28,
+      26,
+      24,
+      24,
+      27
+     ],
+     "steady_ms_per_clip": 18.7,
+     "timing_error": ""
+    },
+    {
+     "mode": "prefer-software",
+     "supported": true,
+     "format": "NV12",
+     "frames": 660,
+     "matching": 660,
+     "of": 660,
+     "clips_exact": 20,
+     "clips": 20,
+     "first_mismatches": [],
+     "seconds": 0.5,
+     "error": "",
+     "one_clip_ms": 27,
+     "one_clip_runs_ms": [
+      25,
+      27,
+      28,
+      26,
+      27
+     ],
+     "steady_ms_per_clip": 18.85,
+     "timing_error": ""
+    },
+    {
+     "mode": "no-preference",
+     "supported": true,
+     "format": "NV12",
+     "frames": 660,
+     "matching": 660,
+     "of": 660,
+     "clips_exact": 20,
+     "clips": 20,
+     "first_mismatches": [],
+     "seconds": 0.5,
+     "error": "",
+     "one_clip_ms": 26,
+     "one_clip_runs_ms": [
+      30,
+      26,
+      27,
+      23,
+      23
+     ],
+     "steady_ms_per_clip": 18.65,
+     "timing_error": ""
+    }
+   ],
+   "stream_ok": true,
+   "codec": "avc1.4D4033",
+   "access_units": 660
+  },
+  {
+   "name": "seed2",
+   "seed": 2,
+   "stream_sha256": "18a3d5a93c96d9904f895139cf33b31878d96de70fcf94125aab1964729f88d3",
+   "modes": [
+    {
+     "mode": "prefer-hardware",
+     "supported": true,
+     "format": "NV12",
+     "frames": 660,
+     "matching": 660,
+     "of": 660,
+     "clips_exact": 20,
+     "clips": 20,
+     "first_mismatches": [],
+     "seconds": 0.5,
+     "error": "",
+     "one_clip_ms": 26,
+     "one_clip_runs_ms": [
+      26,
+      25,
+      26,
+      25,
+      30
+     ],
+     "steady_ms_per_clip": 18.85,
+     "timing_error": ""
+    },
+    {
+     "mode": "prefer-software",
+     "supported": true,
+     "format": "NV12",
+     "frames": 660,
+     "matching": 660,
+     "of": 660,
+     "clips_exact": 20,
+     "clips": 20,
+     "first_mismatches": [],
+     "seconds": 0.5,
+     "error": "",
+     "one_clip_ms": 24,
+     "one_clip_runs_ms": [
+      23,
+      28,
+      23,
+      24,
+      26
+     ],
+     "steady_ms_per_clip": 19.1,
+     "timing_error": ""
+    },
+    {
+     "mode": "no-preference",
+     "supported": true,
+     "format": "NV12",
+     "frames": 660,
+     "matching": 660,
+     "of": 660,
+     "clips_exact": 20,
+     "clips": 20,
+     "first_mismatches": [],
+     "seconds": 0.5,
+     "error": "",
+     "one_clip_ms": 25,
+     "one_clip_runs_ms": [
+      27,
+      27,
+      24,
+      25,
+      25
+     ],
+     "steady_ms_per_clip": 18.9,
+     "timing_error": ""
+    }
+   ],
+   "stream_ok": true,
+   "codec": "avc1.4D4033",
+   "access_units": 660
+  }
+ ],
+ "part": "val"
+}

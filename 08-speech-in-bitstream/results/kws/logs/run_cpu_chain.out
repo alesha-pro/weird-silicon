@@ -1,0 +1,79 @@
+word folders: 35; clips: train 84843, val 9981, test 11005
+speakers (disjoint): train 2112, val 256, test 250
+balanced val: n = 350 per class, 4200 items, 245 speakers over the 11 speech classes; candidates {'yes': 397, 'no': 406, 'up': 350, 'down': 377, 'left': 352, 'right': 363, 'on': 363, 'off': 373, 'stop': 350, 'go': 372, 'unknown': 6278}
+balanced test: n = 396 per class, 4752 items, 238 speakers over the 11 speech classes; candidates {'yes': 419, 'no': 405, 'up': 425, 'down': 406, 'left': 412, 'right': 396, 'on': 396, 'off': 402, 'stop': 411, 'go': 402, 'unknown': 6931}
+test_full: 11005 clips of testing_list.txt, unsampled, no silence
+wrote results\kws\manifest.json (sha256 e385d89f1603e04f26c16d2739273f0db029de341cbbaa0d125c6090afd6c8da); hash list: {'sha256': 'ce09ff78f7b511b56e3cb37d27257384cac4bba5f8888ad555562208bc09b115', 'lines': 105835}
+log-mel constants:
+  rate_hz: 16000
+  clip_samples: 16000
+  sample_scale: int16 / 32768.0 (float64)
+  frame_length: 400
+  hop: 160
+  centring: none, full windows only
+  n_frames: 98
+  window: periodic Hann 0.5 - 0.5*cos(2*pi*n/400)
+  window_sum: 200.0
+  n_fft: 512
+  n_bins: 257
+  power_scale: |X_k|^2 / window_sum^2
+  power_scale_value: 2.5e-05
+  n_mel: 40
+  mel_scale: HTK: 2595*log10(1 + f/700)
+  fmin_hz: 20.0
+  fmax_hz: 8000.0
+  mel_edges_hz: [20.0, 65.116, 113.0591, 164.0063, 218.1459, 275.678, 336.815, 401.7831, 470.822, 544.1871, 622.1493, 704.9966, 793.0353, 886.5906, 986.0082, 1091.6554, 1203.9226, 1323.2245, 1450.0021, 1584.7236, 1727.887, 1880.0212, 2041.6883, 2213.4856, 2396.0479, 2590.0498, 2796.2081, 3015.2844, 3248.0884, 3495.4801, 3758.3737, 4037.7404, 4334.6126, 4650.0872, 4985.3298, 5341.579, 5720.1512, 6122.4452, 6549.9474, 7004.2374, 7486.9937, 8000.0]
+  mel_normalisation: none: triangle peak 1.0, sides linear in Hz, evaluated at bin frequencies
+  ref_power: 0.25
+  eps: 1e-10
+  db_formula: 10*log10(max(mel_power, eps) / ref_power)
+  db_range: [-80.0, 0.0]
+  quantisation: uint8 = rint((dB + 80) * 255 / 80)
+  layout: (mel band, frame); row 0 = lowest band
+  bins per filter (nonzero weight): [3, 3, 3, 3, 4, 4, 5, 5, 4, 5, 6, 6, 6, 6, 7, 8, 8, 8, 9, 10, 10, 10, 11, 12, 13, 14, 14, 15, 17, 18, 18, 19, 21, 22, 24, 25, 26, 29, 30, 32]
+  largest weight per filter over bins: [0.942, 0.766, 0.848, 0.989, 0.909, 0.893, 0.935, 0.97, 0.824, 0.966, 0.844, 0.866, 0.876, 0.868, 0.981, 0.876, 0.91, 0.901, 0.937, 0.936, 0.967, 0.935, 0.971, 0.947, 0.982, 0.927, 0.931, 0.992, 0.983, 0.968, 0.977, 0.971, 0.982, 0.959, 0.994, 0.996, 0.994, 0.972, 0.991, 0.975]
+train: 87843 clips, 98 frames, x sha256 74a3cb1b3167b786bbe91edec65dbfdc769b0cd5fa8464f40e7101d47d6c4256
+log-mel constants:
+  rate_hz: 16000
+  clip_samples: 16000
+  sample_scale: int16 / 32768.0 (float64)
+  frame_length: 400
+  hop: 160
+  centring: none, full windows only
+  n_frames: 98
+  window: periodic Hann 0.5 - 0.5*cos(2*pi*n/400)
+  window_sum: 200.0
+  n_fft: 512
+  n_bins: 257
+  power_scale: |X_k|^2 / window_sum^2
+  power_scale_value: 2.5e-05
+  n_mel: 40
+  mel_scale: HTK: 2595*log10(1 + f/700)
+  fmin_hz: 20.0
+  fmax_hz: 8000.0
+  mel_edges_hz: [20.0, 65.116, 113.0591, 164.0063, 218.1459, 275.678, 336.815, 401.7831, 470.822, 544.1871, 622.1493, 704.9966, 793.0353, 886.5906, 986.0082, 1091.6554, 1203.9226, 1323.2245, 1450.0021, 1584.7236, 1727.887, 1880.0212, 2041.6883, 2213.4856, 2396.0479, 2590.0498, 2796.2081, 3015.2844, 3248.0884, 3495.4801, 3758.3737, 4037.7404, 4334.6126, 4650.0872, 4985.3298, 5341.579, 5720.1512, 6122.4452, 6549.9474, 7004.2374, 7486.9937, 8000.0]
+  mel_normalisation: none: triangle peak 1.0, sides linear in Hz, evaluated at bin frequencies
+  ref_power: 0.25
+  eps: 1e-10
+  db_formula: 10*log10(max(mel_power, eps) / ref_power)
+  db_range: [-80.0, 0.0]
+  quantisation: uint8 = rint((dB + 80) * 255 / 80)
+  layout: (mel band, frame); row 0 = lowest band
+  bins per filter (nonzero weight): [3, 3, 3, 3, 4, 4, 5, 5, 4, 5, 6, 6, 6, 6, 7, 8, 8, 8, 9, 10, 10, 10, 11, 12, 13, 14, 14, 15, 17, 18, 18, 19, 21, 22, 24, 25, 26, 29, 30, 32]
+  largest weight per filter over bins: [0.942, 0.766, 0.848, 0.989, 0.909, 0.893, 0.935, 0.97, 0.824, 0.966, 0.844, 0.866, 0.876, 0.868, 0.981, 0.876, 0.91, 0.901, 0.937, 0.936, 0.967, 0.935, 0.971, 0.947, 0.982, 0.927, 0.931, 0.992, 0.983, 0.968, 0.977, 0.971, 0.982, 0.959, 0.994, 0.996, 0.994, 0.972, 0.991, 0.975]
+val: 4200 clips, 98 frames, x sha256 b71811dc326e82026cb3ffbc6b58325b5e673d2655736c22ffe5d7a29f414182
+lambda 1e-06: val 44.86 %, 2000 iterations, grad max 4.54e-05 (hit max_iter)
+lambda 3.16e-06: val 47.02 %, 1648 iterations, grad max 1.83e-05
+lambda 1e-05: val 49.81 %, 1039 iterations, grad max 3.15e-05
+lambda 3.16e-05: val 52.69 %, 683 iterations, grad max 5.93e-05
+lambda 0.0001: val 54.40 %, 402 iterations, grad max 1.88e-05
+lambda 0.000316: val 56.10 %, 246 iterations, grad max 1.50e-05
+lambda 0.001: val 56.24 %, 175 iterations, grad max 3.53e-05
+lambda 0.00316: val 55.90 %, 136 iterations, grad max 5.52e-05
+lambda 0.01: val 54.31 %, 111 iterations, grad max 2.83e-05
+lambda 0.0316: val 50.57 %, 93 iterations, grad max 3.28e-05
+lambda 0.1: val 44.74 %, 63 iterations, grad max 2.12e-04
+lambda 0.316: val 39.38 %, 53 iterations, grad max 2.49e-04
+lambda 1: val 33.76 %, 35 iterations, grad max 1.07e-04
+chosen lambda 0.001: val 56.24 %, 47052 parameters
+CPU_CHAIN_DONE

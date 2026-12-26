@@ -1,0 +1,29 @@
+{
+ "W": 256,
+ "H": 256,
+ "entries_per_list": 16,
+ "slices_per_frame": 16,
+ "stream_sha256": "888723118c0bee5ec60802305799b59ed39987188b47de939f217c4a3999fc72",
+ "sim_md5": "9c14bd2048df2b3e822c0765aacaf939",
+ "distinct_mb_outputs": 75,
+ "decoders": {
+  "ffmpeg_sw": {
+   "ok": true,
+   "frames": 2,
+   "bframe_md5": "9c14bd2048df2b3e822c0765aacaf939",
+   "warnings": ""
+  },
+  "nvdec_cuda": {
+   "ok": true,
+   "frames": 2,
+   "bframe_md5": "9c14bd2048df2b3e822c0765aacaf939",
+   "warnings": "[h264 @ 00000267135a77c0] decoder->cvdl->cuvidCreateDecoder(&decoder->decoder, params) failed -> CUDA_ERROR_INVALID_VALUE: invalid argument\r\n[h264 @ 00000267135a77c0] Failed setup for format cuda: hwa"
+  },
+  "nvdec_cuvid": {
+   "ok": true,
+   "frames": 2,
+   "bframe_md5": "9c14bd2048df2b3e822c0765aacaf939",
+   "warnings": ""
+  }
+ }
+}

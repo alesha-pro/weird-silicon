@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<repo>\08-speech-in-bitstream\scripts\kws_exact.py", line 118, in <module>
+    main()
+  File "<repo>\08-speech-in-bitstream\scripts\kws_exact.py", line 100, in main
+    dec = decode(bytes(stream), g.W, g.H, a.decoder)
+  File "<repo>\08-speech-in-bitstream\scripts\kws_exact.py", line 49, in decode
+    raise RuntimeError(f"ffmpeg {decoder} printed errors: {se[-400:]}")
+RuntimeError: ffmpeg cuvid printed errors: 742 >= 1742
+
+[rawvideo @ 000002138964fdc0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1747 >= 1747
+
+[rawvideo @ 000002138964fdc0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1752 >= 1752
+
+[rawvideo @ 000002138964fdc0] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 1757 >= 1757
+
+

@@ -1,0 +1,36 @@
+{
+ "W": 256,
+ "H": 256,
+ "entries": 16,
+ "slices": 16,
+ "lwd": 5,
+ "stream_sha256": "b052dbcb3e903d3e95817c69fde3d4eeac9ab5a4c67ba6e1b99f5373c6f0fc2e",
+ "sim_md5": "35fe089bca6ed0299f813cb4f90de0f9",
+ "sim_bframe_sha256": "f4a7abf4f3d53b1462811ed1e0ee2572bd938cf303ca0c13baa5ad701b885fd8",
+ "distinct_slice_tables": 16,
+ "saturated_pixels_pct": 4.5,
+ "distinct_16x16_blocks": 246,
+ "decoders": {
+  "ffmpeg_sw": {
+   "frames": 2,
+   "bframe_md5": "35fe089bca6ed0299f813cb4f90de0f9",
+   "match": true,
+   "stderr_tail": "bytes); 2 frames decoded; 0 decode errors; \r\n[in#0/h264 @ 000002343ada4d40]   Total: 2 packets (101788 bytes) demuxed\r\n[AVIOContext @ 000002343adb6e00] Statistics: 101788 bytes read, 0 seeks\r\n\r\nExiting with exit code 0\r\n"
+  },
+  "nvdec_cuvid": {
+   "frames": 2,
+   "bframe_md5": "35fe089bca6ed0299f813cb4f90de0f9",
+   "match": true,
+   "stderr_tail": "bytes); 2 frames decoded; 0 decode errors; \r\n[in#0/h264 @ 0000025872827140]   Total: 2 packets (101788 bytes) demuxed\r\n[AVIOContext @ 0000025872842740] Statistics: 101788 bytes read, 0 seeks\r\n\r\nExiting with exit code 0\r\n"
+  },
+  "nvdec_cuda": {
+   "frames": 2,
+   "bframe_md5": "35fe089bca6ed0299f813cb4f90de0f9",
+   "match": true,
+   "stderr_tail": "bytes); 2 frames decoded; 0 decode errors; \r\n[in#0/h264 @ 000002374c505fc0]   Total: 2 packets (101788 bytes) demuxed\r\n[AVIOContext @ 000002374c49c8c0] Statistics: 101788 bytes read, 0 seeks\r\n\r\nExiting with exit code 0\r\n",
+   "gpu_confirmed": true,
+   "silent_cpu_fallback": false,
+   "ok": true
+  }
+ }
+}

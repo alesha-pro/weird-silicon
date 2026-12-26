@@ -1,0 +1,62 @@
+{
+ "manifest_sha256": "e385d89f1603e04f26c16d2739273f0db029de341cbbaa0d125c6090afd6c8da",
+ "hash_list_sha256": "ce09ff78f7b511b56e3cb37d27257384cac4bba5f8888ad555562208bc09b115",
+ "how": "scripts/kws_arrays.py (module docstring)",
+ "parts": {
+  "train": {
+   "clips_expected": 87843,
+   "x_rows": 87843,
+   "y_rows": 87843,
+   "spk_rows": 87843,
+   "y_equal": true,
+   "spk_equal": true,
+   "x_as_its_meta": true,
+   "meta_names_this_manifest": true,
+   "counts_per_class": {
+    "yes": 3228,
+    "no": 3130,
+    "up": 2948,
+    "down": 3134,
+    "left": 3037,
+    "right": 3019,
+    "on": 3086,
+    "off": 2970,
+    "stop": 3111,
+    "go": 3106,
+    "unknown": 54074,
+    "silence": 3000
+   },
+   "counts_as_manifest": true
+  },
+  "val": {
+   "clips_expected": 4200,
+   "x_rows": 4200,
+   "y_rows": 4200,
+   "spk_rows": 4200,
+   "y_equal": true,
+   "spk_equal": true,
+   "x_as_its_meta": true,
+   "meta_names_this_manifest": true,
+   "counts_per_class": {
+    "yes": 350,
+    "no": 350,
+    "up": 350,
+    "down": 350,
+    "left": 350,
+    "right": 350,
+    "on": 350,
+    "off": 350,
+    "stop": 350,
+    "go": 350,
+    "unknown": 350,
+    "silence": 350
+   }
+  }
+ },
+ "files": {
+  "train_y.npy": "af6f078970cfb8636038da3536ec56cbb03e95fdb17e7716c798010588807cb8",
+  "train_spk.npy": "ef476cc14bd580fa5727b21d833d4d4a231d9861f193ab918838a45f6d057a4a",
+  "val_y.npy": "b28c1bea1d25af2056f6a82bf4344d2f9a24c875188946f2a060bc5bdb8b245c",
+  "val_spk.npy": "1e0a3b3ed71d1c4c3af10ed8be128ca20aa31437a31dab8392eaf068435efbe9"
+ }
+}

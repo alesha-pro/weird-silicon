@@ -1,0 +1,152 @@
+PASS  qat_train22b
+      old 123a95a: exit 10  VIOLATED: 1 training forwards, 0 with quantize=True
+      new HEAD: exit 0  HOLDS: 2 training forwards, 1 with quantize=True
+PASS  init_train22b
+      old 123a95a: exit 10  VIOLATED: best_seed0.pt is not the untrained network
+      new HEAD: exit 0  HOLDS: best_seed0.pt is the untrained network
+PASS  init_kws_train
+      old 5d52f9d: exit 10  VIOLATED: best.pt is from step 4
+      new HEAD: exit 0  HOLDS: best.pt is from step 0
+PASS  qat_kws_train
+      old None: exit None  no old error to catch (not a regression pair)
+      new HEAD: exit 0  HOLDS: training forwards by mode: ['float', 'qat'], qat 2
+PASS  exit_step30b
+      old 123a95a: exit 10  VIOLATED: exit code 0 with every decoder giving wrong frames
+      new HEAD: exit 0  HOLDS: exit code 1 with every decoder giving wrong frames
+PASS  exit_baseline
+      old 123a95a: exit 10  VIOLATED: exit code 0 with both reference hashes wrong and the audit failing
+      new HEAD: exit 0  HOLDS: exit code 1 with both reference hashes wrong and the audit failing
+PASS  exit_kws_exact
+      old 5d52f9d: exit 10  VIOLATED: exit code 0 with no clip bit-exact
+      new HEAD: exit 0  HOLDS: exit code 1 with no clip bit-exact
+PASS  exit_judge_b
+      old 7b1601a: exit 10  VIOLATED: exit code 0 with the chosen lambda stopped at max_iter
+      new HEAD: exit 0  HOLDS: exit code 1 with the chosen lambda stopped at max_iter
+PASS  check_catches_planted
+      old 80cbb9f: exit 10  VIOLATED: caught 3 of 16; missed: env, expand_vars, getcwd, home, unc, marker, nfft, n_mel, count, noise_dir, class list over several lines, a file that does not parse, class list in .json
+      new HEAD: exit 0  HOLDS: caught 16 of 16
+PASS  resume_keeps_best_float
+      old 80cbb9f: exit 10  VIOLATED: best_float.pt is from step 4 (the best float evaluation was step 2)
+      new HEAD: exit 0  HOLDS: best_float.pt is from step 2 (the best float evaluation was step 2)
+PASS  hook_refuses_bad_commit
+      old 80cbb9f: exit 10  VIOLATED: the commit with a machine place went through
+      new HEAD: exit 0  HOLDS: refused: 1 finding(s)
+PASS  check_catches_planted_2
+      old 8ec7823: exit 10  VIOLATED: caught 0 of 13; missed: path_cwd, sys_prefix, conda, programs, etc, usr, tmp, dev, batch, lr_float, add_arg, a run script in results/, a page in phone/
+      new HEAD: exit 0  HOLDS: caught 13 of 13
+PASS  check_requires_hooks
+      old 8ec7823: exit 10  VIOLATED: exit 0, nothing said about the hooks
+      new HEAD: exit 0  HOLDS: hooks: not enabled here (core.hooksPath is unset); enable them with git config --worktree 
+PASS  hook_refuses_nonascii_path
+      old 8ec7823: exit 10  VIOLATED: the commit with a machine place in a non-ASCII file went through
+      new HEAD: exit 0  HOLDS: refused
+PASS  prepush_scans_outgoing
+      old 8ec7823: exit 10  VIOLATED: the side branch with a machine place was pushed
+      new HEAD: exit 0  HOLDS: the side branch was refused
+PASS  resume_continues_exactly
+      old 80cbb9f: exit 10  VIOLATED: 12137 weights differ after the resume
+      new HEAD: exit 0  HOLDS: weights equal bit for bit
+PASS  commitmsg_accepts_merge
+      old 8ec7823: exit 10  VIOLATED: refused: commit-msg: first line must be 'type(scope): subject' with type in ['feat', 'fix
+      new HEAD: exit 0  HOLDS: accepted
+PASS  check_scans_recorded_text
+      old 3a68d4f: exit 10  VIOLATED: missed: results/planted.log, results/planted_result.json, scrub of this machine's places
+      new HEAD: exit 0  HOLDS: flagged and scrubbed
+PASS  prepush_history_range
+      old cb9037a: exit 10  VIOLATED: history with an old literal and a recorded path: refused; a path in code in the history: refused
+      new HEAD: exit 0  HOLDS: history with an old literal and a recorded path: pushed; a path in code in the history: refused
+PASS  check_catches_escaped_unc
+      old cb9037a: exit 10  VIOLATED: missed: scripts/kws_unc.py, results/unc.json
+      new HEAD: exit 0  HOLDS: both caught
+PASS  cublas_set_before_torch
+      old 7d7e18c: exit 10  VIOLATED: kws_train.py: set at None, torch imported at 23; kws_speed.py: set at None, torch imported at 20
+      new HEAD: exit 0  HOLDS: set before torch in both
+PASS  harness_ignores_git_dir
+      old edd118e: exit 10  VIOLATED: the repository named by GIT_DIR was rewritten: bare = false; bare = true; fetch = +refs/heads/*:refs/remotes/origin/*; hooksPath = 06-speech-in-bitstream/hooks; url = <home>\\AppData\\Local\\Temp\\tmpjv5wnhpm; [remote "origin"]
+      new HEAD: exit 0  HOLDS: the repository named by GIT_DIR is untouched
+PASS  prepush_skips_upstream_commits
+      old c8f3a6a: exit 10  VIOLATED: refused for upstream's commit: ll && x
+      new HEAD: exit 0  HOLDS: the merge of a published upstream commit was pushed
+PASS  check_allows_std_devices
+      old 4b04756: exit 10  VIOLATED: standard devices flagged; a machine's own device caught
+      new HEAD: exit 0  HOLDS: standard devices pass; a machine's own device caught
+PASS  hash_same_on_crlf_clone
+      old 23c0a08: exit 10  VIOLATED: settings.json on the clone hashes acc9279d, committed 6f26edc0
+      new HEAD: exit 0  HOLDS: settings.json on the clone has the committed hash
+PASS  eval_refuses_repeated_seed
+      old 983fa5e: exit 10  VIOLATED: seed 0 three times: written True, exit None
+      new HEAD: exit 0  HOLDS: seed 0 three times refused, nothing written
+PASS  eval_keeps_existing_out
+      old 983fa5e: exit 10  VIOLATED: the existing result was overwritten
+      new HEAD: exit 0  HOLDS: the existing result was kept
+PASS  eval_checks_arrays
+      old 983fa5e: exit 10  VIOLATED: arrays that differ from the manifest: written True, exit None
+      new HEAD: exit 0  HOLDS: arrays that differ from the manifest refused
+PASS  eval_records_inputs
+      old 983fa5e: exit 10  VIOLATED: inputs recorded: none
+      new HEAD: exit 0  HOLDS: every input's sha256, the seeds, the device and the code state recorded
+PASS  eval_code_state_own_output
+      old a891771: exit 10  VIOLATED: own output True, untracked script True, edited script True
+      new HEAD: exit 0  HOLDS: own output False, untracked script True, edited script True
+PASS  run_eval_val_keeps_record
+      old 3d1a92c: exit 10  VIOLATED: record ['val_g_seeds012.json', 'val_g_seeds012.out'], commit 4b2b6c1; again: exit 1, record changed
+      new HEAD: exit 0  HOLDS: record ['val_g_seeds012_ed8404f.json', 'val_g_seeds012_ed8404f.out'], commit ed8404f; again: exit 2, record unchanged
+PASS  run_eval_seeds_checked_first
+      old 3d1a92c: exit 10  VIOLATED: exit 1, results/kws/test made: True, features built: True
+      new HEAD: exit 0  HOLDS: exit 2, results/kws/test made: False, features built: False
+PASS  run_eval_failure_says_next
+      old 3d1a92c: exit 10  VIOLATED: exit 1, said: FAILED: features test
+      new HEAD: exit 0  HOLDS: exit 1, said: FAILED: features test. No statistics were computed (no results/kws/test/result.json.started). To try again: move results/kws/test aside by hand and say so in the team chat.
+PASS  run_eval_claims_atomically
+      old f06a7a9: exit 10  VIOLATED: two runs started together: 2 built features, 0 refused
+      new HEAD: exit 0  HOLDS: two runs started together: 1 built features, 1 refused
+PASS  run_eval_preflight_before_reading
+      old f06a7a9: exit 10  VIOLATED: copied checkpoint: exit 1, results/kws/test made True, features built True, reason named False; right checkpoint goes on: False
+      new HEAD: exit 0  HOLDS: copied checkpoint: exit 2, results/kws/test made False, features built False, reason named True; right checkpoint goes on: True
+PASS  eval_refuses_unconverged_judge
+      old f06a7a9: exit 10  VIOLATED: an unconverged (B): written True, exit None
+      new HEAD: exit 0  HOLDS: an unconverged (B) refused, nothing written
+PASS  judge_b_no_weights_unconverged
+      old f06a7a9: exit 10  VIOLATED: not converged: weights written ['judge_b_b.npy', 'judge_b_W.npy'], record says converged False
+      new HEAD: exit 0  HOLDS: not converged: weights written none, record says converged False
+PASS  eval_marks_statistics_start
+      old f06a7a9: exit 10  VIOLATED: stopped before the result: marker False, result False
+      new HEAD: exit 0  HOLDS: stopped before the result: marker True, result False
+PASS  run_eval_started_not_retried
+      old f06a7a9: exit 10  VIOLATED: exit 1, said: FAILED: kws_eval.py. No statistics were computed (no results/kws/test/result.json). To try again: move results/kws/test aside by hand and say so in the team chat.
+      new HEAD: exit 0  HOLDS: exit 1, said: FAILED: kws_eval.py. The statistics were STARTED (results/kws/test/result.json.started exists) and no result was written: they may have been computed. Do not run again; the team decides what this attempt is (say so in the team chat).
+PASS  eval_test_refuses_dirty_tree
+      old f06a7a9: exit 10  VIOLATED: clean folder: result written True; edited script: refused before reading False (None)
+      new HEAD: exit 0  HOLDS: clean folder: result written True; edited script: refused before reading True ('refused before reading any data: the experiment folder differs from its commit: ')
+PASS  exact_refuses_empty_run
+      old f06a7a9: exit 10  VIOLATED: faithful decoder: exit 0, frames compared None; --chunk -1: exit 0; empty input: exit 0
+      new HEAD: exit 0  HOLDS: faithful decoder: exit 0, frames compared 66; --chunk -1: exit 1; empty input: exit 1
+PASS  features_train_needs_hashes
+      old f06a7a9: exit 10  VIOLATED: train without --hashes: returned normally; a no-op build fails the check True; with the hash list it builds True
+      new HEAD: exit 0  HOLDS: train without --hashes: refused: the training part needs --hashes (the hash list of kws_manifest.py), so every wor; a no-op build fails the check True; with the hash list it builds True
+PASS  train_checks_array_meta
+      old f06a7a9: exit 10  VIOLATED: matching arrays trained True; a changed array refused False (None)
+      new HEAD: exit 0  HOLDS: matching arrays trained True; a changed array refused True (refused: train arrays: x differs from the one its meta file records; nothing was trained)
+PASS  exact_compares_every_frame
+      old 3d5a564: exit 10  VIOLATED: frame 0 of each of 2 clips changed: exit 1, 2 comparisons made of 66, report says 66 compared
+      new HEAD: exit 0  HOLDS: frame 0 of each of 2 clips changed: exit 1, 66 comparisons made of 66, report says 66 compared
+PASS  train_checks_labels
+      old 3d5a564: exit 10  VIOLATED: audited labels trained True; two labels swapped refused: {'train': False, 'val': False}
+      new HEAD: exit 0  HOLDS: audited labels trained True; two labels swapped refused: {'train': True, 'val': True}
+PASS  judge_b_checks_labels
+      old 3d5a564: exit 10  VIOLATED: audited labels fitted True; two labels swapped refused: {'train': False, 'val': False}
+      new HEAD: exit 0  HOLDS: audited labels fitted True; two labels swapped refused: {'train': True, 'val': True}
+PASS  judge_b_new_folder
+      old 3d5a564: exit 10  VIOLATED: a folder with an earlier judge: files unchanged False, said 1
+      new HEAD: exit 0  HOLDS: a folder with an earlier judge: files unchanged True, said refused: the output folder already holds ['judge_b.json', 'judge_b_W.npy', 'judge_b_b.npy'
+PASS  eval_refuses_other_manifest
+      old 3d5a564: exit 10  VIOLATED: a manifest other than the committed one: refused before reading False (None)
+      new HEAD: exit 0  HOLDS: a manifest other than the committed one: refused before reading True ('refused before reading any data: --manifest is not the committed manifest (results/kws/man')
+PASS  label_audit_catches_swap
+      old None: exit None  no old error to catch (not a regression pair)
+      new HEAD: exit 0  HOLDS: built arrays audited, record written True; two train labels swapped: refused, no record True
+PASS  no_hardcoding
+      old dac5ce7: exit 10  VIOLATED: 118 finding(s)
+      new HEAD: exit 0  HOLDS: 0 finding(s)
+
+50/50 regression checks behave as required (caught on the old code, hold on the new)

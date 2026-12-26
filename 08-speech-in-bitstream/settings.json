@@ -1,0 +1,98 @@
+{
+ "_doc": "Every parameter of the stage 3 experiment (PREREG-kws), in one place. Read only through scripts/conf.py. Places on this machine are NOT here: they are in local.json (not committed; local.example.json lists the keys).",
+ "upstream": {
+  "codec_dir": "01-silicon-bframe"
+ },
+ "data": {
+  "tarball_sha256": "af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58",
+  "targets": ["yes", "no", "up", "down", "left", "right", "on", "off", "stop", "go"],
+  "extra_classes": ["unknown", "silence"],
+  "noise_dir": "_background_noise_",
+  "n_noise": 6,
+  "val_list": "validation_list.txt",
+  "test_list": "testing_list.txt",
+  "rate": 16000,
+  "clip": 16000,
+  "train_silence": 3000,
+  "seed": 20261224,
+  "part_code": {"train": 0, "val": 1, "test": 2}
+ },
+ "features": {
+  "frame": 400,
+  "hop": 160,
+  "nfft": 512,
+  "n_mel": 40,
+  "fmin": 20.0,
+  "fmax": 8000.0,
+  "int16_scale": 32768.0,
+  "ref_power": 0.25,
+  "eps": 1e-10,
+  "db_min": -80.0,
+  "db_max": 0.0,
+  "n_frames": 98
+ },
+ "carrier": {
+  "mb": 16,
+  "n_entry": 16,
+  "lwd": 4,
+  "w_max": 48,
+  "max_ref_frames": 8
+ },
+ "graph": {
+  "canvas_mb": [48, 16],
+  "tile_mb": [7, 3],
+  "grid": [6, 5],
+  "pad": [7, 4],
+  "input_skip_layers": [7, 13, 19]
+ },
+ "judge_b": {
+  "lambda_log10_from": -6,
+  "lambda_log10_step": 0.5,
+  "lambda_count": 13,
+  "solver": {"name": "torch.optim.LBFGS", "line_search": "strong_wolfe", "dtype": "float32", "init": "zeros",
+             "lr": 1.0, "max_iter": 2000, "history_size": 100, "tolerance_grad": 1e-06, "tolerance_change": 1e-09}
+ },
+ "train": {
+  "gpu_frac": 0.28,
+  "logit_scale_init": 10.0,
+  "logit_scale_max": 100.0,
+  "lr_scale": 0.01,
+  "steps_float": 3000,
+  "steps_qat": 3000,
+  "batch": 64,
+  "lr_float": 0.5,
+  "lr_qat": 0.1,
+  "eval_every": 500,
+  "eval_batch": 128,
+  "grad_clip": 10.0,
+  "leaky": 0.01
+ },
+ "exact": {
+  "nvdec_threads": 4,
+  "clips_per_stream": 64
+ },
+ "web_check": {
+  "clips": 100,
+  "phone_clips": 20
+ },
+ "speed_check": {
+  "batches": [64, 96, 128],
+  "warmup_steps": 5,
+  "timed_steps": 30,
+  "min_speedup": 1.5,
+  "big_batch": 128,
+  "big_batch_steps_float": 1500,
+  "big_batch_steps_qat": 1500,
+  "big_batch_eval_every": 250
+ },
+ "hooks": {
+  "commit_types": ["feat", "fix", "docs", "test", "refactor", "perf", "build", "ci", "chore"],
+  "body_max_lines": 15
+ },
+ "test": {
+  "n_perm": 100000,
+  "perm_seed": 20261224,
+  "success_d": 0.05,
+  "alpha": 0.05
+ }
+}

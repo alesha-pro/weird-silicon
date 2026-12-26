@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoder check: position-dependent weights</title>
+<meta name="claude:search" content="A test page that decodes one H.264 stream which uses 16 reference entries per list, many slices per frame and a per-macroblock reference index, through the browser's own video decoder, and checks the result against a reference hash. A plain pass or fail report with a copy button.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--ok:light-dark(#0b6b3a,#5fd38d);--bad:light-dark(#c1121f,#ff6b6b);--acc:light-dark(#0b4f8a,#6fb0ff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px}
+h1{font-size:28px;line-height:1.1}button{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:#fff}
+#v{font-size:20px;font-weight:700;margin:16px 0}.ok{color:var(--ok)}.bad{color:var(--bad)}
+pre{background:light-dark(#f4f5f7,#161a21);padding:10px;border-radius:8px;font-size:12px;overflow:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Decoder check: position-dependent weights</h1>
+<p>This decodes one H.264 stream that uses 16 reference entries per list, 16 slices in the frame and a different reference index per macroblock, with the browser's own decoder, and compares the result to the reference. Press Start, then Copy and paste it into the chat.</p>
+<button id="go">Start</button> <button id="copy">Copy</button>
+<div id="v"></div><pre id="log"></pre>
+<script>
+{
+const REF = "f4a7abf4f3d53b1462811ed1e0ee2572bd938cf303ca0c13baa5ad701b885fd8";  // sha256 of the B-frame luma (256x256), from the Python simulator
+const W = 256, H = 256, MODES = ["prefer-hardware", "prefer-software", "no-preference"];
+const $ = id => document.getElementById(id); const lines = []; const log = s => { lines.push(s); $("log").textContent = lines.join("\n"); };
+let report = null;
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+const sha = async u8 => hex(await crypto.subtle.digest("SHA-256", u8));
+function firstMb(d,hdr,end){const r=[];for(let i=hdr+1;i<end&&r.length<8;i++){if(d[i]===3&&i>=2&&d[i-1]===0&&d[i-2]===0)continue;r.push(d[i]);}let bit=0;const get=()=>{const byte=r[bit>>3]|0;const b=(byte>>(7-(bit&7)))&1;bit++;return b;};let z=0;while(get()===0&&z<32)z++;let v=0;for(let i=0;i<z;i++)v=(v<<1)|get();return (1<<z)-1+v;}function units(d){const nals=[];for(let i=0;i+3<d.length;i++){if(d[i]===0&&d[i+1]===0&&(d[i+2]===1||(d[i+2]===0&&d[i+3]===1))){const hdr=d[i+2]===1?i+3:i+4;nals.push({start:i,hdr,type:d[hdr]&31});i=hdr;}}nals.forEach((n,k)=>{n.end=k+1<nals.length?nals[k+1].start:d.length;});const sps=nals.find(n=>n.type===7);const aus=[];let cur=null;for(const n of nals){const slice=n.type===1||n.type===5;const newpic=slice&&firstMb(d,n.hdr,n.end)===0;if(!cur||n.type===7||newpic){cur={start:n.start,end:n.end,key:false,hasSlice:false};aus.push(cur);}cur.end=n.end;if(slice)cur.hasSlice=true;if(n.type===5)cur.key=true;}const codec="avc1."+[1,2,3].map(k=>d[sps.hdr+k].toString(16).padStart(2,"0")).join("").toUpperCase();const out=[];let prefix=null;for(const a of aus){if(!a.hasSlice){prefix=(prefix===null?a.start:prefix);continue;}out.push({key:a.key,data:d.subarray(prefix===null?a.start:prefix,a.end)});prefix=null;}return{codec,aus:out};}
+function luma(buf,layout){const y=new Uint8Array(W*H),{offset,stride}=layout[0];for(let r=0;r<H;r++)y.set(buf.subarray(offset+r*stride,offset+r*stride+W),r*W);return y;}
+async function runMode(mode,aus,codec){const cfg={codec,codedWidth:W,codedHeight:H,hardwareAcceleration:mode,optimizeForLatency:true};const r={mode,supported:false,frames:0,format:"",bframe_sha:"",match:false,error:""};try{r.supported=!!(await VideoDecoder.isConfigSupported(cfg)).supported;}catch(e){r.error="cfg:"+e.message;return r;}if(!r.supported)return r;const frames=[];const pend=[];let err=null;const dec=new VideoDecoder({output:f=>{if(!r.format)r.format=f.format;const k=frames.length;const buf=new Uint8Array(f.allocationSize());frames.push(null);pend.push(f.copyTo(buf).then(l=>{frames[k]=luma(buf,l);}).finally(()=>f.close()));},error:e=>{err=e;}});dec.configure(cfg);aus.forEach((a,i)=>dec.decode(new EncodedVideoChunk({type:a.key?"key":"delta",timestamp:i*1000,data:a.data})));try{await dec.flush();}catch(e){err=err||e;}await Promise.all(pend);try{if(dec.state!=="closed")dec.close();}catch(e){}if(err){r.error=String(err.message||err);return r;}r.frames=frames.length;if(frames.length>=2){r.bframe_sha=await sha(frames[frames.length-1]);r.match=r.bframe_sha===REF;}return r;}
+async function start(){$("go").disabled=true;lines.length=0;$("v").textContent="Running...";$("v").className="";report={page:"step30 v1",ua:navigator.userAgent,ref:REF,results:[]};try{const resp=await fetch("step30b.h264");if(!resp.ok)throw new Error("step30b.h264 HTTP "+resp.status);const d=new Uint8Array(await resp.arrayBuffer());report.stream_sha256=await sha(d);const {codec,aus}=units(d);report.codec=codec;log("stream "+d.length+"B, "+aus.length+" access units, "+codec);if(!("VideoDecoder" in self))throw new Error("no WebCodecs");for(const m of MODES){const r=await runMode(m,aus,codec);report.results.push(r);log(m+": "+JSON.stringify(r));}const ok=report.results.some(r=>r.match);$("v").textContent=ok?"Position-dependent weights reproduced exactly ("+report.results.filter(r=>r.match).map(r=>r.mode).join(", ")+").":"No mode matched the reference.";$("v").className=ok?"ok":"bad";}catch(e){report.fatal=String(e.message||e);$("v").textContent="Stopped: "+report.fatal;$("v").className="bad";log("fatal: "+report.fatal);}window.__report=report;$("go").disabled=false;}
+$("go").addEventListener("click",start);
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(JSON.stringify(report,null,1));$("copy").textContent="Copied";}catch{log(JSON.stringify(report,null,1));}});
+if(location.hash==="#auto")start();
+}
+</script>
+</main>
+</body>
+</html>

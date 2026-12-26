@@ -1,0 +1,79 @@
+{
+ "graph": "v1",
+ "device": "cuda",
+ "deterministic": true,
+ "cap_gb": 8.920231933593751,
+ "card_before": {
+  "processes_on_card": [
+   "44884, <home>\\AppData\\Roaming\\uv\\python\\cpython-3.10.20-windows-x86_64-none\\python.exe, [N/A]"
+  ],
+  "gpu_load_pct": "0",
+  "memory_used_mb": "222"
+ },
+ "warmup_steps": 5,
+ "timed_steps": 30,
+ "rows": [
+  {
+   "batch": 64,
+   "mode": "float",
+   "sec_per_step": 0.5368183799941714,
+   "clips_per_sec": 119.2209551407217,
+   "peak_gb": 4.708089351654053,
+   "within_cap": true,
+   "gpu_load_mean_pct": 96.49090909090908,
+   "error": null
+  },
+  {
+   "batch": 64,
+   "mode": "qat",
+   "sec_per_step": 0.6095999133307487,
+   "clips_per_sec": 104.98689156682298,
+   "peak_gb": 4.943933010101318,
+   "within_cap": true,
+   "gpu_load_mean_pct": 96.45161290322581,
+   "error": null
+  },
+  {
+   "batch": 96,
+   "mode": "float",
+   "sec_per_step": 0.7608740733315548,
+   "clips_per_sec": 126.17068101644661,
+   "peak_gb": 6.748617649078369,
+   "within_cap": true,
+   "gpu_load_mean_pct": 97.7012987012987,
+   "error": null
+  },
+  {
+   "batch": 96,
+   "mode": "qat",
+   "sec_per_step": 0.877696396666579,
+   "clips_per_sec": 109.37722926128028,
+   "peak_gb": 7.100183963775635,
+   "within_cap": true,
+   "gpu_load_mean_pct": 97.53932584269663,
+   "error": null
+  },
+  {
+   "batch": 128,
+   "mode": "float",
+   "sec_per_step": 0.9735159266662473,
+   "clips_per_sec": 131.48218379778243,
+   "peak_gb": 8.78768014907837,
+   "within_cap": true,
+   "gpu_load_mean_pct": 98.15151515151516,
+   "error": null
+  },
+  {
+   "batch": 128,
+   "mode": "qat",
+   "error": "out of memory: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 31.86 GiB of which 21.55 GiB is free. 8.9",
+   "within_cap": false
+  }
+ ],
+ "decision": {
+  "rule": "batch 128 with 1500 + 1500 steps only if clips/s at 128 >= 1.5 x clips/s at 64 in float and QAT and within the cap",
+  "speedup_float": 1.102844576631585,
+  "speedup_qat": null,
+  "choice": "batch 64, 3000 + 3000 steps (unchanged)"
+ }
+}

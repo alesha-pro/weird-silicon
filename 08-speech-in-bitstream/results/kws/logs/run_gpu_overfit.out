@@ -1,0 +1,41 @@
+graph v0: 32 frames, 12120 parameters in use; train 120 clips [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]; val 4200; device cuda
+<repo>\06-speech-in-bitstream\scripts\kws_train.py:155: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at <path>)
+  "logit_scale": float(torch.exp(model.log_scale)),
+  train subset (120 clips) int acc 0.0750
+step 0 init loss None val int 0.0838 float 0.0826 ties 0.0000 scale 10.00 7.416 s/step
+  train subset (120 clips) int acc 0.4333
+step 100 float loss 1.7943780422210693 val int 0.2274 float 0.2260 ties 0.0000 scale 16.78 0.675 s/step
+  train subset (120 clips) int acc 0.6917
+step 200 float loss 0.6536319255828857 val int 0.2750 float 0.2795 ties 0.0000 scale 51.43 0.634 s/step
+  train subset (120 clips) int acc 0.9500
+step 300 float loss 0.190906822681427 val int 0.2852 float 0.2867 ties 0.0000 scale 100.00 0.620 s/step
+  train subset (120 clips) int acc 0.9667
+step 400 float loss 0.1939058005809784 val int 0.2914 float 0.2943 ties 0.0000 scale 100.00 0.613 s/step
+qat starts from the best float state (step 400)
+  train subset (120 clips) int acc 1.0000
+step 500 qat loss 0.11296351999044418 val int 0.2931 float 0.2926 ties 0.0000 scale 100.00 0.622 s/step
+  train subset (120 clips) int acc 1.0000
+step 600 qat loss 0.08117673546075821 val int 0.2981 float 0.2926 ties 0.0000 scale 100.00 0.628 s/step
+best val acc 0.2981 at step 600; without the 0..255 limits 0.1583
+graph v1: 32 frames, 13400 parameters in use; train 120 clips [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]; val 4200; device cuda
+<repo>\06-speech-in-bitstream\scripts\kws_train.py:155: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at <path>)
+  "logit_scale": float(torch.exp(model.log_scale)),
+  train subset (120 clips) int acc 0.0833
+step 0 init loss None val int 0.0833 float 0.0833 ties 0.0000 scale 10.00 7.415 s/step
+  train subset (120 clips) int acc 0.5417
+step 100 float loss 1.631176471710205 val int 0.2550 float 0.2555 ties 0.0000 scale 15.99 0.670 s/step
+  train subset (120 clips) int acc 0.8083
+step 200 float loss 0.5725558400154114 val int 0.2819 float 0.2843 ties 0.0000 scale 47.15 0.628 s/step
+  train subset (120 clips) int acc 0.9833
+step 300 float loss 0.1112184152007103 val int 0.2995 float 0.3029 ties 0.0000 scale 100.00 0.614 s/step
+  train subset (120 clips) int acc 0.9917
+step 400 float loss 0.09230691194534302 val int 0.2964 float 0.2943 ties 0.0000 scale 100.00 0.607 s/step
+qat starts from the best float state (step 300)
+  train subset (120 clips) int acc 1.0000
+step 500 qat loss 0.06453098356723785 val int 0.2900 float 0.2910 ties 0.0000 scale 100.00 0.616 s/step
+  train subset (120 clips) int acc 1.0000
+step 600 qat loss 0.04443240910768509 val int 0.2945 float 0.2938 ties 0.0000 scale 100.00 0.622 s/step
+best val acc 0.2995 at step 300; without the 0..255 limits 0.2171
+PROBE_OVERFIT_DONE
