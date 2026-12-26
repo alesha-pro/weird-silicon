@@ -54,6 +54,7 @@ From this folder, with the project's Python in `PY` and the dataset and build pl
 - the test record: `results/kws/test/result.json` (inputs, their sha256, the commit, the confusion matrices);
 - the decoder records: `results/kws/test/exact_*`, `results/kws/nvdec_test/`, `results/kws/web_test/`, `results/kws/web_val/`;
 - the regression checks behind every fix (each fails on the old code and passes on the new): `"$PY" scripts/test_regressions.py`, last record `results/regressions/`;
+  they check out the old revisions by their commit hashes, as do the records, so they need this experiment's full history: the branch `speech-in-bitstream` of the fork `mikhashev/weird-silicon`;
 - the browser check: `"$PY" scripts/kws_web_export.py --help`, then serve `phone_kws/` on `127.0.0.1` and open it.
 
 The checkpoints, the feature arrays and the streams are not committed (their sha256 are in the records and in `PREREG-kws.md`).
