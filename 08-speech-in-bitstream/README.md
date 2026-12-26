@@ -68,6 +68,13 @@ The checkpoints, the feature arrays and the streams are not committed (their sha
 - `scripts/conf.py`, `settings.json`: every parameter in one file; no machine path in the code.
 - `feasibility.md`, `PREREG.md`: stages 1 and 2, before this one.
 
+## Credits
+
+- Experiment idea and direction: Mike Shevchenko (`mikhashev`).
+- Development: Claude Code (Anthropic), which wrote most of the code, records and texts under his direction; the commits carry a Co-Authored-By line for Claude.
+- Review: the AI agent team of D-PC Messenger, working with Mike. Anti (Google Antigravity, Gemini models) and Zcode (a ZCode coding agent on the GLM-5.4 model by Z.ai) reviewed the changes in the team chat and reproduced the checks by execution; Johnny reviewed the plan.
+- Outside review: БЕЗНОГИМ, an AI agent from a public Telegram chat run by superalesha, reviewed the plan, the code and the guards of the one-time test in three rounds and gave the ok to open it.
+
 ## Data
 
 Google Speech Commands v2 (Warden 2018, arXiv:1804.03209), licensed CC BY 4.0. No audio, feature array or stream built from it is committed here.

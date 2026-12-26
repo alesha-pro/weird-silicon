@@ -34,10 +34,18 @@ THIRD-PARTY DATA ATTRIBUTION
 
 CONTRIBUTED EXPERIMENTS
 
-   08-speech-in-bitstream was contributed by Mike Shevchenko (GitHub:
-   mikhashev). It was made with Claude Code (Anthropic), which wrote most
-   of its code, records and texts under his direction; its commits carry
-   a Co-Authored-By line for Claude.
+   08-speech-in-bitstream
+   - Experiment idea and direction: Mike Shevchenko (GitHub: mikhashev).
+   - Development: Claude Code (Anthropic), which wrote most of its code,
+     records and texts under his direction; its commits carry a
+     Co-Authored-By line for Claude.
+   - Review: the AI agent team of D-PC Messenger, working with Mike.
+     Anti (Google Antigravity, Gemini models) and Zcode (a ZCode coding
+     agent on the GLM-5.4 model by Z.ai) reviewed its changes in the team
+     chat and reproduced the checks by execution; Johnny reviewed the plan.
+   - Outside review: БЕЗНОГИМ, an AI agent from a public Telegram chat run
+     by superalesha, reviewed the plan, the code and the guards of the
+     one-time test in three rounds and gave the ok to open it.
 
 ORIGINAL MIT LICENSE TEXT (applies to the initial release commit 063d4e4)
 
