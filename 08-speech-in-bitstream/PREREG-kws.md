@@ -171,3 +171,43 @@ Their files were last written on 2026-12-24, before (B) was fitted and before th
 After the test, the result is stated as the criterion of section 8: an observed gain of at least five points, significant against a difference of zero, under the sign-flip test's assumption that, with no difference, each speaker's difference is symmetric about zero. It is not stated as a lower bound of five points.
 
 Before the test: the review of these fixes, the full regression run with its log kept, one rehearsal of `run_eval.sh val` on their commit, the outside reviewer's answer, and Mike's word.
+
+**12. 2026-12-26, the reading of the test and the samples after it.** The outside reviewer gave his ok on `a276486` (team chat 347): one reading, from a clean checkout of `a276486`, the frozen v0 seeds 0 1 2, the standard preflight, on Mike's word; a `result.json.started` without a result would stop everything for a team decision. Zcode ran the test-mode preflight on the real inputs before it (349). On Mike's word (352) `run_eval.sh test --open-test v0 0 1 2` ran once, at `a276486`, the folder equal to its commit, on the CPU (28 threads), in 1709 s. Record: `results/kws/test/` (`3694aa4`); Anti (364) and Zcode (361) checked it file by file, without reading the test arrays.
+
+**Outcome: Success** under section 8. 238 speakers, 4,356 speech clips; mean d **+0.0666** (+6.7 points a speaker; the criterion asks ≥ +5), p_better = 1/100,001 with 100,000 sign flips, p_worse = 1.0. As note 11 says: an observed gain of at least five points, significant against zero, under the sign-flip test's assumption that with no difference each speaker's difference is symmetric about zero; not a lower bound of five points. On validation the same networks gave +7.7 points.
+
+What the mean is made of, from the same record (accuracy; the network against (B), 47,052 weights, ridge 0.001, validation accuracy 0.562):
+
+| | seed 0 | seed 1 | seed 2 | mean of the three | (B) |
+|---|---|---|---|---|---|
+| 11 speech classes (the primary set) | 0.634 | 0.624 | 0.539 | 0.598 | 0.540 |
+| 12 classes, balanced | 0.650 | 0.641 | 0.563 | 0.618 | 0.564 |
+| full testing list, 11 classes | 0.480 | 0.451 | 0.357 | 0.429 | 0.393 |
+| "go" | 0.298 | 0.336 | 0.179 | 0.271 | 0.485 |
+
+- Two seeds carry the gain: on the speech set +9.4 and +8.4 points against (B), the third −0.1. Validation showed the same before the test (+11.4, +10.1, +1.7, Zcode 361).
+- On the full testing list (most clips "unknown") two networks are above (B) (+8.7, +5.8 points) and one below (−3.6); the mean is +3.6. This set was reported, not tested.
+- The best single network is about 65 % on 12 classes; the mean of the three is 61.8 % against 56.4 %. These are different figures and are named as such.
+- The weakest word for every network is "go" (18–34 % against 48.5 % for (B)).
+- Ties at the top: 0, 0.04 % and 0 of the clips; the strict rule (a tie is wrong for the network) changed nothing.
+- Parameters in use: 12,120 for each network against 47,052 for (B): the gain is not bought with capacity.
+- The record keeps the mean and p, not the d of each speaker, so they cannot be recomputed from the record alone; the next stage keeps the per-speaker d (Zcode 361).
+
+**Section 6, the decoders.** Every frame is compared with the simulator by value (FFmpeg, NVDEC) or by sha256 (browsers); no label and no statistic is read in any of these steps, so none of them is a second reading.
+- FFmpeg software (inside `run_eval.sh`): every clip of the test part (4,752) and of the full testing list (11,005), all 33 frames, each seed: 0 frames differ.
+- NVDEC, `-hwaccel cuda`, the log gate confirming the GPU (Mike 360, option A: the whole test part, not a sample): 4,752 clips × 33 frames for each seed, 0 differ (`results/kws/nvdec_test/`, `df82108`).
+- Chrome 159 on the desktop, WebCodecs, the page `phone_kws/index.html` (`30389bb`, reviewed by Anti 364 and Zcode 368; exporter `scripts/kws_web_export.py`): a sample of the test part, every 47th clip, 100 clips a seed, every frame sha256-compared: 3,300/3,300 in each of `prefer-hardware` (frames NV12), `prefer-software` and `no-preference` (I420), for each seed (`results/kws/web_test/`).
+- An iPhone, iOS 18.7 Safari, the same page from a private claude.ai link (https is needed for its hashing), a sample of **validation**, not of the test (Mike 378, option B: nothing derived from the test leaves the machine): every 210th clip, 20 a seed: 660/660 in every mode for each seed. The frames were NV12 in all three modes: Safari does not follow the hint, so the report names the mode asked for, not the hardware that ran (`results/kws/web_val/phone/`).
+- `prefer-hardware` is a hint the browser may ignore (the WebCodecs specification, as Zcode 368 quotes it); on the desktop it gave NV12 frames, which is the hardware path's format, but chrome://gpu was not read during the run.
+
+**Section 8, time and bytes.** The page times step 3 only, the decoder: one clip (its input frame and the network's 32 frames) through a freshly configured decoder, the median of 5 runs after 2 warm-up ones, and all clips through one decoder, the time divided by the clips; frames closed unread. Steps 1 (log-mel), 2 (packing the I_PCM frame and the B-frames) and 4 (reading the scores) were not timed.
+
+| | steady, ms a clip | one clip, ms |
+|---|---|---|
+| Chrome desktop, `prefer-hardware` (NV12) | 26.0–26.5 | 31.1–32.2 |
+| Chrome desktop, software modes (I420) | 5.1–6.6 | 5.7–9.9 |
+| iPhone Safari, any mode (NV12) | 17.8–19.1 | 24–27 |
+
+On the desktop the hardware path is slower than the software one at 768×256; the steady figure is the one to quote, one clip is a latency and is noisy (Zcode 376). Bytes on the wire for one clip: the I_PCM input frame 394,762 bytes and the network's B-frames 125,373–125,673 bytes (by seed), about 518 KB; a stream sends the SPS and PPS once (27 bytes). Section 8 says "the network once": in these streams the B-frames are sent with every clip, so the network crosses the wire once per clip.
+
+**Changes after the test, none to what was read.** The regression fixtures of the five `run_eval.sh` test-mode checks remove the committed reading from their temporary copy (`6f23c3b`, 50/50 in `results/regressions/run_2026-12-26e.txt`). `settings.json` gained `web_check` for the browser samples, so its sha256 differs from the `6f26edc0…` the test recorded; the test is pinned by `a276486`. The outside review's two non-blocking findings on `a276486` are fixed with regression pairs (`a474ff6`): labels must be integer class indices (bool, float or out-of-range labels are refused, compared without narrowing), and x must also match the committed copy of its meta file (`results/kws/<part>_meta.json`), so x rewritten together with the meta file beside it is refused. The frozen train and val arrays load as before.
