@@ -2,9 +2,11 @@
 note 11; the outside review of 3d5a564).
 
 kws_train.py and judge (B) (kws_judge_b.py) read train_* and val_* only through load_checked(). x must be the array
-its meta file records, built from the committed manifest. y must be the very file the label audit checked against
-that manifest (results/kws/labels.json), with one label per clip. kws_eval.py checks the val and test labels
-against the manifest clip by clip itself.
+its meta file records, built from the committed manifest, and the array the committed copy of that meta file records
+(results/kws/<part>_meta.json, next to the label audit): a meta file beside the arrays alone can be rewritten with
+them (the outside review of a276486). y must be the very file the label audit checked against that manifest
+(results/kws/labels.json), one integer label per clip, each a class index, never bool or float. kws_eval.py checks
+the val and test labels against the manifest clip by clip itself.
 
 The audit runs on train and val only. It reads no audio and no test clip; for train it reads the two list files of
 the dataset (file names only), as the training features did.
@@ -12,8 +14,9 @@ the dataset (file names only), as the training features did.
          without the clips of the validation and testing lists (their sha256 are in the manifest), then the
          manifest's training silence; class and speaker from the file name, as kws_manifest.py defines them
   val    the manifest's entries, then its silence
-The y and spk of each part must equal that clip by clip, with as many rows as x, x as its meta file records it, and
-the meta naming this manifest. Only then is labels.json written: the manifest's sha256 and the sha256 of the four
+The y and spk of each part must equal that clip by clip, y an integer array compared without narrowing either side,
+with as many rows as x, x as its meta file and the committed copy of it record it, and the meta naming this
+manifest. Only then is labels.json written: the manifest's sha256 and the sha256 of the four
 label files.
 
 Usage: python scripts/kws_arrays.py --root DATASET_DIR --hashes HASH_LIST --feats DIR
@@ -41,8 +44,23 @@ def sha_array(a) -> str:
     return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
 
 
+def int_labels(y) -> str:
+    """'' when y is a 1-d integer array of class indices; else what is wrong (bool and float are not labels)"""
+    if y.dtype.kind not in "iu":
+        return f"y is {y.dtype}, not an integer array"
+    if y.size and (int(y.min()) < 0 or int(y.max()) >= len(conf.CLASSES)):
+        return f"y holds {int(y.min())}..{int(y.max())}, outside the {len(conf.CLASSES)} class indices"
+    return ""
+
+
+def committed_x(labels, part):
+    """the x sha256 of the committed copy of a part's meta file, kept next to the label audit; None when missing"""
+    rp = pathlib.Path(labels).parent / f"{part}_meta.json"
+    return json.loads(rp.read_text(encoding="utf-8")).get("x_sha256") if rp.exists() else None
+
+
 def load_checked(fd, part, manifest=MANIFEST, labels=LABELS, what="nothing was computed"):
-    """x, y of one training part, refused unless both are the ones the meta file and the label audit record"""
+    """x, y of one training part, refused unless both are the ones the meta files and the label audit record"""
     fd = pathlib.Path(fd)
     x, y = np.load(fd / f"{part}_x.npy"), np.load(fd / f"{part}_y.npy")
     mp, lp = fd / f"{part}_meta.json", pathlib.Path(labels)
@@ -56,6 +74,8 @@ def load_checked(fd, part, manifest=MANIFEST, labels=LABELS, what="nothing was c
         bad.append("x differs from the one its meta file records")
     elif meta.get("manifest_sha256") != man_sha:
         bad.append("built from another manifest")
+    if committed_x(labels, part) != sha_array(x):
+        bad.append(f"x is not the array the committed {part}_meta.json records")
     if not pin:
         bad.append(f"no label audit ({lp.name})")
     elif pin.get("manifest_sha256") != man_sha:
@@ -64,6 +84,8 @@ def load_checked(fd, part, manifest=MANIFEST, labels=LABELS, what="nothing was c
         bad.append("y is not the file the label audit checked")
     if y.ndim != 1 or len(y) != len(x):
         bad.append(f"{len(y)} labels for {len(x)} clips")
+    if int_labels(y):
+        bad.append(int_labels(y))
     if bad:
         raise SystemExit(f"refused: {part} arrays: " + "; ".join(bad) + f"; {what}")
     return x, y
@@ -110,9 +132,12 @@ def main():
         ey, espk = expected(part, man, root, hash_list)
         counts = np.bincount(np.asarray(ey), minlength=len(conf.CLASSES)).tolist()
         r = {"clips_expected": len(ey), "x_rows": len(x), "y_rows": len(y), "spk_rows": len(spk),
-             "y_equal": bool(len(y) == len(ey) and np.array_equal(y, np.asarray(ey, dtype=y.dtype))),
+             "y_integer_classes": not int_labels(y),
+             "y_equal": bool(not int_labels(y) and len(y) == len(ey)
+                             and np.array_equal(y.astype(np.int64), np.asarray(ey, dtype=np.int64))),
              "spk_equal": [str(s) for s in spk] == espk,
              "x_as_its_meta": meta.get("x_sha256") == sha_array(x),
+             "x_as_committed_meta": committed_x(LABELS, part) == sha_array(x),
              "meta_names_this_manifest": meta.get("manifest_sha256") == man_sha,
              "counts_per_class": dict(zip(conf.CLASSES, counts))}
         if part == "train":
