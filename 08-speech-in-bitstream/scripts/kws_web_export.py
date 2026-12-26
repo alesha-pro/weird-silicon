@@ -82,7 +82,7 @@ def main():
     if len(x) < n:
         raise SystemExit(f"refused: {len(x)} clips in {xp.name}, the sample needs {n}")
     idx = np.arange(n) * (len(x) // n)
-    print(f"{a.part}: {len(x)} clips, x sha256 {sha(xp.read_bytes())}; sample: {n} clips, every "
+    print(f"{a.part}: {len(x)} clips, x array sha256 {sha(np.ascontiguousarray(x).tobytes())} (as its meta file); sample: {n} clips, every "
           f"{len(x) // n}th from 0, sha256 of the indices {sha(idx.astype(np.int64).tobytes())}", flush=True)
     made = []
     for ckpt in a.ckpt:

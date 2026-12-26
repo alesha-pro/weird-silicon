@@ -1,3 +1,3 @@
-val: 4200 clips, x sha256 1675ee004baec51c28cadacdd8d495f4cc3481639af6cc1d842f0de7a0522bb0; sample: 100 clips, every 42th from 0, sha256 of the indices dfae219feeab3bc76e638e931a96c5cebb52b5fcc1cb9c04b92a8a6adad0bc3b
+val: 4200 clips, x array sha256 b71811dc326e82026cb3ffbc6b58325b5e673d2655736c22ffe5d7a29f414182 (as its meta file); sample: 100 clips, every 42th from 0, sha256 of the indices dfae219feeab3bc76e638e931a96c5cebb52b5fcc1cb9c04b92a8a6adad0bc3b
 seed 0: ckpt sha256 8ed951a82fc4b4014d05bc083941cef82224027ea377f64cebaf7e5e90465ac2, stream 51829876 bytes sha256 84d97bc3dee3bb496c60298a91d69a3ed0a708292d9d4c276ca5d926eb7edb24, 3300 frames, FFmpeg software equal on all
 written: seed0 and streams.json
