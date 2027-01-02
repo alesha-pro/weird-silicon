@@ -40,6 +40,7 @@ void *pte_mmap_base(int fd, size_t size) {
 }
 
 int pte_reset_base(void *va, int fd, size_t size) {
+    if (sysconf(_SC_PAGESIZE) != PAGE_BYTES || size % PAGE_BYTES) return -1;
     void *r = mmap(va, size, PROT_READ, MAP_FIXED | MAP_SHARED, fd, 0);
     return (r == va) ? 0 : -1;
 }
@@ -77,3 +78,20 @@ int pte_apply_file(void *va, int fd, size_t size, const char *pte_path) {
 
 int pte_munmap(void *va, size_t size) { return munmap(va, size); }
 int pte_close(int fd) { return close(fd); }
+
+// Prepare an independent read-only view. A partial mapping is never published.
+// On success the caller owns the entire range and must eventually unmap it.
+void *pte_map_adapter(int fd, size_t size, const char *path, int *applied) {
+    if (!applied) return NULL;
+    *applied = -1;
+    if (!path || sysconf(_SC_PAGESIZE) != PAGE_BYTES || !size || size % PAGE_BYTES)
+        return NULL;
+    void *view = pte_mmap_base(fd, size);
+    if (!view) return NULL;
+    *applied = pte_apply_file(view, fd, size, path);
+    if (*applied <= 0) {
+        pte_munmap(view, size);
+        return NULL;
+    }
+    return view;
+}
