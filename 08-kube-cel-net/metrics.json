@@ -1,0 +1,329 @@
+{
+  "cel_cost": {
+    "engine": "cel-go v0.29.2, OptTrackCost, dynamic PodSpec, eager variables",
+    "max": 3825,
+    "min": 2473,
+    "n": 186,
+    "p50": 2671,
+    "p95": 3139,
+    "score_mismatches": 0
+  },
+  "class_counts": {
+    "test": {
+      "positives": 72,
+      "repos": {
+        "bitnami/charts": 10,
+        "helm/charts": 46,
+        "istio/istio": 69,
+        "kyverno/policies": 50,
+        "open-telemetry/opentelemetry-helm-charts": 2,
+        "prometheus-community/helm-charts": 9
+      }
+    },
+    "train": {
+      "positives": 247,
+      "repos": {
+        "GoogleContainerTools/skaffold": 8,
+        "argoproj/argo-cd": 20,
+        "bitnami/charts": 17,
+        "grafana/helm-charts": 5,
+        "helm/charts": 111,
+        "kubernetes-sigs/kustomize": 11,
+        "kubernetes/examples": 32,
+        "kyverno/kyverno": 60,
+        "kyverno/policies": 307,
+        "open-telemetry/opentelemetry-helm-charts": 1,
+        "prometheus-community/helm-charts": 13
+      }
+    },
+    "validation": {
+      "positives": 37,
+      "repos": {
+        "argoproj/argo-cd": 41,
+        "bitnami/charts": 17,
+        "grafana/helm-charts": 1,
+        "helm/charts": 34,
+        "kyverno/policies": 29,
+        "prometheus-community/helm-charts": 4
+      }
+    }
+  },
+  "counts": {
+    "GoogleContainerTools/skaffold": {
+      "excluded": 2,
+      "templates": 176,
+      "unique": 16
+    },
+    "argoproj/argo-cd": {
+      "excluded": 12,
+      "templates": 268,
+      "unique": 70
+    },
+    "bitnami/charts": {
+      "charts_attempted": 113,
+      "charts_rendered": 69,
+      "templates": 101,
+      "unique": 93
+    },
+    "grafana/helm-charts": {
+      "charts_attempted": 14,
+      "charts_rendered": 6,
+      "templates": 10,
+      "unique": 7
+    },
+    "helm/charts": {
+      "charts_attempted": 354,
+      "charts_rendered": 270,
+      "templates": 290,
+      "unique": 258
+    },
+    "istio/istio": {
+      "excluded": 15,
+      "templates": 330,
+      "unique": 105
+    },
+    "kubernetes-sigs/kustomize": {
+      "excluded": 3,
+      "templates": 58,
+      "unique": 13
+    },
+    "kubernetes/examples": {
+      "templates": 90,
+      "unique": 41
+    },
+    "kyverno/kyverno": {
+      "excluded": 10,
+      "templates": 939,
+      "unique": 77
+    },
+    "kyverno/policies": {
+      "excluded": 4,
+      "templates": 4216,
+      "unique": 760
+    },
+    "open-telemetry/opentelemetry-helm-charts": {
+      "charts_attempted": 6,
+      "charts_rendered": 3,
+      "templates": 3,
+      "unique": 3
+    },
+    "prometheus-community/helm-charts": {
+      "charts_attempted": 44,
+      "charts_rendered": 41,
+      "templates": 40,
+      "unique": 35
+    }
+  },
+  "cpu_fit_s": 0.03180729178711772,
+  "delta_lr": {
+    "auroc": 0.010355750487329396,
+    "macro_f1": 0.03580996775754608
+  },
+  "group_bootstrap_f1_delta_95": [
+    0.012086456892164504,
+    0.07313241642301646
+  ],
+  "latency": {
+    "baseline_without_policy": {
+      "admission_ms": {
+        "mean": 0.23797154724409036,
+        "n": 254,
+        "p50": 0.22572449999996858,
+        "p95": 0.2655951500000642,
+        "p99": 0.3102913799999418
+      },
+      "rtt_ms": {
+        "mean": 11.675501621093751,
+        "n": 256,
+        "p50": 9.0118335,
+        "p95": 30.92331275,
+        "p99": 62.972516149999954
+      },
+      "validate_ms": {
+        "mean": 0.11023080708661352,
+        "n": 254,
+        "p50": 0.10716950000005943,
+        "p95": 0.1358327500000367,
+        "p99": 0.15621000999996637
+      },
+      "vap_ms": {
+        "mean": 0.014346484251971145,
+        "n": 254,
+        "p50": 0.01339049999998787,
+        "p95": 0.024250150000007516,
+        "p99": 0.03560417000002036
+      }
+    },
+    "blocks": 8,
+    "kubernetes_version": "v1.37.4+k3s1",
+    "requests_per_block": 64,
+    "with_kube_cel_net": {
+      "admission_ms": {
+        "mean": 2.7972422078431376,
+        "n": 255,
+        "p50": 2.6957430000000837,
+        "p95": 3.0432621000000544,
+        "p99": 4.566056240000042
+      },
+      "rtt_ms": {
+        "mean": 11.84326270703125,
+        "n": 256,
+        "p50": 11.866104499999999,
+        "p95": 13.16975025,
+        "p99": 14.985737499999981
+      },
+      "validate_ms": {
+        "mean": 2.663065615686274,
+        "n": 255,
+        "p50": 2.5804670000000307,
+        "p95": 2.895017600000027,
+        "p99": 3.376033560000002
+      },
+      "vap_ms": {
+        "mean": 2.5567581137254907,
+        "n": 255,
+        "p50": 2.473994000000035,
+        "p95": 2.7832936999999944,
+        "p99": 3.257880780000031
+      }
+    }
+  },
+  "live_parity": {
+    "cost_errors": 0,
+    "decision_errors": 0,
+    "held_out_tested": 186,
+    "kubernetes_version": "v1.37.4+k3s1",
+    "live_denied": 72,
+    "real_admit": 6,
+    "real_deny": 6,
+    "real_errors": 0,
+    "reply_errors": 0,
+    "score_errors": 0
+  },
+  "local_eval_s": 0.019415833055973053,
+  "model": {
+    "alpha": 0.03,
+    "architecture": "51 -> 12 (ReLU) -> 1 MLP",
+    "quantization": "int64 (W1, b1, W2 x128; b2 x16384)",
+    "seed": 24,
+    "threshold": 4616
+  },
+  "partitions": {
+    "test": {
+      "groups": 70,
+      "n": 186
+    },
+    "train": {
+      "groups": 165,
+      "n": 585
+    },
+    "validation": {
+      "groups": 55,
+      "n": 126
+    }
+  },
+  "peak_rss_bytes": 157958144,
+  "scores": {
+    "best_bit": {
+      "auroc": 0.702485380116959,
+      "fn": 34,
+      "fp": 14,
+      "fpr": 0.12280701754385964,
+      "macro_f1": 0.7096774193548387,
+      "tn": 100,
+      "tp": 38,
+      "tpr": 0.5277777777777778,
+      "tpr_at_fpr05": 0.0
+    },
+    "hand": {
+      "auroc": 0.5127923976608187,
+      "fn": 67,
+      "fp": 5,
+      "fpr": 0.043859649122807015,
+      "macro_f1": 0.4368376787216148,
+      "tn": 109,
+      "tp": 5,
+      "tpr": 0.06944444444444445,
+      "tpr_at_fpr05": 0.06944444444444445
+    },
+    "lr": {
+      "auroc": 0.9757553606237818,
+      "fn": 11,
+      "fp": 3,
+      "fpr": 0.02631578947368421,
+      "macro_f1": 0.9188683948155534,
+      "tn": 111,
+      "tp": 61,
+      "tpr": 0.8472222222222222,
+      "tpr_at_fpr05": 0.9166666666666666
+    },
+    "net": {
+      "auroc": 0.9861111111111112,
+      "fn": 4,
+      "fp": 4,
+      "fpr": 0.03508771929824561,
+      "macro_f1": 0.9546783625730995,
+      "tn": 110,
+      "tp": 68,
+      "tpr": 0.9444444444444444,
+      "tpr_at_fpr05": 0.9444444444444444
+    },
+    "pss_baseline": {
+      "auroc": 0.6461988304093567,
+      "fn": 44,
+      "fp": 11,
+      "fpr": 0.09649122807017543,
+      "macro_f1": 0.6468882675779227,
+      "tn": 103,
+      "tp": 28,
+      "tpr": 0.3888888888888889,
+      "tpr_at_fpr05": 0.0
+    },
+    "pss_restricted": {
+      "auroc": 0.5614035087719298,
+      "fn": 0,
+      "fp": 100,
+      "fpr": 0.8771929824561403,
+      "macro_f1": 0.40445696721311475,
+      "tn": 14,
+      "tp": 72,
+      "tpr": 1.0,
+      "tpr_at_fpr05": 0.0
+    },
+    "scrambled": {
+      "auroc": 0.6976120857699806,
+      "fn": 8,
+      "fp": 74,
+      "fpr": 0.6491228070175439,
+      "macro_f1": 0.5516754850088184,
+      "tn": 40,
+      "tp": 64,
+      "tpr": 0.8888888888888888,
+      "tpr_at_fpr05": 0.20833333333333334
+    },
+    "shuffled": {
+      "auroc": 0.3183479532163742,
+      "fn": 41,
+      "fp": 73,
+      "fpr": 0.6403508771929824,
+      "macro_f1": 0.3853200371057514,
+      "tn": 41,
+      "tp": 31,
+      "tpr": 0.4305555555555556,
+      "tpr_at_fpr05": 0.013888888888888888
+    }
+  },
+  "software": {
+    "numpy": "2.3.5",
+    "python": "3.12.15",
+    "sklearn": "1.7.2"
+  },
+  "yaml": {
+    "bytes": 21162,
+    "compile_s": 0.011401500087231398,
+    "documents": 2,
+    "sha256": "b5e2da5e562649bea401e7c9df4b94f46e2c1a2246d90255e1886810263e14a3",
+    "validations": 1,
+    "variables": 65
+  }
+}

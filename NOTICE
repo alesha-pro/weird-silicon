@@ -27,6 +27,15 @@ THIRD-PARTY DATA ATTRIBUTION
    speaker s1 (CC-BY-4.0, Zenodo DOI 10.5281/zenodo.3625687). No
    third-party dataset video or audio is redistributed in this repository.
 
+   08-kube-cel-net: training and evaluation used normalized structural
+   projections derived from 12 public Apache-2.0 Kubernetes manifest
+   repositories pinned by commit and SHA-256 in 08-kube-cel-net/sources.lock.json
+   (including Bitnami Charts, Copyright 2025 Broadcom, where "Broadcom" refers
+   to Broadcom Inc. and/or its subsidiaries), labeled with StackRox KubeLinter
+   v0.8.3 (Apache-2.0) and rendered with Helm v4.3.3 (Apache-2.0); offline CEL
+   cost checks use google/cel-go v0.29.2 (Apache-2.0). No upstream archives,
+   charts, or binaries are redistributed in this repository.
+
 ORIGINAL MIT LICENSE TEXT (applies to the initial release commit 063d4e4)
 
 MIT License

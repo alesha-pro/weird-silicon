@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: risky-demo
+spec:
+  hostPID: true
+  hostNetwork: true
+  volumes:
+    - name: dockersock
+      hostPath:
+        path: /var/run/docker.sock
+  containers:
+    - name: escape
+      image: ubuntu:latest
+      imagePullPolicy: Always
+      securityContext:
+        privileged: true
+        runAsUser: 0
+      volumeMounts:
+        - name: dockersock
+          mountPath: /var/run/docker.sock

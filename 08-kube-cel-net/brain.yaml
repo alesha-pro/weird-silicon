@@ -1,0 +1,293 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: kube-cel-net
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: kube-cel-net
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      resources:
+      - pods
+      scope: Namespaced
+    matchPolicy: Exact
+  variables:
+  - name: cs
+    expression: 'object.spec.containers + (has(object.spec.initContainers) ? object.spec.initContainers : [])'
+  - name: f0
+    expression: '(has(object.spec.hostNetwork) && object.spec.hostNetwork) ? 1 : 0'
+  - name: f1
+    expression: '(has(object.spec.hostPID) && object.spec.hostPID) ? 1 : 0'
+  - name: f2
+    expression: '(has(object.spec.hostIPC) && object.spec.hostIPC) ? 1 : 0'
+  - name: f3
+    expression: '(has(object.spec.serviceAccountName) && !(object.spec.serviceAccountName in ['''', ''default'']))
+      ? 1 : 0'
+  - name: f4
+    expression: '(has(object.spec.automountServiceAccountToken) && !object.spec.automountServiceAccountToken) ? 1
+      : 0'
+  - name: f5
+    expression: '(size(object.spec.containers) > 1) ? 1 : 0'
+  - name: f6
+    expression: '(has(object.spec.initContainers) && size(object.spec.initContainers) > 0) ? 1 : 0'
+  - name: f7
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.privileged) && c.securityContext.privileged
+      == true)) ? 1 : 0'
+  - name: f8
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation)
+      && c.securityContext.allowPrivilegeEscalation == true)) ? 1 : 0'
+  - name: f9
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation)
+      && c.securityContext.allowPrivilegeEscalation == false)) ? 1 : 0'
+  - name: f10
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.runAsNonRoot) && c.securityContext.runAsNonRoot
+      == true)) ? 1 : 0'
+  - name: f11
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.runAsNonRoot) && c.securityContext.runAsNonRoot
+      == false)) ? 1 : 0'
+  - name: f12
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.readOnlyRootFilesystem) &&
+      c.securityContext.readOnlyRootFilesystem == true)) ? 1 : 0'
+  - name: f13
+    expression: '(variables.cs.exists(c, !has(c.securityContext) || !has(c.securityContext.runAsNonRoot))) ? 1 : 0'
+  - name: f14
+    expression: '(variables.cs.exists(c, !has(c.securityContext) || !has(c.securityContext.readOnlyRootFilesystem)))
+      ? 1 : 0'
+  - name: f15
+    expression: '(variables.cs.exists(c, !has(c.securityContext) || !has(c.securityContext.allowPrivilegeEscalation)))
+      ? 1 : 0'
+  - name: f16
+    expression: '(has(object.spec.securityContext) && has(object.spec.securityContext.runAsNonRoot) && object.spec.securityContext.runAsNonRoot)
+      ? 1 : 0'
+  - name: f17
+    expression: '(has(object.spec.securityContext) && has(object.spec.securityContext.runAsUser) && object.spec.securityContext.runAsUser
+      == 0) ? 1 : 0'
+  - name: f18
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.runAsUser) && c.securityContext.runAsUser
+      == 0)) ? 1 : 0'
+  - name: f19
+    expression: '(has(object.spec.securityContext) && has(object.spec.securityContext.runAsUser) && object.spec.securityContext.runAsUser
+      != 0) ? 1 : 0'
+  - name: f20
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.runAsUser) && c.securityContext.runAsUser
+      != 0)) ? 1 : 0'
+  - name: f21
+    expression: '((has(object.spec.securityContext) && has(object.spec.securityContext.appArmorProfile)) || variables.cs.exists(c,
+      has(c.securityContext) && has(c.securityContext.appArmorProfile))) ? 1 : 0'
+  - name: f22
+    expression: '((has(object.spec.securityContext) && has(object.spec.securityContext.seccompProfile)) || variables.cs.exists(c,
+      has(c.securityContext) && has(c.securityContext.seccompProfile))) ? 1 : 0'
+  - name: f23
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.add)
+      && ''SYS_ADMIN'' in c.securityContext.capabilities.add)) ? 1 : 0'
+  - name: f24
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.add)
+      && ''NET_ADMIN'' in c.securityContext.capabilities.add)) ? 1 : 0'
+  - name: f25
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.add)
+      && ''NET_RAW'' in c.securityContext.capabilities.add)) ? 1 : 0'
+  - name: f26
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.drop)
+      && ''ALL'' in c.securityContext.capabilities.drop)) ? 1 : 0'
+  - name: f27
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.drop)
+      && ''NET_RAW'' in c.securityContext.capabilities.drop)) ? 1 : 0'
+  - name: f28
+    expression: '(variables.cs.exists(c, has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.add)
+      && size(c.securityContext.capabilities.add) > 0)) ? 1 : 0'
+  - name: f29
+    expression: '(has(object.spec.volumes) && object.spec.volumes.exists(v, has(v.hostPath))) ? 1 : 0'
+  - name: f30
+    expression: '(has(object.spec.volumes) && object.spec.volumes.exists(v, has(v.secret))) ? 1 : 0'
+  - name: f31
+    expression: '(has(object.spec.volumes) && object.spec.volumes.exists(v, has(v.persistentVolumeClaim))) ? 1 : 0'
+  - name: f32
+    expression: '(has(object.spec.volumes) && object.spec.volumes.exists(v, has(v.emptyDir))) ? 1 : 0'
+  - name: f33
+    expression: '(has(object.spec.volumes) && object.spec.volumes.exists(v, has(v.configMap))) ? 1 : 0'
+  - name: f34
+    expression: '(has(object.spec.volumes) && object.spec.volumes.exists(v, has(v.hostPath) && v.hostPath.path.endsWith(''/docker.sock'')))
+      ? 1 : 0'
+  - name: f35
+    expression: '(variables.cs.exists(c, has(c.volumeMounts) && c.volumeMounts.exists(m, !has(m.readOnly) || !m.readOnly)))
+      ? 1 : 0'
+  - name: f36
+    expression: '(variables.cs.exists(c, has(c.env) && size(c.env) > 0)) ? 1 : 0'
+  - name: f37
+    expression: '(variables.cs.exists(c, has(c.env) && c.env.exists(e, has(e.valueFrom) && has(e.valueFrom.secretKeyRef))))
+      ? 1 : 0'
+  - name: f38
+    expression: '(variables.cs.exists(c, has(c.envFrom) && c.envFrom.exists(e, has(e.secretRef)))) ? 1 : 0'
+  - name: f39
+    expression: '(variables.cs.exists(c, has(c.ports) && size(c.ports) > 0)) ? 1 : 0'
+  - name: f40
+    expression: '(variables.cs.exists(c, has(c.ports) && c.ports.exists(p, has(p.hostPort) && p.hostPort > 0))) ?
+      1 : 0'
+  - name: f41
+    expression: '(variables.cs.exists(c, has(c.ports) && c.ports.exists(p, p.containerPort < 1024))) ? 1 : 0'
+  - name: f42
+    expression: '(variables.cs.exists(c, has(c.resources) && has(c.resources.limits) && ''cpu'' in c.resources.limits))
+      ? 1 : 0'
+  - name: f43
+    expression: '(variables.cs.exists(c, has(c.resources) && has(c.resources.limits) && ''memory'' in c.resources.limits))
+      ? 1 : 0'
+  - name: f44
+    expression: '(variables.cs.exists(c, has(c.resources) && has(c.resources.requests) && ''cpu'' in c.resources.requests))
+      ? 1 : 0'
+  - name: f45
+    expression: '(variables.cs.exists(c, has(c.resources) && has(c.resources.requests) && ''memory'' in c.resources.requests))
+      ? 1 : 0'
+  - name: f46
+    expression: '(variables.cs.exists(c, c.image.contains(''/''))) ? 1 : 0'
+  - name: f47
+    expression: '(variables.cs.exists(c, c.image.contains(''@''))) ? 1 : 0'
+  - name: f48
+    expression: '(variables.cs.exists(c, c.image.endsWith('':latest''))) ? 1 : 0'
+  - name: f49
+    expression: '(variables.cs.exists(c, c.image.matches(''(^|/)[^/:@]+$''))) ? 1 : 0'
+  - name: f50
+    expression: '(variables.cs.exists(c, has(c.imagePullPolicy) && c.imagePullPolicy == ''Always'')) ? 1 : 0'
+  - name: z0
+    expression: -201 + variables.f0 * (202) + variables.f1 * (188) + variables.f2 * (177) + variables.f3 * (12) +
+      variables.f4 * (11) + variables.f5 * (9) + variables.f6 * (-62) + variables.f7 * (233) + variables.f8 * (40)
+      + variables.f9 * (-1) + variables.f10 * (-19) + variables.f11 * (-125) + variables.f12 * (-100) + variables.f13
+      * (197) + variables.f14 * (92) + variables.f15 * (25) + variables.f16 * (-213) + variables.f17 * (-57) + variables.f18
+      * (-74) + variables.f19 * (-141) + variables.f20 * (-227) + variables.f21 * (5) + variables.f22 * (-2) + variables.f23
+      * (37) + variables.f24 * (38) + variables.f25 * (37) + variables.f26 * (19) + variables.f27 * (-2) + variables.f28
+      * (8) + variables.f29 * (60) + variables.f30 * (7) + variables.f31 * (-42) + variables.f32 * (-51) + variables.f33
+      * (-23) + variables.f34 * (-35) + variables.f35 * (14) + variables.f36 * (24) + variables.f37 * (179) + variables.f39
+      * (-1) + variables.f40 * (41) + variables.f41 * (-3) + variables.f42 * (-5) + variables.f43 * (-7) + variables.f44
+      * (5) + variables.f45 * (6) + variables.f46 * (25) + variables.f47 * (10) + variables.f48 * (162) + variables.f49
+      * (136) + variables.f50 * (-34)
+  - name: z1
+    expression: 169 + variables.f0 * (-130) + variables.f1 * (-137) + variables.f2 * (-131) + variables.f3 * (-4)
+      + variables.f4 * (-1) + variables.f6 * (-110) + variables.f7 * (-188) + variables.f8 * (-53) + variables.f9
+      * (9) + variables.f10 * (29) + variables.f11 * (-132) + variables.f12 * (-106) + variables.f13 * (-13) + variables.f14
+      * (107) + variables.f15 * (-9) + variables.f16 * (123) + variables.f17 * (-119) + variables.f18 * (-98) + variables.f19
+      * (120) + variables.f20 * (11) + variables.f22 * (-4) + variables.f23 * (11) + variables.f24 * (11) + variables.f25
+      * (11) + variables.f26 * (1) + variables.f27 * (4) + variables.f28 * (36) + variables.f29 * (-77) + variables.f30
+      * (8) + variables.f31 * (28) + variables.f32 * (18) + variables.f33 * (18) + variables.f34 * (27) + variables.f35
+      * (-43) + variables.f36 * (-11) + variables.f37 * (-128) + variables.f38 * (1) + variables.f39 * (23) + variables.f40
+      * (8) + variables.f41 * (1) + variables.f42 * (15) + variables.f43 * (17) + variables.f44 * (5) + variables.f45
+      * (6) + variables.f46 * (7) + variables.f47 * (-7) + variables.f48 * (-131) + variables.f49 * (-131) + variables.f50
+      * (-17)
+  - name: z2
+    expression: -75 + variables.f0 * (1) + variables.f3 * (1) + variables.f5 * (1) + variables.f7 * (1) + variables.f13
+      * (1) + variables.f14 * (2) + variables.f15 * (1) + variables.f17 * (-1) + variables.f19 * (1) + variables.f20
+      * (1) + variables.f21 * (1) + variables.f23 * (1) + variables.f25 * (1) + variables.f28 * (1) + variables.f33
+      * (1) + variables.f36 * (1) + variables.f39 * (1) + variables.f40 * (1) + variables.f43 * (1) + variables.f46
+      * (2)
+  - name: z3
+    expression: -88 + variables.f4 * (1) + variables.f5 * (1) + variables.f7 * (-1) + variables.f10 * (1) + variables.f13
+      * (1) + variables.f14 * (1) + variables.f15 * (1) + variables.f18 * (1) + variables.f22 * (1) + variables.f27
+      * (1) + variables.f33 * (1) + variables.f35 * (1) + variables.f37 * (-1) + variables.f38 * (-1) + variables.f44
+      * (1) + variables.f46 * (1) + variables.f47 * (-1)
+  - name: z4
+    expression: 235 + variables.f0 * (-117) + variables.f1 * (-102) + variables.f2 * (-98) + variables.f3 * (4) +
+      variables.f4 * (-4) + variables.f5 * (-16) + variables.f6 * (11) + variables.f7 * (-127) + variables.f8 * (-6)
+      + variables.f9 * (5) + variables.f10 * (44) + variables.f11 * (-18) + variables.f12 * (-5) + variables.f13 *
+      (-99) + variables.f14 * (1) + variables.f15 * (-20) + variables.f16 * (-79) + variables.f17 * (43) + variables.f18
+      * (19) + variables.f19 * (-2) + variables.f20 * (18) + variables.f21 * (1) + variables.f22 * (-17) + variables.f23
+      * (-14) + variables.f24 * (-17) + variables.f25 * (-14) + variables.f26 * (7) + variables.f27 * (6) + variables.f28
+      * (12) + variables.f29 * (-20) + variables.f30 * (12) + variables.f31 * (22) + variables.f32 * (-27) + variables.f33
+      * (13) + variables.f34 * (22) + variables.f35 * (-62) + variables.f36 * (-18) + variables.f37 * (-92) + variables.f39
+      * (13) + variables.f40 * (-17) + variables.f41 * (2) + variables.f42 * (-1) + variables.f43 * (2) + variables.f44
+      * (-4) + variables.f45 * (-4) + variables.f46 * (35) + variables.f47 * (-4) + variables.f48 * (-91) + variables.f49
+      * (-123) + variables.f50 * (-29)
+  - name: z5
+    expression: -39 + variables.f0 * (-1) + variables.f21 * (-1) + variables.f22 * (1) + variables.f26 * (-1) + variables.f44
+      * (1) + variables.f47 * (-1)
+  - name: z6
+    expression: -148 + variables.f0 * (-22) + variables.f1 * (1) + variables.f2 * (-12) + variables.f3 * (-26) + variables.f4
+      * (32) + variables.f5 * (-25) + variables.f6 * (105) + variables.f7 * (3) + variables.f8 * (-25) + variables.f9
+      * (44) + variables.f10 * (6) + variables.f11 * (110) + variables.f12 * (-43) + variables.f13 * (19) + variables.f14
+      * (76) + variables.f15 * (1) + variables.f16 * (-58) + variables.f17 * (78) + variables.f18 * (96) + variables.f19
+      * (-84) + variables.f20 * (71) + variables.f21 * (3) + variables.f22 * (6) + variables.f23 * (1) + variables.f26
+      * (30) + variables.f27 * (3) + variables.f28 * (4) + variables.f29 * (-24) + variables.f30 * (6) + variables.f31
+      * (3) + variables.f32 * (-3) + variables.f33 * (-13) + variables.f35 * (-31) + variables.f36 * (-22) + variables.f37
+      * (5) + variables.f38 * (5) + variables.f39 * (28) + variables.f41 * (11) + variables.f42 * (12) + variables.f43
+      * (11) + variables.f44 * (16) + variables.f45 * (15) + variables.f46 * (-49) + variables.f48 * (44) + variables.f49
+      * (94) + variables.f50 * (107)
+  - name: z7
+    expression: 104 + variables.f0 * (-12) + variables.f1 * (-11) + variables.f2 * (-16) + variables.f3 * (12) + variables.f4
+      * (-11) + variables.f5 * (-23) + variables.f6 * (123) + variables.f7 * (-34) + variables.f8 * (31) + variables.f9
+      * (1) + variables.f10 * (28) + variables.f11 * (-71) + variables.f12 * (9) + variables.f13 * (-66) + variables.f14
+      * (-4) + variables.f15 * (-19) + variables.f16 * (9) + variables.f17 * (-50) + variables.f18 * (-46) + variables.f19
+      * (5) + variables.f20 * (-101) + variables.f21 * (-1) + variables.f22 * (34) + variables.f23 * (-2) + variables.f25
+      * (-1) + variables.f26 * (11) + variables.f27 * (1) + variables.f28 * (7) + variables.f29 * (43) + variables.f30
+      * (-23) + variables.f31 * (-2) + variables.f32 * (-19) + variables.f33 * (-23) + variables.f34 * (4) + variables.f35
+      * (-50) + variables.f36 * (-11) + variables.f37 * (-30) + variables.f38 * (-7) + variables.f39 * (-19) + variables.f40
+      * (-5) + variables.f41 * (3) + variables.f42 * (9) + variables.f43 * (13) + variables.f44 * (6) + variables.f45
+      * (10) + variables.f46 * (13) + variables.f47 * (-8) + variables.f48 * (-9) + variables.f49 * (-21) + variables.f50
+      * (-16)
+  - name: z8
+    expression: -186 + variables.f0 * (-30) + variables.f1 * (44) + variables.f3 * (-5) + variables.f4 * (35) + variables.f5
+      * (3) + variables.f6 * (-4) + variables.f7 * (14) + variables.f8 * (-34) + variables.f9 * (27) + variables.f10
+      * (41) + variables.f11 * (-33) + variables.f12 * (-4) + variables.f13 * (12) + variables.f14 * (27) + variables.f15
+      * (26) + variables.f16 * (1) + variables.f17 * (-14) + variables.f18 * (9) + variables.f19 * (-11) + variables.f20
+      * (29) + variables.f22 * (9) + variables.f23 * (-1) + variables.f26 * (26) + variables.f28 * (-3) + variables.f29
+      * (114) + variables.f30 * (-28) + variables.f31 * (-15) + variables.f32 * (9) + variables.f33 * (-9) + variables.f34
+      * (-2) + variables.f35 * (154) + variables.f36 * (-7) + variables.f37 * (-13) + variables.f38 * (-14) + variables.f39
+      * (-39) + variables.f40 * (-6) + variables.f41 * (-9) + variables.f42 * (-4) + variables.f43 * (-4) + variables.f44
+      * (4) + variables.f45 * (4) + variables.f46 * (7) + variables.f49 * (-8) + variables.f50 * (-25)
+  - name: z9
+    expression: -224 + variables.f0 * (-15) + variables.f1 * (-1) + variables.f2 * (-1) + variables.f3 * (-27) + variables.f4
+      * (14) + variables.f5 * (3) + variables.f6 * (-130) + variables.f7 * (-23) + variables.f8 * (-46) + variables.f9
+      * (24) + variables.f10 * (14) + variables.f11 * (185) + variables.f12 * (-71) + variables.f13 * (16) + variables.f14
+      * (81) + variables.f15 * (24) + variables.f16 * (-14) + variables.f17 * (108) + variables.f18 * (103) + variables.f19
+      * (-161) + variables.f20 * (-152) + variables.f21 * (4) + variables.f22 * (-2) + variables.f23 * (3) + variables.f25
+      * (2) + variables.f26 * (-6) + variables.f27 * (7) + variables.f28 * (13) + variables.f29 * (107) + variables.f30
+      * (-16) + variables.f31 * (-20) + variables.f32 * (23) + variables.f33 * (11) + variables.f34 * (-8) + variables.f35
+      * (115) + variables.f36 * (2) + variables.f37 * (109) + variables.f38 * (-17) + variables.f39 * (32) + variables.f40
+      * (1) + variables.f41 * (7) + variables.f42 * (-27) + variables.f43 * (-6) + variables.f44 * (6) + variables.f45
+      * (22) + variables.f46 * (-1) + variables.f47 * (1) + variables.f48 * (159) + variables.f49 * (174) + variables.f50
+      * (81)
+  - name: z10
+    expression: 56 + variables.f0 * (11) + variables.f2 * (10) + variables.f3 * (34) + variables.f4 * (-19) + variables.f5
+      * (13) + variables.f6 * (-65) + variables.f7 * (-31) + variables.f8 * (18) + variables.f9 * (-23) + variables.f10
+      * (-23) + variables.f11 * (24) + variables.f12 * (28) + variables.f13 * (-10) + variables.f14 * (-39) + variables.f15
+      * (-23) + variables.f16 * (-24) + variables.f17 * (8) + variables.f18 * (5) + variables.f19 * (16) + variables.f20
+      * (68) + variables.f22 * (-3) + variables.f23 * (-12) + variables.f24 * (-12) + variables.f25 * (-12) + variables.f26
+      * (-27) + variables.f28 * (-11) + variables.f29 * (-69) + variables.f30 * (10) + variables.f31 * (3) + variables.f32
+      * (21) + variables.f33 * (5) + variables.f35 * (61) + variables.f36 * (21) + variables.f37 * (-12) + variables.f38
+      * (6) + variables.f39 * (19) + variables.f40 * (-17) + variables.f41 * (5) + variables.f42 * (4) + variables.f43
+      * (2) + variables.f44 * (3) + variables.f45 * (2) + variables.f46 * (-2) + variables.f47 * (-3) + variables.f48
+      * (-10) + variables.f50 * (14)
+  - name: z11
+    expression: 163 + variables.f0 * (-59) + variables.f1 * (-72) + variables.f2 * (-72) + variables.f3 * (7) + variables.f4
+      * (2) + variables.f6 * (-55) + variables.f7 * (-99) + variables.f8 * (-56) + variables.f9 * (-8) + variables.f10
+      * (49) + variables.f11 * (-145) + variables.f12 * (56) + variables.f13 * (-36) + variables.f14 * (-41) + variables.f16
+      * (63) + variables.f17 * (-62) + variables.f18 * (-75) + variables.f19 * (86) + variables.f20 * (12) + variables.f21
+      * (-3) + variables.f22 * (-12) + variables.f23 * (-9) + variables.f24 * (-9) + variables.f25 * (-8) + variables.f26
+      * (3) + variables.f27 * (1) + variables.f28 * (6) + variables.f29 * (-25) + variables.f30 * (19) + variables.f31
+      * (22) + variables.f32 * (18) + variables.f33 * (-1) + variables.f34 * (16) + variables.f35 * (-17) + variables.f36
+      * (10) + variables.f37 * (-56) + variables.f38 * (12) + variables.f39 * (32) + variables.f40 * (-6) + variables.f41
+      * (1) + variables.f42 * (-10) + variables.f43 * (-12) + variables.f44 * (-12) + variables.f45 * (-13) + variables.f46
+      * (-14) + variables.f47 * (-2) + variables.f48 * (-63) + variables.f49 * (-56) + variables.f50 * (37)
+  - name: score
+    expression: '-38904 + (variables.z0 > 0 ? variables.z0 * (676) : 0) + (variables.z1 > 0 ? variables.z1 * (-501)
+      : 0) + (variables.z2 > 0 ? variables.z2 * (2) : 0) + (variables.z4 > 0 ? variables.z4 * (-337) : 0) + (variables.z5
+      > 0 ? variables.z5 * (-1) : 0) + (variables.z6 > 0 ? variables.z6 * (317) : 0) + (variables.z7 > 0 ? variables.z7
+      * (-207) : 0) + (variables.z8 > 0 ? variables.z8 * (236) : 0) + (variables.z9 > 0 ? variables.z9 * (499) : 0)
+      + (variables.z10 > 0 ? variables.z10 * (-158) : 0) + (variables.z11 > 0 ? variables.z11 * (-304) : 0)'
+  validations:
+  - expression: variables.score < 4616
+    messageExpression: '''KUBE-CEL-NET score='' + string(variables.score)'
+    reason: Forbidden
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: kube-cel-net
+spec:
+  policyName: kube-cel-net
+  validationActions:
+  - Deny

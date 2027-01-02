@@ -1,0 +1,98 @@
+{
+  "helm/charts": {
+    "url": "https://api.github.com/repos/helm/charts/tarball/390ee6614b4bb0da96b397f9b382e3ddca9f59a4",
+    "commit": "390ee6614b4bb0da96b397f9b382e3ddca9f59a4",
+    "bytes": 4326467,
+    "license": "Apache-2.0",
+    "sha256": "41cce7308fa9b4c98cda898af7c07f89f7c8defff9198d9859fc3fc198bb6cff",
+    "tree": "https://github.com/helm/charts/tree/390ee6614b4bb0da96b397f9b382e3ddca9f59a4"
+  },
+  "kyverno/policies": {
+    "url": "https://api.github.com/repos/kyverno/policies/tarball/39ad3cebdfcd9da4cd8129f36ae9b0f4016d5d27",
+    "commit": "39ad3cebdfcd9da4cd8129f36ae9b0f4016d5d27",
+    "bytes": 828965,
+    "license": "Apache-2.0",
+    "sha256": "912a7e7dd403dfe37a22f1d7ebe2a5e9f0d264e1bd52714aa747ac985501a9bf",
+    "tree": "https://github.com/kyverno/policies/tree/39ad3cebdfcd9da4cd8129f36ae9b0f4016d5d27"
+  },
+  "kubernetes/examples": {
+    "url": "https://api.github.com/repos/kubernetes/examples/tarball/22934a040acbb0c0aa103023ccbd871507bf17f6",
+    "commit": "22934a040acbb0c0aa103023ccbd871507bf17f6",
+    "bytes": 355142,
+    "license": "Apache-2.0",
+    "sha256": "53f7010db310ec2f39599bca00d19a0ae5787b67955cb519a752f3aaa418f7c9",
+    "tree": "https://github.com/kubernetes/examples/tree/22934a040acbb0c0aa103023ccbd871507bf17f6"
+  },
+  "istio/istio": {
+    "url": "https://api.github.com/repos/istio/istio/tarball/989872b699475d0eece8a8de7b2e9dcfce0b9d55",
+    "commit": "989872b699475d0eece8a8de7b2e9dcfce0b9d55",
+    "bytes": 7791109,
+    "license": "Apache-2.0",
+    "sha256": "a13209f5235b4e6672f0a097117b87824112e75572b3edc7e896300741e69c75",
+    "tree": "https://github.com/istio/istio/tree/989872b699475d0eece8a8de7b2e9dcfce0b9d55"
+  },
+  "prometheus-community/helm-charts": {
+    "url": "https://api.github.com/repos/prometheus-community/helm-charts/tarball/79b0dfcf08a99fc24e748ec7c7dc08af1c387aaf",
+    "commit": "79b0dfcf08a99fc24e748ec7c7dc08af1c387aaf",
+    "bytes": 1893551,
+    "license": "Apache-2.0",
+    "sha256": "a9e1aa0f8aac6c568f1ffd0f64737b1b45bc18d525dd55ddd14bc14edac24100",
+    "tree": "https://github.com/prometheus-community/helm-charts/tree/79b0dfcf08a99fc24e748ec7c7dc08af1c387aaf"
+  },
+  "bitnami/charts": {
+    "url": "https://api.github.com/repos/bitnami/charts/tarball/1cadd10cd52ce1632757576bd206901daa566e74",
+    "commit": "1cadd10cd52ce1632757576bd206901daa566e74",
+    "bytes": 9395620,
+    "license": "Apache-2.0",
+    "sha256": "23eb61ef2532d8370bb090b3a97e0c2f317c34d8bb2640b357eff4ac22da373e",
+    "tree": "https://github.com/bitnami/charts/tree/1cadd10cd52ce1632757576bd206901daa566e74"
+  },
+  "grafana/helm-charts": {
+    "url": "https://api.github.com/repos/grafana/helm-charts/tarball/85103f9fd6886396af7e4f99ef6ea7fd63bcedc6",
+    "commit": "85103f9fd6886396af7e4f99ef6ea7fd63bcedc6",
+    "bytes": 458069,
+    "license": "Apache-2.0",
+    "sha256": "482408cd0785a8e0f9f4b148e00328b9467c752fafa73adfd1795095649b9a1d",
+    "tree": "https://github.com/grafana/helm-charts/tree/85103f9fd6886396af7e4f99ef6ea7fd63bcedc6"
+  },
+  "kyverno/kyverno": {
+    "url": "https://api.github.com/repos/kyverno/kyverno/tarball/60ac871cf701a1008419d1ebe90d4e2df064575b",
+    "commit": "60ac871cf701a1008419d1ebe90d4e2df064575b",
+    "bytes": 6201150,
+    "license": "Apache-2.0",
+    "sha256": "a5d8bd1fb4058a292ead6d1026551de208a29c2e2cdfbafe307dc289acbca706",
+    "tree": "https://github.com/kyverno/kyverno/tree/60ac871cf701a1008419d1ebe90d4e2df064575b"
+  },
+  "argoproj/argo-cd": {
+    "url": "https://api.github.com/repos/argoproj/argo-cd/tarball/500184078f4d96a3daefea722d1eeaa62927f42f",
+    "commit": "500184078f4d96a3daefea722d1eeaa62927f42f",
+    "bytes": 31592964,
+    "license": "Apache-2.0",
+    "sha256": "8d6d1940230c4f6a529376f1c0e47771c53712d044988b316c33fa86ac6daa70",
+    "tree": "https://github.com/argoproj/argo-cd/tree/500184078f4d96a3daefea722d1eeaa62927f42f"
+  },
+  "GoogleContainerTools/skaffold": {
+    "url": "https://api.github.com/repos/GoogleContainerTools/skaffold/tarball/49887556a799369da5721cb7e2149de6a7f1cfb3",
+    "commit": "49887556a799369da5721cb7e2149de6a7f1cfb3",
+    "bytes": 75737527,
+    "license": "Apache-2.0",
+    "sha256": "315ab4e87db02d8486fcc5084db1cf7f3eea0e1469077ad7a97fc48b5beb174f",
+    "tree": "https://github.com/GoogleContainerTools/skaffold/tree/49887556a799369da5721cb7e2149de6a7f1cfb3"
+  },
+  "kubernetes-sigs/kustomize": {
+    "url": "https://api.github.com/repos/kubernetes-sigs/kustomize/tarball/452b07df167e933434cf359b606946076f2b8746",
+    "commit": "452b07df167e933434cf359b606946076f2b8746",
+    "bytes": 3364837,
+    "license": "Apache-2.0",
+    "sha256": "1f243d2a211f0856d199459904bbe94ab8a7a141530fdd35d79fec97554f9a33",
+    "tree": "https://github.com/kubernetes-sigs/kustomize/tree/452b07df167e933434cf359b606946076f2b8746"
+  },
+  "open-telemetry/opentelemetry-helm-charts": {
+    "url": "https://api.github.com/repos/open-telemetry/opentelemetry-helm-charts/tarball/b2726b0c28ac97e6bb9ceb5fa3a31133428c4652",
+    "commit": "b2726b0c28ac97e6bb9ceb5fa3a31133428c4652",
+    "bytes": 1197500,
+    "license": "Apache-2.0",
+    "sha256": "04d9ed4e341385a077de7ec603293f47ecd1c21ab36ea19f990258f066ac35fd",
+    "tree": "https://github.com/open-telemetry/opentelemetry-helm-charts/tree/b2726b0c28ac97e6bb9ceb5fa3a31133428c4652"
+  }
+}

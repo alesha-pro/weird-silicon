@@ -2,23 +2,23 @@
 
 # weird-silicon
 
-### Neural Networks in Video Decoders, Page Tables, GPU Instruction Caches, Fonts, PDFs, and GF(2) Checksums.
+### Neural Networks in Video Decoders, Page Tables, GPU Instruction Caches, Fonts, PDFs, Kubernetes CEL, and GF(2) Checksums.
 
-**Seven working hardware- and parser-level AI experiments that hijack silicon and viewers never meant for machine learning - plus one honest `NO-GO` experiment we killed when the numbers did not hold up.**  
-Compile a 32-layer CNN into a standard `.h264` video file (`0` residuals, `SM = 0%`). Fine-tune `Qwen3-8B` inside `18-23 KiB` Linux MMU page-table swaps (`0` weight bytes modified). Bake an entire classifier into `6,493` NVIDIA `LOP3.LUT` opcodes inside L1 I-cache (`0` bytes weight VRAM). Resurrect erased source code across `4.29B` combinations in `2.04 ms` via GF(2) CRC32 algebra. Drive a talking head at `7.4 kbps` with zero client AI. Compile a trained sentiment RNN directly into a `1.27 MiB` `.otf` font (`85.83%` SST-2, zero JS, HarfBuzz = CoreText). Compile a 3D neural SDF raymarcher (`6.98 KB`) and a 1,024-expert SIREN portrait (`48.93 KB`) straight into ISO 32000 PDF PostScript shading math (`0` JS, `0` rasters, infinite zoom).
+**Eight working hardware- and parser-level AI experiments that hijack silicon and parsers never meant for machine learning - plus one honest `NO-GO` experiment we killed when the numbers did not hold up.**  
+Compile a 32-layer CNN into a standard `.h264` video file (`0` residuals, `SM = 0%`). Fine-tune `Qwen3-8B` inside `18-23 KiB` Linux MMU page-table swaps (`0` weight bytes modified). Bake an entire classifier into `6,493` NVIDIA `LOP3.LUT` opcodes inside L1 I-cache (`0` bytes weight VRAM). Resurrect erased source code across `4.29B` combinations in `2.04 ms` via GF(2) CRC32 algebra. Drive a talking head at `7.4 kbps` with zero client AI. Compile a trained sentiment RNN directly into a `1.27 MiB` `.otf` font (`85.83%` SST-2, zero JS, HarfBuzz = CoreText). Compile a 3D neural SDF raymarcher (`6.98 KB`) and a 1,024-expert SIREN portrait (`48.93 KB`) straight into ISO 32000 PDF PostScript shading math (`0` JS, `0` rasters, infinite zoom). Compile a quantized MLP straight into a single `21.2 KB` native Kubernetes `ValidatingAdmissionPolicy` YAML (`0` webhooks, `0` Pods, `2.47 ms` in `kube-apiserver` CEL).
 
 [![Sister Repo: llm.asm](https://img.shields.io/badge/sister%20repo-alesha--pro%2Fllm.asm-38bdf8?style=flat-square)](https://github.com/alesha-pro/llm.asm)
 [![X / Twitter](https://img.shields.io/badge/X-@superalesha-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/superalesha)
-[![Experiments](https://img.shields.io/badge/experiments-7%20PASS%20%7C%201%20KILLED-4ade80?style=flat-square)](#the-seven-experiments)
+[![Experiments](https://img.shields.io/badge/experiments-8%20PASS%20%7C%201%20KILLED-4ade80?style=flat-square)](#the-eight-experiments)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-ef4444?style=flat-square)](LICENSE)
 
-[The 7 Experiments](#the-seven-experiments) · [1-Command Quick Verify](#1-command-quick-verify-mac--linux-no-gpu-required) · [Architecture Map](#silicon-map) · [Killed Experiments (TEX-KAN)](#killed-experiments-tex-kan-no-go) · [Sister Repo: llm.asm](https://github.com/alesha-pro/llm.asm)
+[The 8 Experiments](#the-eight-experiments) · [1-Command Quick Verify](#1-command-quick-verify-mac--linux-no-gpu-required) · [Architecture Map](#silicon-map) · [Killed Experiments (TEX-KAN)](#killed-experiments-tex-kan-no-go) · [Sister Repo: llm.asm](https://github.com/alesha-pro/llm.asm)
 
 </div>
 
 ---
 
-## The Seven Experiments
+## The Eight Experiments
 
 Every folder below contains the full reproducible source code, audit scripts, and lightweight demo artifacts so you can verify bit-exactness, zero residuals, and checksum recovery locally without retraining.
 
@@ -31,6 +31,7 @@ Every folder below contains the full reproducible source code, audit scripts, an
 | **05** | [**`05-codec-puppet`**](05-codec-puppet/) | Stock H.264 Baseline L3.0 decoder (CPU `h264` / NVDEC `h264_cuvid`) | Audio-driven talking head rendered purely via synthetic motion vectors over 2 `I_PCM` reference frames with **`0` client neural net**, **`0` video encoder**, and **`0` DCT residual bytes** (`450/450` P-frames `CBP = 0`). **`7.395 kbps`** P-frame bitrate (`32 B` median/frame), **`0`** diff CPU vs NVDEC across `44.4 MB`, mouth `r = 0.801`. | `python3 05-codec-puppet/verify_h264_puppet.py 05-codec-puppet/demo/puppet_demo.h264 --cpu-only` |
 | **06** | [**`06-shaper-net`**](06-shaper-net/) | OpenType `GSUB` text shaper (HarfBuzz / Apple CoreText) | 2-head discrete-state recurrent sentiment net compiled into `ShaperNet.otf` (`1.27 MiB`, `878` glyphs, `779` lookups, **`0` JS / WASM / SVG**). **`85.83%`** on `1,821` unseen SST-2 reviews (`47.61%` same-shape random control, `59.58%` keyword FSM), **`1,821/1,821`** exact glyph parity on HarfBuzz and CoreText, `8,332 inputs/s`. | `echo "a gorgeous, witty movie. =>" \| hb-shape 06-shaper-net/dist/ShaperNet.otf --no-positions --no-clusters` |
 | **07** | [**`07-kilo-pdf`**](07-kilo-pdf/) | ISO 32000-1 PDF `/ShadingType 1` + `/FunctionType 4` PostScript calculator VM | Trained PyTorch nets compiled into stock PDFs with **`0` JS and `0` raster images**: **`6.98 KB`** 3D neural SDF bunny raymarcher (`37.98 dB` vs PyTorch, sharp at `3200%` zoom, stack `38/100`) and **`48.93 KB`** `1,024`-expert SIREN NASA portrait (`0.33 s` CoreGraphics `1024x1024`, `52.59 dB` parity, stack `9/100`). Clean across CoreGraphics, Chrome PDFium, Poppler, and Ghostscript. | `PYTHONPATH=07-kilo-pdf/src python3 07-kilo-pdf/src/audit_pdf.py 07-kilo-pdf/dist/kilo_3d_sdf.pdf 07-kilo-pdf/dist/kilo_siren_image.pdf` |
+| **08** | [**`08-kube-cel-net`**](08-kube-cel-net/) | Kubernetes `kube-apiserver` `ValidatingAdmissionPolicy` CEL engine (`v1`) | Trained `51 -> 12 (ReLU) -> 1` int64 MLP compiled into 1 native **`21.2 KB`** YAML (`brain.yaml`, `65` CEL vars, **`0` webhooks, `0` inference Pods**). **`0.9547`** Macro-F1 / **`0.9861`** AUROC on `186` unseen Pods (`+0.0358` over L2 LR, `0.6469` PSS baseline), **`186/186`** exact live K3s parity, **`2.47 ms`** p50 `kube-apiserver` CEL eval. | `python3 08-kube-cel-net/verify_local.py` |
 
 ---
 
@@ -57,6 +58,9 @@ echo "a gorgeous, witty, seductive movie. =>" | hb-shape 06-shaper-net/dist/Shap
 # 5. Audit & open the 6.98 KB 3D neural SDF PDF and 48.93 KB 1,024-expert SIREN PDF (0 JS, 0 raster images)
 PYTHONPATH=07-kilo-pdf/src python3 07-kilo-pdf/src/audit_pdf.py 07-kilo-pdf/dist/kilo_3d_sdf.pdf 07-kilo-pdf/dist/kilo_siren_image.pdf
 open 07-kilo-pdf/dist/kilo_3d_sdf.pdf 07-kilo-pdf/dist/kilo_siren_image.pdf   # or drag into Chrome / pdftoppm
+
+# 6. Audit the 21.2 KB Kubernetes CEL neural net YAML & score safe vs risky Pods offline (stdlib only, no cluster required)
+python3 08-kube-cel-net/verify_local.py
 ```
 
 On Linux x86-64 with AVX2, also verify live `4-KiB` MMU page-table adapter switching in 2 seconds without downloading `Qwen3-8B`:
@@ -82,6 +86,7 @@ flowchart TB
     WS --> P5["05-codec-puppet<br/>H.264 Motion Compensation Engine<br/>GRU -> raw MVs -> 7.4 kbps zero-client-AI avatar"]
     WS --> P6["06-shaper-net<br/>OpenType GSUB Text Shaper (HarfBuzz / CoreText)<br/>1.27 MiB .otf -> 85.83% SST-2, 0 JS / WASM"]
     WS --> P7["07-kilo-pdf<br/>ISO 32000 PDF Type-4 PostScript Shading VM<br/>6.98 KB 3D SDF + 48.93 KB 1024-SIREN -> 0 JS, 0 rasters"]
+    WS --> P8["08-kube-cel-net<br/>Kubernetes ValidatingAdmissionPolicy CEL Engine<br/>21.2 KB brain.yaml -> 0.9547 F1, 2.47 ms, 0 webhooks/Pods"]
 ```
 
 ---
